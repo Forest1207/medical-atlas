@@ -1,0 +1,29 @@
+# 医学图谱 · Medical Atlas
+
+[浏览网站](https://forest1207.github.io/medical-atlas/) · [血红蛋白](https://forest1207.github.io/medical-atlas/#node/blood-hb) · [知识网络](https://forest1207.github.io/medical-atlas/#graph/lung-exchange/blood-delivery) · [文献库](https://forest1207.github.io/medical-atlas/#library)
+
+本项目以器官系统为入口，把解剖和组织、正常功能、细胞与分子、病理改变、发育、进化、干预靶点及研究方法联系起来。首批选取 12 个系统的 156 个条目，建立 239 条有向关系和 12 个研读专题。每个系统各有一道自拟思考题。
+
+从[氧输送专题](https://forest1207.github.io/medical-atlas/#topic/carry)可依次研读气血屏障、血红蛋白、氧解离曲线、动脉血氧含量与心排血量。条目中的实验、队列研究和临床试验均标明适用对象或研究条件，研究结果用于医学学习。
+
+## 浏览与个人补充
+
+- 用中文、英文、缩写、基因名、DOI 或 PMID 搜索。快捷键为 `Ctrl K`、`⌘ K` 或 `/`。
+- 点击关联图中的节点，或在知识网络中指定两个条目。路径计算允许沿相反方向阅读已记录的关系，箭头仍表示原来的关系方向。路径本身不表示因果推断。
+- 在「添加条目」中选择器官系统、学科、名称、正文及关联。可自定义学科。在条目下方补记原文页码和笔记。
+- 个人条目、书签、笔记和阅读进度保存在浏览器的本地存储。不同设备、不同浏览器、线上页面和本地文件各有独立的存储。使用「我的条目」导出和合并 JSON 备份。请勿记录患者身份信息。
+- 文献库汇集书目、数据库记录与阅读定位，RIS 支持单条和筛选后批量导出。书目可以导入 Zotero。此仓库未包含私人文库、教材或论文附件。
+
+## 数据与图示
+
+医学内容见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 包含按专题展开的深入阅读。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。
+
+目录和封面采用生成式绘制的装饰插图。结构视图采用 RCSB PDB 公开数据 [2HHB](https://www.rcsb.org/structure/2HHB) 和 [1HHO](https://www.rcsb.org/structure/1HHO)，按生物学组装体 1 提取 Cα 坐标、血红素中心和氧配体。1HHO 用存档的 BIOMT 矩阵重建第二对亚基。[PDB 数据使用说明](https://www.rcsb.org/pages/usage-policy)。两个晶体结构用于独立观察，不能由此读出结合速率或亲和力。生理学计算使用可调的教学设定。
+
+## 维护
+
+网站为静态 HTML、CSS 和 JavaScript，无需安装前端库或配置密钥。直接打开 [docs/index.html](docs/index.html) 即可预览。GitHub Pages 使用 `main` 分支的 `/docs`。
+
+补充公共内容时，请为每个条目、关联和来源分配稳定的标识符。条目至少有一条可追溯的关系，阅读专题的相邻步骤须有资料支持。路径、个人笔记、私人附件和身份信息不应写入公共数据。
+
+用 Node.js 18 以上版本在仓库根目录运行 `node tests/validate.cjs` 检查标识符、引用、系统分类、网络连通性、研读路径及结构坐标。修改后还应在浏览器中检查桌面与手机布局、检索、跳转及计算示例。

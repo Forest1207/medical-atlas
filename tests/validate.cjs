@@ -1,0 +1,73 @@
+/* Node 18 or newer. Run from the repository root. */
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const read=p=>fs.readFileSync(p,'utf8');
+function dataset(file,name){
+ const src=read('docs/data/'+file+'.js'),prefix='window.'+name+' = ';
+ assert(src.startsWith(prefix)&&src.trim().endsWith(';'));
+ return JSON.parse(src.trim().slice(prefix.length,-1))
+}
+const {systems,nodes,edges,sources,profiles,paths}=dataset('atlas','MEDICAL_ATLAS');
+const xyz=dataset('hemoglobin','HB_COORDS');
+const categories='anatomy phys cell molecule path dev evo drug method'.split(' ');
+const index=rows=>{
+ const ids=rows.map(x=>x.id);
+ for(let id of ids)assert(/^[a-z0-9][a-z0-9-]+$/.test(id),id);
+ assert.equal(ids.length,new Set(ids).size,'duplicate id');
+ return new Map(rows.map(x=>[x.id,x]))
+};
+const S=index(systems),N=index(nodes),R=index(sources),P=index(paths);
+const linked=new Map(nodes.map(n=>[n.id,new Set()]));
+const used=new Set();
+function checkRefs(row){
+ assert(Array.isArray(row.refs)&&row.refs.length);
+ for(let ref of row.refs){assert(R.has(ref),String(ref));used.add(ref)}
+}
+for(let s of systems){
+ assert.equal(N.get(s.focus).system,s.id);
+ const full=nodes.filter(n=>n.system===s.id).map(n=>n.cat);
+ assert(categories.every(c=>full.includes(c)),s.id+' categories');
+ for(let key of ['name','en','question','intro','answer'])assert(s[key],s.id+' '+key);
+ checkRefs(s)
+}
+for(let r of sources){
+ assert.equal(new URL(r.url).protocol,'https:');
+ for(let key of ['title','kind','author','where'])assert(r[key],r.id);
+ if(r.doi)assert(/^10\.[0-9]{4,9}\/\S+$/i.test(r.doi),r.id);
+}
+for(let n of nodes){
+ assert(S.has(n.system)&&categories.includes(n.cat)&&n.body.length>=2&&n.body.every(p=>p.trim()),n.id);
+ assert(n.summary&&n.name&&n.en&&Array.isArray(n.aliases),n.id);
+ checkRefs(n)
+}
+const rels=new Set();
+for(let e of edges){
+ assert(e.a!==e.b&&N.has(e.a)&&N.has(e.b)&&R.has(e.ref)&&e.note&&e.r,JSON.stringify(e));
+ const slug=[e.a,e.r,e.b].join('|');assert(!rels.has(slug),'duplicate '+slug);rels.add(slug);
+ linked.get(e.a).add(e.b);linked.get(e.b).add(e.a);used.add(e.ref)
+}
+for(let [k,arr]of Object.entries(profiles)){assert(N.has(k));arr.forEach(checkRefs)}
+for(let r of R.keys())assert(used.has(r),'unused '+r);
+for(let p of P.values()){
+ assert(p.ids.length>=2&&p.ids.every(i=>N.has(i)),p.id);
+ for(let i=1;i<p.ids.length;i++)assert(linked.get(p.ids[i-1]).has(p.ids[i]),p.id+' segment '+i);
+}
+const bfs=(ids)=>{
+ const allow=new Set(ids),seen=new Set([ids[0]]);
+ for(let i of seen)for(let n of linked.get(i))if(allow.has(n))seen.add(n);
+ assert.equal(seen.size,ids.length,'disconnected graph '+ids[0])
+};
+bfs([...N.keys()]);
+for(let s of S.keys())bfs(nodes.filter(n=>n.system===s).map(n=>n.id));
+for(let [id,chains]of Object.entries(xyz)){
+ assert.deepEqual(chains.map(c=>c.ca.length),[141,146,141,146]);
+ for(let c of chains){
+  assert.equal(c.fe.length,3);assert.equal(c.heme.length,8);assert.equal(c.oxygen.length,id==='2HHB'?0:2);
+  for(let i=1;i<c.ca.length;i++){
+   const d=Math.hypot(...c.ca[i].map((v,j)=>v-c.ca[i-1][j]));
+   assert(d>2.6&&d<4.6,id+' CA distance '+d)
+  }
+ }
+}
+for(let f of ['app.js','models.js','icons.js','atlas.css','data/atlas.js','data/hemoglobin.js','assets/mark.svg','assets/heart.webp','assets/systems.webp'])assert(fs.statSync('docs/'+f).size>20);
+console.log('PASS',JSON.stringify({systems:S.size,entries:N.size,relations:rels.size,crossSystem:edges.filter(e=>N.get(e.a).system!==N.get(e.b).system).length,topics:paths.length,citationLocations:sources.length,sources:new Set(sources.map(s=>s.url)).size,structures:Object.keys(xyz)}));
