@@ -8,12 +8,12 @@ const unique=a=>[...new Set(a)], idx=a=>new Map(a.map(s=>[s.id,s]));
 const CAT={anatomy:['解剖与组织','anatomy','#3064d8','#e9f1ff'],phys:['生理学','phys','#068678','#e2f6f1'],cell:['细胞生物学','cell','#8855d8','#f1ebff'],molecule:['分子基础','molecule','#3068c7','#e7f2ff'],path:['病理与病理生理','patho','#d24a54','#ffedef'],dev:['发育生物学','dev','#377d59','#e7f5e9'],evo:['进化生物学','evo','#8b662c','#fff1d9'],drug:['靶点与药理','drug','#c06520','#fff0df'],method:['研究方法','method','#087b97','#e3f5fb'],custom:['自定义','note','#586791','#edf0fa']};
 const cats=Object.keys(CAT).slice(0,-1), systems=idx(data.systems), refs=idx(data.sources), paths=idx(data.paths);
 const main=$('#main'),modal=$('#overlay'),side=$('#side');
-const systemColors=['#e6efff','#e3f4fa','#fff0de','#e2f6f3','#ffebeb','#eaeaff','#fef0e5','#efeaff','#fff1d8','#fbeaf3','#ffefe7','#eaefff'];
+
 const storageKey='medical-atlas.personal.v1';
 const empty=()=>({version:1,saved:[],notes:{},custom:[],done:[]});
 let me=empty(),isPrivate=false;
 try{const s=localStorage.getItem(storageKey);if(s)me=validateBackup(JSON.parse(s))}catch{isPrivate=true}
-let nodes,edges,list,adj,active='heart',route='home',params=[],currentCat='all',mode='list',ctx={},timer,cleanup=()=>{};
+let nodes,edges,list,adj,active='heart',route='home',params=[],currentCat='all',ctx={},timer,cleanup=()=>{};
 function reindex(){
  list=[...data.nodes,...me.custom];nodes=idx(list);edges=[...data.edges];
  for(const n of me.custom)for(const e of n.links)edges.push({a:n.id,b:e.id,r:e.r,note:e.note,personal:true});
@@ -32,10 +32,7 @@ function btn(action,icon,label,extra='',cls='plain',size=19){return `<button typ
 const catStyle=c=>`--ink:${CAT[c][2]};--wash:${CAT[c][3]}`;
 const ico=n=>`<span class="tile" style="${catStyle(n.cat)}">${I(CAT[n.cat][1],23)}</span>`;
 const badge=n=>`<span class="badge" style="${catStyle(n.cat)}">${esc(catName(n))}</span>`;
-function art(id,cls=''){
- const i=data.systems.findIndex(s=>s.id===id);
- return `<span aria-hidden="true" class="organ ${cls}" style="--xx:${(i%4)*100/3}%;--yy:${Math.floor(i/4)*50}%"></span>`
-}
+function art(id){return `<span class="sys-index" aria-hidden="true">${String(data.systems.findIndex(s=>s.id===id)+1).padStart(2,'0')}</span>`}
 const sysFor=n=>systems.get(n.system);
 function savedBtn(id){
  const yes=me.saved.includes(id);return btn('save','save',yes?'取消收藏':'收藏条目',`data-id="${id}" aria-pressed="${yes}"`,'plain star'+(yes?' is-saved':''),19)
@@ -49,39 +46,34 @@ function save(id){
  if(route==='saved'&&!modal.open)render(false);
 }
 function nav(){
- const navs=[['home','器官系统',`#system/${active}`],['subject','学科索引','#subject'],['graph','知识网络','#network'],['topics','专题研读','#topics'],['library','文献库','#library']];
- const here=({node:'home',system:'home',topic:'topics',relations:'graph',network:'graph',theme:'subject'})[route]||route;
+ const looking=({node:'system',topic:'topics',graph:'network',theme:'subject'})[route]||route;
+ const links=(pairs)=>pairs.map(([id,text])=>`<a href="#${id}" ${looking===id?'aria-current="page"':''}>${text}</a>`).join('');
  $('#top').innerHTML=`<div class="bar">
- ${btn('menu','menu','打开系统目录','','plain mobile-menu',23)}
- <a href="#system/heart" class="brand" aria-label="医学图谱首页"><img src="assets/mark.svg" alt="" width="33" height="33"><b>医学图谱</b></a>
- <nav aria-label="主要导航">${navs.map(([id,name,href])=>`<a ${here===id?'aria-current="page"':''} href="${href}">${name}</a>`).join('')}</nav>
- <div class="actions">
- <button class="find" type="button" data-act="search" aria-label="搜索全部知识"><span>${I('find',18)}<span>搜索条目或文献</span></span><kbd>Ctrl K</kbd></button>
- <a href="#saved" class="plain topmark ${route==='saved'?'is-saved':''}" aria-label="我的收藏" title="我的收藏">${I('save',22)}</a>
- <button data-act="add" class="primary add" aria-label="添加条目">${I('plus',18)}<span>添加条目</span></button></div></div>`;
- side.innerHTML=`<div class="sidehead"><span>器官系统</span><span class="sidecount">${systems.size}</span>${btn('closemenu','close','关闭目录','','plain closemenu')}</div>
- <div class="sysnav">${data.systems.map(s=>`<a href="#system/${s.id}" data-system="${s.id}" ${s.id===active&&['system','node','graph','home'].includes(route)?'aria-current="true"':''}>${art(s.id)}<span>${s.name}</span>${I('next',14)}</a>`).join('')}</div>
- <div class="sidebottom"><a href="#personal" ${route==='personal'?'aria-current="true"':''}>${I('folder',19)}我的条目</a><a href="#about" ${route==='about'?'aria-current="true"':''}>${I('info',19)}关于图谱</a></div>`
+  ${btn('menu','menu','打开系统目录','','plain mobile-menu',22)}
+  <a class="brand" href="#system/heart" aria-label="医学图谱首页">${I('book',23)}医学图谱</a>
+  <div class="actions">
+   <button type="button" class="find" data-act="search" aria-label="搜索条目或文献">${I('find',17)}<span>搜索</span><kbd>Ctrl K</kbd></button>
+   <nav aria-label="资料">${links([['library','文献库']])}</nav>
+   <button type="button" class="add" data-act="add" aria-label="添加条目">${I('plus',17)}<span>添加条目</span></button>
+  </div></div>`;
+ side.innerHTML=`<div class="sidehead">器官系统 ${btn('closemenu','close','关闭目录','','plain closemenu')}</div>
+  <nav class="sysnav" aria-label="按系统浏览">${data.systems.map(s=>`<a href="#system/${s.id}" data-system="${s.id}" ${s.id===active&&looking==='system'?'aria-current="page"':''}>${s.name}</a>`).join('')}</nav>
+  <nav class="sidebottom" aria-label="个人资料">
+   <a href="#saved" class="topmark" ${route==='saved'?'aria-current="page"':''}>${I('save',16)}我的收藏</a>
+   <a href="#personal" ${route==='personal'?'aria-current="page"':''}>${I('folder',16)}我的条目</a>
+   <details ${['subject','network','topics','about'].includes(looking)?'open':''}><summary>${I('down',16)}更多</summary>
+    ${links([['subject','学科索引'],['topics','专题研读'],['network','知识网络'],['about','关于图谱']])}
+   </details>
+  </nav>`;
+ const selected=side.querySelector('[aria-current]');
+ if(selected && selected.offsetTop+selected.offsetHeight>side.clientHeight)side.scrollTop=selected.offsetTop-side.clientHeight/2;
 }
-function hero(s){
- const i=data.systems.indexOf(s);
- const entries=list.filter(n=>n.system===s.id), rel=edges.filter(e=>nodes.get(e.a)?.system===s.id||nodes.get(e.b)?.system===s.id);
- return `<section class="hero" style="--hero:${systemColors[i]}">
- <div class="hero-graphic" aria-hidden="true">
- <div class="field"></div>
- <svg class="orbit" viewBox="0 0 440 330" fill="none">
- <g stroke="currentColor" stroke-width="1"><ellipse cx="220" cy="165" rx="151" ry="151"/><ellipse cx="220" cy="165" rx="178" ry="178" stroke-dasharray="2 6"/><ellipse cx="220" cy="165" rx="129" ry="129" opacity=".5"/>
- <path opacity=".5" d="M12 165h416M220 0v330M94 48h-9m4-4v9m254 213h9m-5-5v10M379 100h8m-4-4v8"/></g>
- <g fill="currentColor"><circle cx="69" cy="165" r="4.5"/><circle cx="371" cy="165" r="4"/><circle cx="112" cy="59" r="3"/><circle cx="326" cy="58" r="4"/><circle cx="124" cy="282" r="4"/><circle cx="360" cy="55" r="2.6"/></g></svg>
- ${s.id==='heart'?'<img class="hero-heart" src="assets/heart.webp" alt="" width="820" height="820">':art(s.id,'hero-organ')}
- </div>
- <div class="hero-text"><div class="eyebrow"><i></i>${esc(s.en)}</div><h1>${s.name}</h1>
- <p>${s.intro}</p>
- <div class="hero-foot"><a class="primary" href="#graph/${s.focus}">${I('graph',18)}探索知识网络</a><span>${entries.length} 个条目<span>·</span>${rel.length} 条关联</span></div>
- </div></section>`
-}
-function row(n,scope=false,mark=true){
- return `<div class="entry"> <a href="#node/${n.id}">${ico(n)}<div class="entrybody"><div class="name"><h3>${esc(n.name)}</h3>${badge(n)}${n.personal?'<small>个人</small>':''}</div><p>${scope?`<span class="quiet">${sysFor(n).name} · </span>`:''}${esc(n.summary)}</p></div></a>${mark?savedBtn(n.id):''}</div>`
+function row(n,scope=false,mark=true,number=0){
+ return `<div class="entry"><a href="#node/${n.id}">
+   ${number?`<span class="entry-num">${String(number).padStart(2,'0')}</span>`:''}
+   <div class="entrybody"><div class="name"><h3>${esc(n.name)}</h3>${n.personal?'<small>个人</small>':''}${badge(n)}</div>
+    <p>${scope?`<span class="quiet">${sysFor(n).name} · </span>`:''}${esc(n.summary)}</p>
+   </div></a>${mark?savedBtn(n.id):''}</div>`
 }
 function none(title,body='',link=''){return `<div class="empty">${I('book',30)}<h3>${title}</h3><p>${body}</p>${link}</div>`}
 const options=(obj,chosen)=>Object.entries(obj).map(([k,v])=>`<option value="${esc(k)}"${chosen===k?' selected':''}>${esc(v)}</option>`).join('');
@@ -103,7 +95,7 @@ function subjects(k){
  $('#subs').onchange=show;show()
 }
 function themePage(c){
- const ns=c.ids.map(id=>nodes.get(id)),refsUsed=unique(ns.flatMap(n=>n.refs));
+ const ns=c.ids.map(id=>nodes.get(id)),refsUsed=unique(ns.flatMap(n=>[...n.refs,...(data.profiles[n.id]||[]).flatMap(p=>p.refs)]));
  main.innerHTML=`${crumbs([['学科索引','#subject'],[c.name]])}<div class="reader-layout">
  <article class="card paper"> <div class="eyebrow"><i></i>共同机制</div><h1>${c.name}</h1><p class="lead">${c.intro}</p>
  <div class="prose">${c.body.map(t=>`<p>${t}</p>`).join('')}</div>
@@ -126,7 +118,7 @@ function panorama(k){
   return `<svg viewBox="0 0 ${mobile?'6 8':'8 6'}" class="netsvg ${mobile?'small':''}" preserveAspectRatio="none" aria-hidden="true">${[...crossAll].map(([name,grp])=>{
    const [a,b]=name.split('-'),[x,y]=pt(a),[u,v]=pt(b),hit=!focus||[a,b].includes(k);
    if(hit){related.add(a);related.add(b)}
-   return `<line x1="${x}" x2="${u}" y1="${y}" y2="${v}" vector-effect="non-scaling-stroke" stroke="${hit?'#85abee':'#e1e8f3'}" stroke-width="${grp.length>1?3:1.7}"/><circle cx="${(x+u)/2}" cy="${(y+v)/2}" r=".047" fill="${hit?'#336dde':'#c4d0e3'}"/>`
+   return `<line x1="${x}" x2="${u}" y1="${y}" y2="${v}" vector-effect="non-scaling-stroke" stroke="${hit?'#718e88':'#e1e6e4'}" stroke-width="${grp.length>1?3:1.7}"/><circle cx="${(x+u)/2}" cy="${(y+v)/2}" r=".047" fill="${hit?'#466861':'#c4d0e3'}"/>`
   }).join('')}</svg>`
  }
  main.innerHTML=`${heading('知识网络','选择一个系统，查看它与其他系统的联系。点击关联中的条目可继续阅读。',`<a class="primary" href="#graph/${(focus||systems.get(active)).focus}">${I('route',17)}查询条目路径</a>`)}
@@ -144,57 +136,28 @@ function categoryMap(ns){
 }
 const inCat=(n,k)=>k==='all'||n.cat===k||'lens-'+n.lens===k;
 function showGroup(s){
- const sysnodes=list.filter(n=>n.system===s.id), opts=categoryMap(sysnodes);
+ const all=list.filter(n=>n.system===s.id), opts=categoryMap(all);
  if(!Object.hasOwn(opts,currentCat))currentCat='all';
- const ns=sysnodes.filter(n=>inCat(n,currentCat));
- $('#entries').innerHTML=`<div class="secthead"><h2>知识条目 <small>${ns.length}</small></h2><div class="rowtools">
- ${select('id="category"','筛选学科',opts,currentCat,'filter')}
- <div class="toggle">${['list','grid'].map((k,i)=>btn('view',k,i?'网格视图':'列表视图',`data-view="${k}" aria-pressed="${mode===k}"`,'plain',17)).join('')}</div></div></div>
- <div class="results ${mode}">${ns.map(n=>row(n)).join('')}</div>`
+ const ns=all.filter(n=>inCat(n,currentCat));
+ $('#entries').innerHTML=`<div class="systemhead"><h1>${esc(s.name)}</h1>${select('id="category"','筛选学科',opts,currentCat)}</div>
+ <div class="results">${ns.map(n=>row(n,false,false,all.indexOf(n)+1)).join('')}</div>`
+}
+function home(s){
+ main.innerHTML=`<section id="entries" aria-label="知识条目"></section>
+  <div class="endlinks"><a href="#graph/${s.focus}">条目关联</a><a href="#topics">专题研读</a></div>
+  ${question(s)}`;
+ showGroup(s)
 }
 function question(s){
  return `<section class="card question"><h2>${I('bulb',22)}思考题</h2><details><summary><span>${s.question}</span><span class="reveal">${I('down',15)}</span></summary><p>${s.answer}</p>${citations(s.refs)}</details></section>`
 }
-function home(s){
- main.innerHTML=`${hero(s)}<div class="division"><section class="card entries" id="entries" aria-label="知识条目"></section>
- <div class="rightside"><section class="card map-card">
- <div class="secthead"><h2>关联图谱</h2><a class="plain" href="#graph/${s.focus}" aria-label="展开关联图谱" title="展开关联图谱">${I('expand',18)}</a></div>
- ${miniMap(s)}<a class="morelink" href="#graph/${s.focus}">查看完整网络 ${I('right',16)}</a>
- </section>${question(s)}
- <section class="card compact"><h2>专题研读</h2>${data.paths.filter(p=>p.ids.some(k=>nodes.get(k).system===s.id)).slice(0,3).map(p=>`<a class="along" href="#topic/${p.id}">${esc(p.name)}${I('next',16)}</a>`).join('')}</section></div></div>`;
- showGroup(s)
-}
 
-const abbrev={'lung-type-ii':'Ⅱ型肺泡细胞','lung-rds':'新生儿 RDS','lung-surfactant':'表面活性物质','endo-c-peptide':'C 肽','kidney-gradient':'髓质渗透梯度','kidney-development':'后肾发育','neuro-ensheathment':'髓鞘演化','endo-development':'胰岛细胞分化','immune-barrier':'鼻黏膜','immune-late':'过敏晚期相','immune-progenitor':'肥大细胞分化','immune-fcer':'FcεRI','msk-anosteocytic':'无骨细胞骨','repro-granulosa':'颗粒细胞','repro-gnrh':'GnRH 受体','skin-ceramides':'神经酰胺','skin-tewl':'表皮失水测定','heart-ventricle':'心脏','heart-myocyte':'心室肌细胞','heart-coupling':'兴奋收缩耦联','heart-hcm':'肥厚型心肌病','heart-septum':'室间隔形成','heart-cycle':'心动周期','heart-output':'心排血量','blood-hb':'血红蛋白','blood-hbb':'β 珠蛋白','blood-delivery':'氧输送量','blood-fetal':'胎儿血红蛋白','blood-oxygen':'血氧含量','blood-assay':'组分分析','lung-exchange':'肺泡气体交换','heart-evolution':'心室分隔','heart-echo':'超声心动图','heart-mavacamten':'玛伐凯泰','heart-starling':'充盈与搏出量','sense-erg':'视网膜电图','heart-myosin':'心肌肌球蛋白'};
-const brief=(n,max=7)=>{const t=abbrev[n.id]||n.name;return t.length<=max?t:t.slice(0,max-1)+'…'};
+
 function neighborIds(k){
  return unique((adj.get(k)||[]).map(e=>e.a===k?e.b:e.a)).filter(i=>nodes.has(i))
 }
-function miniMap(s){
- let keys=neighborIds(s.focus);
- let extras=[];
- if(keys.length<5)for(const k of keys)for(const n of neighborIds(k)){
-   if(n!==s.focus&&!keys.includes(n)&&!extras.some(j=>j.b===n)&&nodes.get(n)?.system===s.id)extras.push({a:k,b:n});
- }
- keys=keys.slice(0,6); extras=extras.slice(0,Math.max(0,5-keys.length));
- const all=[s.focus,...keys,...extras.map(e=>e.b)];
- const positions=all.length===7?[[175,130],[175,34],[277,79],[276,178],[175,229],[74,178],[74,79]]:[[175,129],[175,30],[287,102],[245,207],[97,207],[63,102]];
- const dots=all.map((k,i)=>{const n=nodes.get(k),[x,y]=positions[i];return {n,x,y,col:CAT[n.cat][2]}});
- return `<div class="minimap"><svg viewBox="0 0 350 252" role="img" aria-label="${s.name}的局部关系">
- <defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#dce3ef"/></pattern></defs>
- <rect width="350" height="252" fill="url(#dots)"/>
- ${dots.slice(1).map((p,i)=>{
-   const a=i<keys.length?dots[0]:dots.find(d=>d.n.id===extras[i-keys.length].a);
-   return `<line x1="${a.x}" y1="${a.y}" x2="${p.x}" y2="${p.y}" stroke="${p.col}" stroke-opacity=".42" stroke-width="1.5"/><circle cx="${(a.x+p.x)/2}" cy="${(a.y+p.y)/2}" r="2.3" fill="${p.col}" opacity=".6"/>`
- }).join('')}
- ${dots.map(({n,x,y,col},i)=>{
- const label=esc(brief(n,i?7:6)),w=Math.max(51,[...brief(n,i?7:6)].length*13+10);
- return i?`<a class="satellite" href="#node/${n.id}" aria-label="${esc(n.name)}"><title>${esc(n.name)}</title><g transform="translate(${x},${y})"><circle r="15" fill="${col}" opacity=".13"/><circle r="9" fill="${col}" stroke="#fff" stroke-width="2.5"/><rect x="${-w/2}" y="14" width="${w}" height="21" rx="5" fill="#fff" opacity=".93"/><text x="0" y="29" text-anchor="middle">${label}</text></g></a>`:
- `<a class="satellite" href="#node/${n.id}" aria-label="${esc(n.name)}"><title>${esc(n.name)}</title><g transform="translate(${x},${y})"><circle r="39" fill="#2866e6" opacity=".12"/><circle r="33" fill="#2666e9" stroke="#fff" stroke-width="2.5"/>${label.length>4?`<text class="center" y="-3" text-anchor="middle">${label.slice(0,3)}</text><text class="center" y="13" text-anchor="middle">${label.slice(3)}</text>`:`<text class="center" y="5" text-anchor="middle">${label}</text>`}</g></a>`
- }).join('')}</svg></div>`
-}
+
 const crumbs=(items)=>`<nav class="crumb" aria-label="当前位置">${items.map(([name,url])=>url?`<a href="${url}">${esc(name)}</a>`:`<span>${esc(name)}</span>`).join(I('next',13))}</nav>`;
-const inside=(s,n)=>crumbs([['器官系统','#system/'+s.id],[s.name,'#system/'+s.id],[n]]);
 function citations(ids,open=false){
  if(!ids?.length)return '';
  return `<details class="citations" ${open?'open':''}><summary>${I('book',16)}参考资料 · ${ids.length} ${I('down',14)}</summary>${ids.map(k=>refCard(refs.get(k),true)).join('')}</details>`
@@ -251,25 +214,50 @@ function personRef(n){
  return `<div class="paper-person"><h2>资料来源</h2>${linked(n.source,n.source)}</div>`
 }
 function nodePage(n){
- const s=sysFor(n), profiles=data.profiles[n.id]||[];
- const hasHb=['blood-hb','blood-hbb'].includes(n.id);
- const structureMap={'kidney-aqp2':'aqp','kidney-structure':'aqp','immune-structure':'ige','sense-rhodopsin':'rho','sense-rpe65':'rpe'};
- const model=structureMap[n.id]||(hasHb?'hb':['heart-output','heart-echo','heart-starling'].includes(n.id)?'pump':['blood-anemia','blood-oxygen','blood-delivery'].includes(n.id)?'air':'');
+ const s=sysFor(n), sections=data.profiles[n.id]||[], near=adj.get(n.id);
+ const models={'blood-hb':'hb','blood-hbb':'hb','kidney-aqp2':'aqp','kidney-structure':'aqp','immune-structure':'ige','sense-rhodopsin':'rho','sense-rpe65':'rpe','heart-output':'pump','heart-echo':'pump','heart-starling':'pump','blood-anemia':'air','blood-oxygen':'air','blood-delivery':'air'};
+ const model=models[n.id], calc=['pump','air'].includes(model);
  const ps=data.paths.filter(p=>p.ids.includes(n.id));
- main.innerHTML=`${inside(s,n.name)}<div class="reader-layout"><article class="card paper">
- <div class="topline">${badge(n)}<span class="spacer"></span>${n.personal?btn('edit','pen','编辑个人条目',`data-id="${n.id}"`):''}${savedBtn(n.id)}${btn('copy','link','复制条目链接')}</div>
- <h1>${esc(n.name)}</h1><div class="en">${esc(n.en)}</div>
- <p class="lead">${esc(n.summary)}</p>
- <div class="prose">${n.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
- ${model?'<div id="model"></div>':''}
- ${profiles.map(p=>`<section class="profile"><h2>${p.title}</h2><div class="prose"><p>${p.text}</p></div>${citations(p.refs)}</section>`).join('')}
- ${n.aliases.length?`<div class="aliases"><span>相关名称</span>${n.aliases.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}
- ${personRef(n)}${citations(n.refs,true)}
- <section class="personalnote"><h2>${I('pen',19)}个人笔记</h2><textarea id="note" rows="4" maxlength="16000" placeholder="补记读到的内容、页码或待核对的问题。笔记保存在此浏览器。">${esc(me.notes[n.id])}</textarea><div class="notebar"><span id="notestate">${me.notes[n.id]?'已保存在此浏览器':'仅本机可见，支持导出备份'}</span><button class="linkbtn" data-act="export">导出个人资料</button></div></section>
- </article><div class="rightside"><section class="card compact related"><h2>知识关联 <small>${adj.get(n.id).length}</small></h2>
- <a class="networklink" href="#graph/${n.id}">${I('graph',18)}以此条目展开网络 ${I('right',17)}</a>
- ${adj.get(n.id).map(e=>directed(e,n.id)).join('')}</section>
- ${ps.length?`<section class="card compact"><h2>相关专题</h2>${ps.map(p=>`<a class="along" href="#topic/${p.id}">${p.name}${I('next',14)}</a>`).join('')}</section>`:''}</div></div>`;
+ const book=list.filter(x=>x.system===s.id), pos=book.indexOf(n);
+ const neighbor=(x,back)=>x?`<a href="#node/${x.id}">${back?I('left',15):''}${esc(x.name)}${back?'':I('next',15)}</a>`:'<span></span>';
+ const all=unique([...n.refs,...sections.flatMap(p=>p.refs)]);
+ const cite=ids=>ids.length?`<sup><button class="cite" data-act="cite" data-refs="${ids.join(' ')}" aria-label="查看参考资料 ${ids.map(k=>all.indexOf(k)+1).join('、')}">[${ids.map(k=>all.indexOf(k)+1).join(', ')}]</button></sup>`:'';
+ const mentioned=new Set();
+ // Keep quantities, their units and short expressions together across Chinese line breaks.
+ function typeset(value){
+  const units=/(\d+(?:\.\d+)?) (mL\/\(kg·min\)|mmHg·min\/L|cmH₂O|L\/min|mmHg|m\/s|mL|μm|nm|cm[²³]?|L|s|min|次|名|人|周|搏|个百分点)/g;
+  const equations=/Q = ΔP\/R|σ ≈ Pr\/\(2h\)|SV = EDV − ESV|CO = HR × SV|ΔP ≈ 4v²|πab\/4|[0-9.]+ [÷×] [0-9]+ = [0-9.]+/g;
+  return esc(value).replace(units,'$1\u00a0$2').replace(equations,eq=>'<span class="equation">'+eq+'</span>')
+ }
+ function para(value,ids=[]){
+  let body=n.personal?esc(value):typeset(value);
+  // Only trusted cross-references can generate internal links. Notes stay plain text.
+  if(!n.personal)for(const [term,id] of Object.entries(n.mentions||{})){
+   if(!nodes.has(id)||mentioned.has(id)||!body.includes(esc(term)))continue;
+   body=body.replace(esc(term),()=>`<a href="#node/${id}">${esc(term)}</a>`);mentioned.add(id)
+  }
+  return `<p>${body}${cite(ids)}</p>`
+ }
+ function section(p){
+  const paras=p.text.split('\n').filter(Boolean);
+  return `<section class="profile"><h2>${esc(p.title)}</h2><div class="prose">${paras.map((t,i)=>para(t,i===paras.length-1?p.refs:[])).join('')}</div></section>`
+ }
+ main.innerHTML=`<article class="paper">
+  <div class="topline">${crumbs([[s.name,'#system/'+s.id],[catName(n)]])}
+   <span class="spacer"></span>${n.personal?btn('edit','pen','编辑个人条目',`data-id="${n.id}"`):''}${savedBtn(n.id)}${btn('copy','link','复制条目链接')}</div>
+  <h1>${esc(n.name)}</h1>${n.en?`<div class="en" lang="en">${esc(n.en)}</div>`:''}
+  <div class="prose intro">${n.personal||n.system!=='heart'?para(n.summary):''}${n.body.map((p,i)=>para(p,i===n.body.length-1?n.refs:[])).join('')}</div>
+  ${sections.map(section).join('')}
+  ${calc?`<details class="extra"><summary>${model==='pump'?'心排血量试算':'氧输送量试算'}</summary><div id="model"></div></details>`:model?'<div id="model"></div>':''}
+  ${personRef(n)}${citations(all)}
+  ${near.length?`<details class="extra related"><summary>相关条目 · ${neighborIds(n.id).length}</summary>
+    ${near.map(e=>directed(e,n.id)).join('')}<a class="networklink" href="#graph/${n.id}">查看知识网络 ${I('right',16)}</a>
+    ${ps.map(p=>`<a class="along" href="#topic/${p.id}">专题 · ${esc(p.name)}${I('next',14)}</a>`).join('')}</details>`:''}
+  <details class="extra personalnote" ${me.notes[n.id]?'open':''}><summary>个人笔记</summary>
+   <textarea id="note" rows="4" maxlength="16000" placeholder="补充内容或页码">${esc(me.notes[n.id])}</textarea>
+   <div class="notebar"><span id="notestate">${me.notes[n.id]?'已保存在此浏览器':'仅保存在当前浏览器'}</span><button class="linkbtn" data-act="export">导出个人资料</button></div></details>
+  <nav class="paging" aria-label="相邻条目">${neighbor(book[pos-1],true)}${neighbor(book[pos+1],false)}</nav>
+ </article>`;
  if(model)cleanup=window.medModel($('#model'),model,I);
 }
 
@@ -326,7 +314,7 @@ function localGraph(ids){
   if(e.a!==mid.id)[a,b]=[b,a];
   let txt=esc(e.r),tt=txt.length>6?'':txt;
   const x=p.x*.53+pos[0].x*.47,y=p.y*.53+pos[0].y*.47;
-  return `<path d="M${a.x} ${a.y}L${x} ${y}L${b.x} ${b.y}" fill="none" stroke="#9cb4db" stroke-width="1.5" marker-mid="url(#dest)"/><text x="${x}" y="${y+(p.y>pos[0].y+1?18:-12)}" class="svg-relation" text-anchor="middle">${tt}</text>`
+  return `<path d="M${a.x} ${a.y}L${x} ${y}L${b.x} ${b.y}" fill="none" stroke="#9caeab" stroke-width="1.5" marker-mid="url(#dest)"/><text x="${x}" y="${y+(p.y>pos[0].y+1?18:-12)}" class="svg-relation" text-anchor="middle">${tt}</text>`
  });
  return `<div class="graph-frame"><div class="graph-zone" style="height:${h}px"><svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dest" orient="auto" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><path fill="#688ac4" d="M0 0 10 5 0 10Z"/></marker></defs>${lines.join('')}</svg>${points.join('')}</div></div>`
 }
@@ -422,7 +410,7 @@ function search(t){
  if(a.some(v=>v.startsWith(query)))return 2;
  if(a.some(v=>v.includes(query)))return 3;
  if(norm([catName(n),sysFor(n).name,n.summary].join('')).includes(query))return 4;
- if(norm([n.body.join(''),me.notes[n.id],...(data.profiles[n.id]||[]).map(p=>p.text)].join('')).includes(query))return 5;
+ if(norm([n.body.join(''),me.notes[n.id],...(data.profiles[n.id]||[]).map(p=>p.title+p.text)].join('')).includes(query))return 5;
  return Infinity
  };
  const found=query?list.map(n=>[n,rank(n)]).filter(x=>x[1]<Infinity).sort((a,b)=>a[1]-b[1]).map(x=>x[0]):['blood-hb','heart-output','kidney-aqp2','endo-insulin','sense-rhodopsin'].map(k=>nodes.get(k));
@@ -522,7 +510,7 @@ function about(){
  <article class="card paper about"><h2>如何阅读</h2><p>图谱从一个器官的结构和功能出发，追溯组织、细胞与分子的作用，再进入发育、进化、疾病、药理和实验方法。首批 ${data.nodes.length} 个条目选取了 ${systems.size} 个系统中的代表性问题。</p>
  <p>在<a href="#subject">学科索引</a>中可按学科浏览条目，比较不同器官的共同机制。在<a href="#graph/lung-exchange/blood-delivery">知识网络</a>中选择起点和终点，可查询相邻概念之间的最短路径。箭头旁的文字说明具体关系。结构归属、实验测量、群体关联与机制证据需要分别理解。<a href="#topics">专题研读</a>按问题组织阅读顺序。各系统思考题为自拟练习。</p>
  <h2>文献与资料</h2><p>条目下方列出书刊、研究、数据库记录或药品说明书，尽可能定位到具体章节、图表和摘要。<a href="#library">文献库</a>按原始链接合并同一版本中的不同章节，可筛选并导出 RIS。将文件导入 Zotero 后即可在本地管理书目。网站不读取个人文库。</p>
- <p>系统封面与目录插图由生成式工具制作，用于导航。<a href="#node/blood-hb">血红蛋白模型</a>采用公开的 ${linked(refs.get('pdb2').url,'2HHB')} 和 ${linked(refs.get('pdb1').url,'1HHO')} 坐标。另可观察<a href="#node/kidney-structure">人水通道蛋白 2</a>、<a href="#node/immune-structure">IgE 受体复合物</a>、<a href="#node/sense-rhodopsin">视紫红质</a>和<a href="#node/sense-rpe65">RPE65</a>的实验结构。模型以相邻 Cα 原子的连线表示主链，仅标示部分配体。生理计算采用教学示例，药物部分讨论研究证据，不提供个人诊疗方案。</p>
+ <p><a href="#node/blood-hb">血红蛋白模型</a>采用公开的 ${linked(refs.get('pdb2').url,'2HHB')} 和 ${linked(refs.get('pdb1').url,'1HHO')} 坐标。另可观察<a href="#node/kidney-structure">人水通道蛋白 2</a>、<a href="#node/immune-structure">IgE 受体复合物</a>、<a href="#node/sense-rhodopsin">视紫红质</a>和<a href="#node/sense-rpe65">RPE65</a>的实验结构。模型以相邻 Cα 原子的连线表示主链，仅标示部分配体。生理计算采用教学示例，药物部分讨论研究证据，不提供个人诊疗方案。</p>
  <h2>如何补充</h2><p>在任一条目页点击「添加条目」可把新知识与当前条目连接。学科支持自定义，个人资料保存在当前浏览器的本地存储中。前往<a href="#personal">我的条目</a>可导出、合并备份。公共条目由 ${linked('https://github.com/Forest1207/medical-atlas','GitHub 仓库')}维护。</p></article>`
 }
 
@@ -573,7 +561,10 @@ document.addEventListener('click',async ev=>{
   case 'save': save(id);break;
   case 'search':searchBox();break;
   case 'close':closeModal();break;
-  case 'view':mode=b.dataset.view;showGroup(systems.get(active));break;
+  case 'cite':{
+   const ids=b.dataset.refs.split(' ').filter(k=>refs.has(k));
+   showModal(dialogHeader('本段参考资料')+'<div class="inside">'+ids.map(k=>refCard(refs.get(k),true)).join('')+'</div>');break
+  }
   case 'ris':exportRIS([refs.get(id)]);break;
   case 'risall':exportRIS(ctx.visible);break;
   case 'used':used(id);break;
@@ -602,7 +593,7 @@ document.addEventListener('submit',ev=>{
 });
 document.addEventListener('change',ev=>{
  const t=ev.target;
- if(t.id==='category'){currentCat=t.value;showGroup(systems.get(active))}
+ if(t.id==='category'){currentCat=t.value;showGroup(systems.get(active));$('#category').focus({preventScroll:true})}
  if(t.id==='refsystem'||t.id==='refkind'||t.id==='pdfonly')showRefs();
  if(t.name==='cat')$('#lensrow').hidden=t.value!=='custom';
  if(t.name==='to'||t.name==='from')$('[data-act=swap]').disabled=!$('[name=to]').value;

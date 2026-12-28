@@ -4,6 +4,8 @@
 
 本项目以器官系统为入口，把解剖和组织、正常功能、细胞与分子、病理改变、发育、进化、干预靶点及研究方法联系起来。首批选取 12 个系统的 156 个条目，建立 239 条有向关系、12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。每个系统各有一道自拟思考题。
 
+从[心血管系统](https://forest1207.github.io/medical-atlas/#system/heart)可以依次阅读 13 个条目。点正文中的术语可转到相关条目，点小节后的引文序号可查看原文及定位。书目与个人笔记分别位于「文献库」和「我的条目」，「更多」收纳学科索引、专题和知识网络。
+
 从[系统全图](https://forest1207.github.io/medical-atlas/#network)可以查看跨系统联系。从[氧输送专题](https://forest1207.github.io/medical-atlas/#topic/carry)可依次研读气血屏障、血红蛋白、氧解离曲线、动脉血氧含量与心排血量。条目中的实验、队列研究和临床试验均标明适用对象或研究条件，研究结果用于医学学习。
 
 ## 浏览与个人补充
@@ -12,13 +14,13 @@
 - 点击关联图中的节点，或在知识网络中指定两个条目。路径计算允许沿相反方向阅读已记录的关系，箭头仍表示原来的关系方向。路径本身不表示因果推断。
 - 在「添加条目」中选择器官系统、学科、名称、正文及关联。可自定义学科。在条目下方补记原文页码和笔记。
 - 个人条目、书签、笔记和阅读进度保存在浏览器的本地存储。不同设备、不同浏览器、线上页面和本地文件各有独立的存储。使用「我的条目」导出和合并 JSON 备份。请勿记录患者身份信息。
-- 文献库汇集书目、数据库记录与阅读定位，RIS 支持单条和筛选后批量导出。选择「仅显示有公开 PDF 的资料」可以查阅 39 份原文、作者稿、药品说明书和补充材料。PDF 按原始站点链接，阅读定位采用原文件的页序。7 个结构条目可直接访问 PDB 坐标。书目可以导入 Zotero。此仓库未包含私人文库、教材或论文附件。
+- 文献库汇集书目、数据库记录与阅读定位，RIS 支持单条和筛选后批量导出。选择「仅显示有公开 PDF 的资料」可以查阅 51 份原文、作者稿、药品说明书和补充材料。PDF 按原始站点链接，阅读定位采用原文件的页序。7 个结构条目可直接访问 PDB 坐标。书目可以导入 Zotero。此仓库未包含私人文库、教材或论文附件。
 
 ## 数据与图示
 
-医学内容见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 包含按专题展开的深入阅读。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。共同机制的比较阅读见 [themes.js](docs/data/themes.js)。
+医学内容见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 按条目标识保存各节标题、段落和引用，段落用换行符分隔。`mentions` 将正文术语对应到已有条目。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。共同机制的比较阅读见 [themes.js](docs/data/themes.js)。
 
-目录和封面采用生成式绘制的装饰插图。结构视图采用 RCSB PDB 公开数据 [2HHB](https://www.rcsb.org/structure/2HHB) 和 [1HHO](https://www.rcsb.org/structure/1HHO)，按生物学组装体 1 提取 Cα 坐标、血红素中心和氧配体。1HHO 用存档的 BIOMT 矩阵重建第二对亚基。[PDB 数据使用说明](https://www.rcsb.org/pages/usage-policy)。两套晶体结构用于独立观察，结合速率和亲和力需借助功能实验测定。另提供 [4NEF](https://www.rcsb.org/structure/4NEF) 的四条链、[2WQR](https://www.rcsb.org/structure/2WQR) 与 [2Y7Q](https://www.rcsb.org/structure/2Y7Q) 的游离及受体结合态 IgE Fc、[1F88](https://www.rcsb.org/structure/1F88) 和 [3FSN](https://www.rcsb.org/structure/3FSN) 的 A 链。主链连线在缺失残基处断开。生理学计算使用可调的教学设定。
+结构视图采用 RCSB PDB 公开数据 [2HHB](https://www.rcsb.org/structure/2HHB) 和 [1HHO](https://www.rcsb.org/structure/1HHO)，按生物学组装体 1 提取 Cα 坐标、血红素中心和氧配体。1HHO 用存档的 BIOMT 矩阵重建第二对亚基。[PDB 数据使用说明](https://www.rcsb.org/pages/usage-policy)。两套晶体结构用于独立观察，结合速率和亲和力需借助功能实验测定。另提供 [4NEF](https://www.rcsb.org/structure/4NEF) 的四条链、[2WQR](https://www.rcsb.org/structure/2WQR) 与 [2Y7Q](https://www.rcsb.org/structure/2Y7Q) 的游离及受体结合态 IgE Fc、[1F88](https://www.rcsb.org/structure/1F88) 和 [3FSN](https://www.rcsb.org/structure/3FSN) 的 A 链。主链连线在缺失残基处断开。生理学计算使用可调的教学设定。
 
 ## 维护
 

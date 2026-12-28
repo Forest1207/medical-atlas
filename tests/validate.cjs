@@ -21,6 +21,7 @@ const linked=new Map(nodes.map(n=>[n.id,new Set()]));
 const used=new Set();
 function checkRefs(row){
  assert(Array.isArray(row.refs)&&row.refs.length);
+ assert.equal(new Set(row.refs).size,row.refs.length,'duplicated citation');
  for(let ref of row.refs){assert(R.has(ref),String(ref));used.add(ref)}
 }
 for(let s of systems){
@@ -39,6 +40,12 @@ for(let n of nodes){
  assert(S.has(n.system)&&categories.includes(n.cat)&&n.body.length>=2&&n.body.every(p=>p.trim()),n.id);
  assert(n.summary&&n.name&&n.en&&Array.isArray(n.aliases),n.id);
  checkRefs(n)
+ const sections=profiles[n.id]||[];
+ for(const part of sections)assert(part.title?.trim()&&part.text?.trim(),n.id+' empty section');
+ const body=[...n.body,...sections.map(p=>p.text)].join('\n');
+ for(const [phrase,id]of Object.entries(n.mentions||{})){
+  assert(id!==n.id&&N.has(id)&&phrase.trim()&&body.includes(phrase),n.id+' invalid cross-reference '+phrase)
+ }
 }
 const rels=new Set();
 for(let e of edges){
@@ -97,4 +104,11 @@ for(const r of sources){
   assert(Number.isInteger(r.pdf.page) && r.pdf.page>0)
  }
  if(r.coordinates)assert(/^https:\/\/files\.rcsb\.org\/download\/[0-9A-Z]{4}\.pdb$/.test(r.coordinates))
+}
+
+// The reading index must work without the archived decorative illustrations.
+const html=read('docs/index.html'), app=read('docs/app.js'),style=read('docs/atlas.css');
+assert(!/assets\/(heart|systems)\.webp/.test(html+style+app),'decorative artwork loaded on the reading route');
+for(const [bundle,globalName]of [['atlas','MEDICAL_ATLAS'],['themes','MEDICAL_THEMES']]){
+ assert(html.includes('data/'+bundle+'.js')&&app.includes('window.'+globalName))
 }
