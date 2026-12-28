@@ -5465,7 +5465,7 @@ window.MEDICAL_ATLAS = {
       "author": "Linda S. Costanzo",
       "year": "2018",
       "url": "https://lccn.loc.gov/2017002153",
-      "where": "第 4 章，图 4.18、4.21–4.23，第 144–151、156–157 页。第 5 章，第 216–220 页",
+      "where": "第 4 章，图 4.1、4.18、4.21–4.23，第 118、144–151、156–157 页。第 5 章，第 216–222 页",
       "kind": "教材",
       "isbn": "9780323478816",
       "creators": [
@@ -5532,7 +5532,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "184",
       "issue": "1",
-      "pages": "7-22"
+      "pages": "7-22",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7078965.1/PMC7078965.1.pdf",
+        "page": 9
+      }
     },
     {
       "id": "heart-evolution",
@@ -5565,7 +5569,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "461",
       "issue": "7260",
-      "pages": "95-98"
+      "pages": "95-98",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2753965.1/PMC2753965.1.pdf",
+        "page": 8
+      }
     },
     {
       "id": "heart-guide",
@@ -5588,7 +5596,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "7",
       "issue": "1",
-      "pages": "G1-G18"
+      "pages": "G1-G18",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7040881.1/PMC7040881.1.pdf",
+        "page": 7
+      }
     },
     {
       "id": "hcm",
@@ -5612,7 +5624,11 @@ window.MEDICAL_ATLAS = {
       "year": "",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=669c936b-3ee6-4e36-8a22-79dd11b1255b",
       "where": "美国说明书，黑框警告及第 12.1、14 节",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=669c936b-3ee6-4e36-8a22-79dd11b1255b&type=pdf",
+        "page": 16
+      }
     },
     {
       "id": "heart-myoflow",
@@ -5657,7 +5673,12 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "396",
       "issue": "10253",
-      "pages": "759-769"
+      "pages": "759-769",
+      "pdf": {
+        "url": "https://discovery.ucl.ac.uk/id/eprint/10116113/3/Elliott_Dr.%20Olivotto%20Mavacamten%20manuscript_Revised_Submitted_clean.pdf",
+        "page": 5,
+        "edition": "作者稿"
+      }
     },
     {
       "id": "blood-rbcstudy",
@@ -5683,7 +5704,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "120",
       "issue": "44",
-      "pages": "e2300095120"
+      "pages": "e2300095120",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10622898.1/PMC10622898.1.pdf",
+        "page": 2
+      }
     },
     {
       "id": "blood-variant",
@@ -5704,7 +5729,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "3",
       "issue": "3",
-      "pages": "a011858"
+      "pages": "a011858",
+      "pdf": {
+        "url": "https://perspectivesinmedicine.cshlp.org/content/3/3/a011858.full.pdf",
+        "page": 6
+      }
     },
     {
       "id": "blood-polymer",
@@ -5745,7 +5774,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "110",
       "issue": "2865",
-      "pages": "543-548"
+      "pages": "543-548",
+      "pdf": {
+        "url": "https://digirepo.nlm.nih.gov/ext/document/101584639X278/PDF/101584639X278.pdf",
+        "page": 2
+      }
     },
     {
       "id": "blood-ingram",
@@ -5804,7 +5837,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "192",
       "issue": "1",
-      "pages": "178-186"
+      "pages": "178-186",
+      "pdf": {
+        "url": "https://ora.ox.ac.uk/objects/uuid:56e81d9f-45ff-4225-b312-f118fff447f7/files/m409dba54cedce624cc98bd4647ad9258",
+        "page": 5
+      }
     },
     {
       "id": "blood-hydrox",
@@ -5901,7 +5938,11 @@ window.MEDICAL_ATLAS = {
       "creators": [
         "Bender, M. A.",
         "Carlberg, Katie"
-      ]
+      ],
+      "pdf": {
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK1377/bin/sickle-hemo_assays.pdf",
+        "page": 1
+      }
     },
     {
       "id": "pdb2",
@@ -5911,7 +5952,8 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.rcsb.org/structure/2HHB",
       "where": "生物学组装体 1，链 A、B、C、D 与 HEM 配体，X 射线衍射",
       "kind": "数据库",
-      "doi": "10.2210/pdb2HHB/pdb"
+      "doi": "10.2210/pdb2HHB/pdb",
+      "coordinates": "https://files.rcsb.org/download/2HHB.pdb"
     },
     {
       "id": "pdb1",
@@ -5921,7 +5963,8 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.rcsb.org/structure/1HHO",
       "where": "生物学组装体 1，链 A、B 及对称拷贝，HEM 与 OXY 配体",
       "kind": "数据库",
-      "doi": "10.2210/pdb1HHO/pdb"
+      "doi": "10.2210/pdb1HHO/pdb",
+      "coordinates": "https://files.rcsb.org/download/1HHO.pdb"
     },
     {
       "id": "uni",
@@ -5997,7 +6040,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "134",
       "issue": "4",
-      "pages": "867-875.e1"
+      "pages": "867-875.e1",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4188983.1/PMC4188983.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "cross-renal",
@@ -6015,7 +6062,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "11",
       "issue": "18",
-      "pages": "e026668"
+      "pages": "e026668",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9683650.1/PMC9683650.1.pdf",
+        "page": 4
+      }
     },
     {
       "id": "cross-avp",
@@ -6038,7 +6089,11 @@ window.MEDICAL_ATLAS = {
       ],
       "volume": "13",
       "issue": "1",
-      "pages": "206-218"
+      "pages": "206-218",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9955619.1/PMC9955619.1.pdf",
+        "page": 2
+      }
     },
     {
       "id": "rs334",
@@ -6082,7 +6137,7 @@ window.MEDICAL_ATLAS = {
       "author": "Linda S. Costanzo",
       "year": "2018",
       "url": "https://lccn.loc.gov/2017002153",
-      "where": "第 5 章，第 199–200、202–203 页，肺顺应性、表面张力及图 5.11",
+      "where": "第 5 章，第 190、199–200、202–203 页，肺泡壁、肺顺应性、表面张力及图 5.11",
       "kind": "教材",
       "isbn": "9780323478816",
       "creators": [
@@ -6162,7 +6217,11 @@ window.MEDICAL_ATLAS = {
       "year": "",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99bef307-00bd-4379-9f45-ede1380e74d4",
       "where": "第 11 节成分，第 12.1–12.3 节作用机制及表面张力测量，第 14 节表 2",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=99bef307-00bd-4379-9f45-ede1380e74d4&type=pdf",
+        "page": 7
+      }
     },
     {
       "id": "sa-ga",
@@ -6267,7 +6326,11 @@ window.MEDICAL_ATLAS = {
       "year": "",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f5c91e6-6377-ca94-e063-6294a90a2f99",
       "where": "第 12.1、12.2 节，质子泵抑制和胃酸分泌效应",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=4f5c91e6-6377-ca94-e063-6294a90a2f99&type=pdf",
+        "page": 22
+      }
     },
     {
       "id": "sa-gm",
@@ -6379,7 +6442,11 @@ window.MEDICAL_ATLAS = {
       "issue": "11",
       "pages": "e113686",
       "doi": "10.1371/journal.pone.0113686",
-      "journal": "PloS one"
+      "journal": "PloS one",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4245216.1/PMC4245216.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sa-kw",
@@ -6452,7 +6519,11 @@ window.MEDICAL_ATLAS = {
       "year": "",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d87168b9-f103-4ba5-b0b3-0656d1c81da2",
       "where": "第 12.1、12.2 节，V₂受体激动和尿液渗透浓度改变",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=d87168b9-f103-4ba5-b0b3-0656d1c81da2&type=pdf",
+        "page": 12
+      }
     },
     {
       "id": "sa-ks",
@@ -6478,7 +6549,11 @@ window.MEDICAL_ATLAS = {
       "issue": "17",
       "pages": "6305-6310",
       "doi": "10.1073/pnas.1321406111",
-      "journal": "Proceedings of the National Academy of Sciences of the United States of America"
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pdf": {
+        "url": "https://scholarlypublications.universiteitleiden.nl/download/1887/44204/1?col=81522199430002711",
+        "page": 2
+      }
     },
     {
       "id": "sa-kx",
@@ -6488,7 +6563,8 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.rcsb.org/structure/4NEF",
       "where": "结构条目 4NEF，实验方法、来源物种及 2.75 Å 分辨率",
       "kind": "数据库",
-      "doi": "10.2210/pdb4NEF/pdb"
+      "doi": "10.2210/pdb4NEF/pdb",
+      "coordinates": "https://files.rcsb.org/download/4NEF.pdb"
     },
     {
       "id": "sa-ea",
@@ -6603,7 +6679,11 @@ window.MEDICAL_ATLAS = {
       "volume": "6",
       "pages": "e24149",
       "doi": "10.7554/elife.24149",
-      "journal": "eLife"
+      "journal": "eLife",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5344670.1/PMC5344670.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sa-eg",
@@ -6631,7 +6711,11 @@ window.MEDICAL_ATLAS = {
       "year": "",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=744a5cca-7863-491a-b43a-1b649791702c",
       "where": "第 12.1 节，磺脲受体、钾通道关闭和促胰岛素分泌",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=744a5cca-7863-491a-b43a-1b649791702c&type=pdf",
+        "page": 13
+      }
     },
     {
       "id": "sa-ed",
@@ -6656,7 +6740,11 @@ window.MEDICAL_ATLAS = {
       "volume": "6",
       "pages": "e27564",
       "doi": "10.7554/elife.27564",
-      "journal": "eLife"
+      "journal": "eLife",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5540466.1/PMC5540466.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sa-ee",
@@ -6737,7 +6825,11 @@ window.MEDICAL_ATLAS = {
       "issue": "2",
       "pages": "161-175",
       "doi": "10.1007/s00401-014-1305-z",
-      "journal": "Acta neuropathologica"
+      "journal": "Acta neuropathologica",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4102831.1/PMC4102831.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sb-assembly",
@@ -6757,7 +6849,11 @@ window.MEDICAL_ATLAS = {
       "issue": "2",
       "pages": "104-110",
       "doi": "10.1177/1073858417710897",
-      "journal": "The Neuroscientist : a review journal bringing neurobiology, neurology and psychiatry"
+      "journal": "The Neuroscientist : a review journal bringing neurobiology, neurology and psychiatry",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5846858.1/PMC5846858.1.pdf",
+        "page": 3
+      }
     },
     {
       "id": "sb-lamprey",
@@ -6785,7 +6881,11 @@ window.MEDICAL_ATLAS = {
       "issue": "29",
       "pages": "6586-6596",
       "doi": "10.1523/jneurosci.1034-18.2018",
-      "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience"
+      "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+      "pdf": {
+        "url": "https://www.jneurosci.org/content/jneuro/38/29/6586.full.pdf",
+        "page": 4
+      }
     },
     {
       "id": "sb-vep",
@@ -6822,7 +6922,11 @@ window.MEDICAL_ATLAS = {
       "year": "2025",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=974fb2af-7012-4989-b330-e44a31c9c3e5",
       "where": "第 1、12.1、14 节，成人多发性硬化与计时步行",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=974fb2af-7012-4989-b330-e44a31c9c3e5&type=pdf",
+        "page": 9
+      }
     },
     {
       "id": "sb-visual-guide",
@@ -6847,7 +6951,11 @@ window.MEDICAL_ATLAS = {
       "issue": "1",
       "pages": "1-26",
       "doi": "10.1007/s10633-017-9621-y",
-      "journal": "Documenta ophthalmologica. Advances in ophthalmology"
+      "journal": "Documenta ophthalmologica. Advances in ophthalmology",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5811581.1/PMC5811581.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sb-bone",
@@ -6932,7 +7040,11 @@ window.MEDICAL_ATLAS = {
       "issue": "10",
       "pages": "1235-1241",
       "doi": "10.1038/nm.2448",
-      "journal": "Nature medicine"
+      "journal": "Nature medicine",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3192296.1/PMC3192296.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sb-prolia",
@@ -6941,7 +7053,11 @@ window.MEDICAL_ATLAS = {
       "year": "2026",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88",
       "where": "第 11、12.1、12.2、14.1 节，表 3，绝经后骨质疏松女性",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88&type=pdf",
+        "page": 21
+      }
     },
     {
       "id": "sb-imaging",
@@ -7012,7 +7128,11 @@ window.MEDICAL_ATLAS = {
       "issue": "10",
       "pages": "5318",
       "doi": "10.3390/ijms23105318",
-      "journal": "International journal of molecular sciences"
+      "journal": "International journal of molecular sciences",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9140947.1/PMC9140947.1.pdf",
+        "page": 4
+      }
     },
     {
       "id": "sb-cytokine",
@@ -7061,7 +7181,11 @@ window.MEDICAL_ATLAS = {
       "issue": "4",
       "pages": "1257-1269",
       "doi": "10.1083/jcb.101.4.1257",
-      "journal": "The Journal of cell biology"
+      "journal": "The Journal of cell biology",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2113922.1/PMC2113922.1.pdf",
+        "page": 3
+      }
     },
     {
       "id": "sb-amniotes",
@@ -7086,7 +7210,11 @@ window.MEDICAL_ATLAS = {
       "issue": "12",
       "pages": "3194-3205",
       "doi": "10.1093/molbev/msu251",
-      "journal": "Molecular biology and evolution"
+      "journal": "Molecular biology and evolution",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4245816.1/PMC4245816.1.pdf",
+        "page": 3
+      }
     },
     {
       "id": "sb-dupixent",
@@ -7095,7 +7223,11 @@ window.MEDICAL_ATLAS = {
       "year": "2026",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=595f437d-2729-40bb-9c62-c8ece1f82780",
       "where": "第 11、12.1 节，两类受体复合物与 IL-4Rα",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=595f437d-2729-40bb-9c62-c8ece1f82780&type=pdf",
+        "page": 30
+      }
     },
     {
       "id": "sb-solo",
@@ -7219,7 +7351,8 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.rcsb.org/structure/1F88",
       "where": "条目 1F88，牛视紫红质 X 射线晶体结构，分辨率 2.80 Å",
       "kind": "数据库",
-      "doi": "10.2210/pdb1F88/pdb"
+      "doi": "10.2210/pdb1F88/pdb",
+      "coordinates": "https://files.rcsb.org/download/1F88.pdb"
     },
     {
       "id": "sb-pdb-rpe65",
@@ -7229,7 +7362,8 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.rcsb.org/structure/3FSN",
       "where": "条目 3FSN，牛 RPE65 的 X 射线晶体结构，分辨率 2.14 Å",
       "kind": "数据库",
-      "doi": "10.2210/pdb3FSN/pdb"
+      "doi": "10.2210/pdb3FSN/pdb",
+      "coordinates": "https://files.rcsb.org/download/3FSN.pdb"
     },
     {
       "id": "sb-optic-cup",
@@ -7305,7 +7439,11 @@ window.MEDICAL_ATLAS = {
       "year": "2022",
       "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=08313a24-e7ce-457a-bb3f-161bc45517ee",
       "where": "第 1、12.1、12.2、14 节，研究 2 的双眼多照度行走测试",
-      "kind": "药品说明书"
+      "kind": "药品说明书",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=08313a24-e7ce-457a-bb3f-161bc45517ee&type=pdf",
+        "page": 12
+      }
     },
     {
       "id": "sb-vision-trial",
@@ -7419,7 +7557,8 @@ window.MEDICAL_ATLAS = {
       "title": "The high-affinity complex between IgE and its receptor Fc epsilon RI",
       "url": "https://www.rcsb.org/structure/2Y7Q",
       "where": "PDB 2Y7Q，实验数据与关联论文摘要，复合物结构",
-      "doi": "10.2210/pdb2Y7Q/pdb"
+      "doi": "10.2210/pdb2Y7Q/pdb",
+      "coordinates": "https://files.rcsb.org/download/2Y7Q.pdb"
     },
     {
       "id": "sc-free",
@@ -7429,7 +7568,8 @@ window.MEDICAL_ATLAS = {
       "title": "The high resolution crystal structure of IgE Fc",
       "url": "https://www.rcsb.org/structure/2WQR",
       "where": "PDB 2WQR，实验数据与关联论文摘要，游离 Fc 段",
-      "doi": "10.2210/pdb2WQR/pdb"
+      "doi": "10.2210/pdb2WQR/pdb",
+      "coordinates": "https://files.rcsb.org/download/2WQR.pdb"
     },
     {
       "id": "sc-evolution",
@@ -7468,7 +7608,11 @@ window.MEDICAL_ATLAS = {
       "year": "2026",
       "title": "Xolair (omalizumab) · Prescribing information",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f6a2191-adfb-48b9-9bfa-0d9920479f0d",
-      "where": "2026 年 8 月修订，12.1 作用机制、12.2 药效学中哮喘研究的血清 IgE 结果"
+      "where": "2026 年 8 月修订，12.1 作用机制、12.2 药效学中哮喘研究的血清 IgE 结果",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=7f6a2191-adfb-48b9-9bfa-0d9920479f0d&type=pdf",
+        "page": 25
+      }
     },
     {
       "id": "sc-nasal",
@@ -7549,7 +7693,11 @@ window.MEDICAL_ATLAS = {
       "issue": "10",
       "pages": "e46682",
       "doi": "10.1371/journal.pone.0046682",
-      "journal": "PloS one"
+      "journal": "PloS one",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3465272.1/PMC3465272.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sc-humanfusion",
@@ -7594,7 +7742,11 @@ window.MEDICAL_ATLAS = {
       "volume": "6",
       "pages": "107",
       "doi": "10.1186/1742-4690-6-107",
-      "journal": "Retrovirology"
+      "journal": "Retrovirology",
+      "pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2789053.1/PMC2789053.1.pdf",
+        "page": 1
+      }
     },
     {
       "id": "sc-pe",
@@ -7649,7 +7801,11 @@ window.MEDICAL_ATLAS = {
       "issue": "5",
       "pages": "649-658",
       "doi": "10.1172/jci17189",
-      "journal": "The Journal of clinical investigation"
+      "journal": "The Journal of clinical investigation",
+      "pdf": {
+        "url": "https://www.jci.org/articles/view/17189/files/pdf",
+        "page": 3
+      }
     },
     {
       "id": "sc-doppler",
@@ -7658,7 +7814,11 @@ window.MEDICAL_ATLAS = {
       "year": "2021",
       "title": "ISUOG Practice Guidelines (updated): use of Doppler velocimetry in obstetrics",
       "url": "https://www.isuog.org/static/d1d7096b-fc0d-4efd-902fdb057c324f3c/ISUOG-Practice-Guidelines-updated-Doppler-velocimetry-obstetrics.pdf#page=7",
-      "where": "Which indices should be used? 一节，搏动指数与最大流速包络线的时间平均值"
+      "where": "Which indices should be used? 一节，搏动指数与最大流速包络线的时间平均值",
+      "pdf": {
+        "url": "https://www.isuog.org/static/d1d7096b-fc0d-4efd-902fdb057c324f3c/ISUOG-Practice-Guidelines-updated-Doppler-velocimetry-obstetrics.pdf",
+        "page": 7
+      }
     },
     {
       "id": "sc-cohort",
@@ -7690,7 +7850,11 @@ window.MEDICAL_ATLAS = {
       "year": "2024",
       "title": "Cetrorelix acetate for injection",
       "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b3057ac-6cac-4509-a355-df76247b992c",
-      "where": "2024 年 9 月修订，临床药理和适应证两节"
+      "where": "2024 年 9 月修订，临床药理和适应证两节",
+      "pdf": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=9b3057ac-6cac-4509-a355-df76247b992c&type=pdf",
+        "page": 1
+      }
     }
   ]
 };

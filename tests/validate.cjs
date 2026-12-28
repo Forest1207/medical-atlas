@@ -88,3 +88,13 @@ for(let [id,counts] of Object.entries({'4NEF':[239,233,236,232],'2WQR':[319,323]
 }
 assert.equal(proteins['1F88'][0].ligand.length,20);assert.equal(proteins['3FSN'][0].ligand.length,1);
 console.log('PASS',JSON.stringify({systems:S.size,entries:N.size,relations:rels.size,crossSystem:edges.filter(e=>N.get(e.a).system!==N.get(e.b).system).length,topics:paths.length,citationLocations:sources.length,sources:new Set(sources.map(s=>s.url)).size,themes:themes.length,structures:Object.keys({...xyz,...proteins})}));
+
+for(const r of sources){
+ if(r.pdf){
+  const u=new URL(r.pdf.url);
+  assert(u.protocol==='https:' && !u.password && !u.username && !u.hash && !u.port);
+  assert(!u.search || /^\?(setid=[0-9a-f-]+&type=pdf|col=\d+)$/.test(u.search));
+  assert(Number.isInteger(r.pdf.page) && r.pdf.page>0)
+ }
+ if(r.coordinates)assert(/^https:\/\/files\.rcsb\.org\/download\/[0-9A-Z]{4}\.pdb$/.test(r.coordinates))
+}

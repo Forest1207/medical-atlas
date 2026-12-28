@@ -214,13 +214,26 @@ function zotero(r){
  if(valid(id.file))s+=open('zotero://select/library/items/'+id.file,'结构文件','layers');
  return s
 }
+function hasPDF(r){
+ return Boolean(r.pdf||zLocal?.items?.[r.id]?.pdf)
+}
+function material(r){
+ const direct=zLocal?.items?.[r.id];
+ if(r.pdf&&!direct?.pdf){
+  const label=r.pdf.edition?r.pdf.edition+' PDF':r.kind==='药品说明书'?'说明书 PDF':'公开 PDF';
+  const page=r.pdf.page>1?'#page='+r.pdf.page:'';
+  return linked(r.pdf.url+page,label,'out directdoc')
+ }
+ if(r.coordinates&&!direct?.file)return linked(r.coordinates,'PDB 坐标','out directdoc');
+ return ''
+}
 function refCard(r,small=false){
  if(!r)return '';
  return `<article class="ref ${small?'refsmall':''}"><div class="refbody">
  <div class="meta"><span>${esc(r.kind)}</span> ${esc([r.author,r.year,r.journal].filter(Boolean).join(' · '))}</div>
  ${linked(r.url,r.title,'reftitle')}
  <p>${esc(r.where)}</p>
- <div class="rsopts">${zotero(r)}${r.doi?linked('https://doi.org/'+r.doi,'DOI '+r.doi):r.isbn?`<span>ISBN ${r.isbn}</span>`:''}${r.pmid?linked('https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/','PMID '+r.pmid):''}
+ <div class="rsopts">${zotero(r)}${material(r)}${r.doi?linked('https://doi.org/'+r.doi,'DOI '+r.doi):r.isbn?`<span>ISBN ${r.isbn}</span>`:''}${r.pmid?linked('https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/','PMID '+r.pmid):''}
  <button data-act="ris" data-id="${r.id}">${I('export',14)} RIS</button>
  ${small?'':`<button data-act="used" data-id="${r.id}">引用条目 ${I('next',13)}</button>`}</div>
  </div></article>`
@@ -358,12 +371,15 @@ function library(){
  <label class="query">${I('find',18)}<input type="search" id="refquery" placeholder="检索题名、作者、DOI、PMID" aria-label="检索文献"></label>
  ${select('id="refsystem"','按系统筛选',{all:'全部系统',...sysOptions},'all')}
  ${select('id="refkind"','按资料类型筛选',{all:'全部类型',...Object.fromEntries(groups.map(k=>[k,k]))},'all')}
- </div><div id="refresults"></div></section>`;showRefs()
+ </div>
+ <div class="formatfilter"><label><input id="pdfonly" type="checkbox">仅显示${zLocal?'有本机 PDF':'有公开 PDF'} 的资料</label><span>可查阅 ${booklist.filter(hasPDF).length} 份 PDF</span></div>
+ <div id="refresults"></div></section>`;showRefs()
 }
-function refMatch(r,q){return norm([r.title,r.author,r.where,r.pmid,r.doi,r.year,r.kind,r.url,r.journal,r.isbn].join(' ')).includes(q)}
+function refMatch(r,q){return norm([r.title,r.author,r.where,r.pmid,r.doi,r.year,r.kind,r.url,r.journal,r.isbn,...(r.creators||[])].join(' ')).includes(q)}
 function showRefs(){
  const sys=$('#refsystem').value,kind=$('#refkind').value,q=norm($('#refquery').value);
- const items=data.sources.filter(r=>(kind==='all'||r.kind===kind)&&(!q||refMatch(r,q))&&(sys==='all'||refNodes(r.id).some(n=>n.system===sys)));
+ const pdfOnly=$('#pdfonly').checked;
+ const items=data.sources.filter(r=>(!pdfOnly||hasPDF(r))&&(kind==='all'||r.kind===kind)&&(!q||refMatch(r,q))&&(sys==='all'||refNodes(r.id).some(n=>n.system===sys)));
  ctx.visible=groupSources(items);
  $('#refresults').innerHTML=`<div class="resultstat" role="status">${ctx.visible.length} 项来源 <span>${items.length} 处引文定位</span></div>${ctx.visible.map(r=>refCard(r)).join('')||none('没有匹配的文献','可尝试缩短检索词或更新筛选范围。')}`;
  $('[data-act=risall]').disabled=!ctx.visible.length
@@ -376,7 +392,7 @@ function exportRIS(rows){
   const type=r.isbn?'BOOK':r.journal?'JOUR':'ELEC';
   const pages=String(r.pages||'').match(/^([a-zA-Z]*[0-9]+)[–-]([a-zA-Z]*[0-9]+)$/);
   const book=r.isbn==='9780323478816'?['6','Elsevier']:r.isbn==='9781496367617'?['7','Wolters Kluwer']:[];
-  const data=[['TY',type],['TI',r.title],...(r.creators||[r.author]).map(v=>['AU',v]),['PY',r.year],['JO',r.journal],['VL',r.volume],['IS',r.issue],['SP',pages?pages[1]:r.pages],['EP',pages?.[2]],['ET',book[0]],['PB',book[1]],['DO',r.doi],['SN',r.isbn],['UR',r.url],['KW','医学图谱'],['KW',r.kind],['N1',r.where]];
+  const data=[['TY',type],['TI',r.title],...(r.creators||[r.author]).map(v=>['AU',v]),['PY',r.year],['JO',r.journal],['VL',r.volume],['IS',r.issue],['SP',pages?pages[1]:r.pages],['EP',pages?.[2]],['ET',book[0]],['PB',book[1]],['DO',r.doi],['SN',r.isbn],['UR',r.url],['L1',r.pdf?.url],['KW','医学图谱'],['KW',r.kind],['N1',r.where]];
   return data.filter(p=>p[1]).map(([k,v])=>k+'  - '+String(v).replace(/[\r\n]+/g,' ')).join('\r\n')+'\r\nER  - \r\n'
  });download('medical-atlas-'+(rows.length===1?rows[0].id:rows.length)+'.ris',records.join('\r\n'),'application/x-research-info-systems;charset=utf-8');toast('已导出 '+records.length+' 项书目')
 }
@@ -587,7 +603,7 @@ document.addEventListener('submit',ev=>{
 document.addEventListener('change',ev=>{
  const t=ev.target;
  if(t.id==='category'){currentCat=t.value;showGroup(systems.get(active))}
- if(t.id==='refsystem'||t.id==='refkind')showRefs();
+ if(t.id==='refsystem'||t.id==='refkind'||t.id==='pdfonly')showRefs();
  if(t.name==='cat')$('#lensrow').hidden=t.value!=='custom';
  if(t.name==='to'||t.name==='from')$('[data-act=swap]').disabled=!$('[name=to]').value;
  if(t.id==='restore'){restore(t.files[0]);t.value=''}
