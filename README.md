@@ -4,7 +4,9 @@
 
 本项目以器官系统为入口，把解剖和组织、正常功能、细胞与分子、病理改变、发育、进化、干预靶点及研究方法联系起来。首批选取 12 个系统的 156 个条目，建立 239 条有向关系、12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。每个系统各有一道自拟思考题。
 
-从[心血管系统](https://forest1207.github.io/medical-atlas/#system/heart)可以依次阅读 13 个条目。进入正文后，左侧列出同一系统的其他条目，有小节的文章在右侧显示本文目录。窄屏下小节列在当前条目下方，手机上点左上角按钮即可展开。可直接分享[某一节](https://forest1207.github.io/medical-atlas/#node/heart-output/s2)的链接。点正文中的术语可转到相关条目，点引文序号可查看原文及定位。书目与个人笔记分别位于「文献库」和「我的条目」，「更多」收纳学科索引、专题和知识网络。
+打开[心血管系统](https://forest1207.github.io/medical-atlas/#system/heart)，可以从九个角度考察心室与室间隔。沿[血流方向](https://forest1207.github.io/medical-atlas/#system/heart/flow)判断两个心室的平均流量，按[发育时期](https://forest1207.github.io/medical-atlas/#system/heart/development)追踪室间孔，再比较[不同物种的压力记录](https://forest1207.github.io/medical-atlas/#system/heart/evolution)。页顶切换角度，文中的链接指向其他讨论及其依据。
+
+在[条目索引](https://forest1207.github.io/medical-atlas/#system/heart/index)中仍可按名称和学科查阅原来的 13 篇文章。进入正文后，左侧列出同一系统的其他条目，有小节的文章在右侧显示本文目录。窄屏下小节列在当前条目下方，手机上点左上角按钮即可展开。可直接分享[某一节](https://forest1207.github.io/medical-atlas/#node/heart-output/s2)的链接。点正文中的术语可转到相关条目，点引文序号可查看原文及定位。书目与个人笔记分别位于「文献库」和「我的条目」，「更多」收纳学科索引、专题和知识网络。
 
 从[系统全图](https://forest1207.github.io/medical-atlas/#network)可以查看跨系统联系。从[氧输送专题](https://forest1207.github.io/medical-atlas/#topic/carry)可依次研读气血屏障、血红蛋白、氧解离曲线、动脉血氧含量与心排血量。条目中的实验、队列研究和临床试验均标明适用对象或研究条件，研究结果用于医学学习。
 
@@ -18,7 +20,9 @@
 
 ## 数据与图示
 
-医学内容见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 按条目标识保存各节标题、段落和引用，段落用换行符分隔。`mentions` 将正文术语对应到已有条目。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。共同机制的比较阅读见 [themes.js](docs/data/themes.js)。
+器官阅读页见 [perspectives.js](docs/data/perspectives.js)。每个系统的 `subject` 是共同考察的对象。`views` 中每个角度都有独立的问题、连续的论述和逐段来源。正文中的 `#system/heart/development` 一类链接用于带着新问题换角度，`#node/heart-septum/s1` 一类链接用于深入原文。每个角度都可由其他角度的正文进入。文章页的「文中讨论」和文献库的「引用位置」根据这些联系生成。
+
+条目与来源见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 按条目标识保存各节标题、段落和引用，段落用换行符分隔。`mentions` 将正文术语对应到已有条目。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。共同机制的比较阅读见 [themes.js](docs/data/themes.js)。
 
 结构视图采用 RCSB PDB 公开数据 [2HHB](https://www.rcsb.org/structure/2HHB) 和 [1HHO](https://www.rcsb.org/structure/1HHO)，按生物学组装体 1 提取 Cα 坐标、血红素中心和氧配体。1HHO 用存档的 BIOMT 矩阵重建第二对亚基。[PDB 数据使用说明](https://www.rcsb.org/pages/usage-policy)。两套晶体结构用于独立观察，结合速率和亲和力需借助功能实验测定。另提供 [4NEF](https://www.rcsb.org/structure/4NEF) 的四条链、[2WQR](https://www.rcsb.org/structure/2WQR) 与 [2Y7Q](https://www.rcsb.org/structure/2Y7Q) 的游离及受体结合态 IgE Fc、[1F88](https://www.rcsb.org/structure/1F88) 和 [3FSN](https://www.rcsb.org/structure/3FSN) 的 A 链。主链连线在缺失残基处断开。生理学计算使用可调的教学设定。
 
@@ -28,4 +32,4 @@
 
 补充公共内容时，请为每个条目、关联和来源分配稳定的标识符。条目至少有一条可追溯的关系，阅读专题的相邻步骤须有资料支持。路径、个人笔记、私人附件和身份信息不应写入公共数据。
 
-用 Node.js 18 以上版本在仓库根目录运行 `node tests/validate.cjs` 检查标识符、引用、系统分类、网络连通性、研读路径及结构坐标。修改后还应在浏览器中检查桌面与手机布局、检索、跳转及计算示例。
+用 Node.js 18 以上版本在仓库根目录运行 `node tests/validate.cjs` 检查不同角度之间的衔接、文章及小节链接、标识符、引用、系统分类、网络连通性、研读路径及结构坐标。修改后还应在浏览器中检查桌面与手机布局、检索、跳转及计算示例。

@@ -53,9 +53,9 @@ function nav(){
  $('#top').innerHTML=`<div class="bar">
   ${btn('menu','menu','打开目录','aria-expanded="false" aria-controls="side"','plain mobile-menu',22)}
   <a class="brand" href="#system/heart" aria-label="医学图谱首页"><img src="${esc($('link[rel=icon]').href)}" width="27" height="27" alt="">医学图谱</a>
-  <nav class="tabs" aria-label="主要栏目"><a href="#system/${active}" ${looking==='system'?'aria-current="page"':''}>目录</a>${links([['library','文献库']])}</nav>
+  <nav class="tabs" aria-label="主要栏目"><a href="#system/${active}" ${looking==='system'?'aria-current="page"':''}>阅读</a>${links([['library','文献库']])}</nav>
   <div class="actions">
-   <button type="button" class="find" data-act="search" aria-label="搜索条目或文献">${I('find',17)}<span>搜索条目或文献</span><kbd>Ctrl K</kbd></button>
+   <button type="button" class="find" data-act="search" aria-label="搜索正文或文献">${I('find',17)}<span>搜索正文或文献</span><kbd>Ctrl K</kbd></button>
    <button type="button" class="add" data-act="add" aria-label="添加条目">${I('plus',18)}<span>添加条目</span></button>
   </div></div>`;
  const close=btn('closemenu','close','关闭目录','','plain closemenu');
@@ -152,11 +152,57 @@ function showGroup(s){
    <span class="entry-num">${String(i+1).padStart(2,'0')}</span>
    <span class="term">${esc(n.name)}${n.personal?'<small>个人</small>':''}</span>
    ${badge(n)}${I('next',15)}</a></li>`:'').filter(Boolean);
- $('#entries').innerHTML=`<div class="systemhead"><h1>${esc(s.name)}</h1><span class="total">${entries.length} 条</span>${select('id="category"','筛选学科',opts,currentCat)}</div>
+ $('#entries').innerHTML=`<div class="systemhead"><h1>${esc(s.name)}</h1>${perspectives[s.id]?`<a class="to-reading" href="#system/${s.id}">${I('book',15)}返回阅读</a>`:''}<span class="total">${entries.length} 条</span>${select('id="category"','筛选学科',opts,currentCat)}</div>
  <ol class="results" aria-label="${esc(s.name)}目录">${entries.join('')}</ol>`
 }
+// An organ stays in view as the reader changes the question. Article ids are
+// independent of the viewpoints, so one passage can support several arguments.
+const perspectives=window.MEDICAL_PERSPECTIVES;
+const angles=Object.entries(perspectives).flatMap(([system,d])=>d.views.map(v=>{
+ const body=v.paras.map(p=>p.text).join(' ');
+ const plain=body.replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1');
+ return {...v,system,subject:d.subject,href:'#system/'+system+'/'+v.id,
+   keywords:norm([d.subject,v.title,v.angle,plain].join(' ')),
+   articles:unique([...body.matchAll(/\]\(#node\/([\w-]+)/g)].map(m=>m[1])),
+   sources:unique(v.paras.flatMap(p=>p.refs))};
+}));
+function angleLinks(views){
+ return views.map(v=>`<a href="${v.href}"><span>${esc(v.angle)}</span><span>${esc(v.title)}</span>${I('next',14)}</a>`).join('')
+}
+function linkedViews(n){
+ const related=angles.filter(v=>v.articles.includes(n.id));
+ return related.length?`<details class="extra incontext"><summary>文中讨论 · ${related.length}</summary><nav class="view-links" aria-label="引用本文的讨论">${angleLinks(related)}</nav></details>`:''
+}
+function angleText(value){
+ // Render a small, explicit link grammar. No HTML or user URLs are interpreted.
+ const re=/\[([^\]]+)\]\((#(?:node|system)\/[a-z0-9/-]+)\)/g;
+ let at=0,html='';
+ for(const m of value.matchAll(re)){
+  html+=typeset(value.slice(at,m.index));
+  html+=`<a href="${m[2]}"${m[2].startsWith('#system/')?' class="cross-view"':''}>${typeset(m[1])}</a>`;
+  at=m.index+m[0].length
+ }
+ return html+typeset(value.slice(at))
+}
+function systemReading(s,requested){
+ const book=perspectives[s.id],views=angles.filter(v=>v.system===s.id);
+ const v=views.find(v=>v.id===requested)||views[0];
+ const menu=views.map(x=>`<a href="${x.href}"${v===x?' aria-current="page"':''} title="${esc(x.title)}">${esc(x.angle)}</a>`).join('');
+ const pages=Object.assign({},...v.paras.slice().reverse().map(p=>p.pages));
+ const body=v.paras.map(p=>paragraph(angleText(p.text),citeMark(v.sources.filter(k=>p.refs.includes(k)),v.sources,p.pages))).join('');
+ main.classList.add('reading-system');
+ main.innerHTML=`<article class="paper perspective" data-view="${v.id}">
+  <div class="reading-title"><h1>${esc(s.name)}</h1><span class="object">${esc(book.subject)}</span>
+    <a class="open-index" href="#system/${s.id}/index">${I('list',16)}条目索引</a></div>
+  <nav class="angles" aria-label="${esc(book.subject)}的不同视角">${menu}</nav>
+  <h2>${esc(v.title)}</h2>
+  <div class="prose">${body}</div>
+  ${citations(v.sources,false,pages)}
+ </article>`;
+}
 function home(s){
- main.innerHTML=`<section id="entries" aria-label="知识条目"></section>
+ if(perspectives[s.id]&&params[1]!=='index')return systemReading(s,params[1]);
+ main.innerHTML=`<section id="entries" aria-label="条目索引"></section>
   <div class="endlinks"><a href="#graph/${s.focus}">条目关联</a><a href="#topics">专题研读</a></div>
   ${question(s)}`;
  showGroup(s)
@@ -171,19 +217,19 @@ function neighborIds(k){
 }
 
 const crumbs=(items)=>`<nav class="crumb" aria-label="当前位置">${items.map(([name,url])=>url?`<a href="${url}">${esc(name)}</a>`:`<span>${esc(name)}</span>`).join(I('next',13))}</nav>`;
-function citations(ids,open=false){
+function citations(ids,open=false,pages={}){
  if(!ids?.length)return '';
- return `<details class="citations" ${open?'open':''}><summary>${I('book',16)}参考资料 · ${ids.length} ${I('down',14)}</summary>${ids.map(k=>refCard(refs.get(k),true)).join('')}</details>`
+ return `<details class="citations" ${open?'open':''}><summary>${I('book',16)}参考资料 · ${ids.length} ${I('down',14)}</summary>${ids.map(k=>refCard(refs.get(k),true,pages[k])).join('')}</details>`
 }
 function linked(u,title,cl='out'){
  const href=safeURL(u);
  return href?`<a class="${cl}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${I('external',14)}</a>`:esc(title)
 }
 const zLocal=location.protocol==='file:'?window.ZOTERO_BINDINGS:null;
-function zotero(r){
+function zotero(r,page){
  const id=zLocal?.items?.[r.id],valid=k=>typeof k==='string'&&/^[A-Z0-9]{8}$/.test(k);
  if(!valid(id?.item))return '';
- const at=id.pages?.[params[0]]||id.page,place=Number.isInteger(at)?'?page='+at:'';
+ const at=page||id.pages?.[params[0]]||id.page,place=Number.isInteger(at)?'?page='+at:'';
  const open=(href,title,ico)=>'<a class="out" href="'+href+'">'+I(ico,14)+' '+title+'</a>';
  let s=open('zotero://select/library/items/'+id.item,'Zotero 书目','library');
  if(valid(id.pdf))s+=open('zotero://open-pdf/library/items/'+id.pdf+place,place?'打开 PDF · 第 '+at+' 页':'打开 PDF','book');
@@ -193,25 +239,25 @@ function zotero(r){
 function hasPDF(r){
  return Boolean(r.pdf||zLocal?.items?.[r.id]?.pdf)
 }
-function material(r){
+function material(r,at){
  const direct=zLocal?.items?.[r.id];
  if(r.pdf&&!direct?.pdf){
   const label=r.pdf.edition?r.pdf.edition+' PDF':r.kind==='药品说明书'?'说明书 PDF':'公开 PDF';
-  const page=r.pdf.page>1?'#page='+r.pdf.page:'';
+  const pg=at||r.pdf.page,page=pg>1?'#page='+pg:'';
   return linked(r.pdf.url+page,label,'out directdoc')
  }
  if(r.coordinates&&!direct?.file)return linked(r.coordinates,'PDB 坐标','out directdoc');
  return ''
 }
-function refCard(r,small=false){
+function refCard(r,small=false,page){
  if(!r)return '';
  return `<article class="ref ${small?'refsmall':''}"><div class="refbody">
  <div class="meta"><span>${esc(r.kind)}</span> ${esc([r.author,r.year,r.journal].filter(Boolean).join(' · '))}</div>
  ${linked(r.url,r.title,'reftitle')}
  <p>${esc(r.where)}</p>
- <div class="rsopts">${zotero(r)}${material(r)}${r.doi?linked('https://doi.org/'+r.doi,'DOI '+r.doi):r.isbn?`<span>ISBN ${r.isbn}</span>`:''}${r.pmid?linked('https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/','PMID '+r.pmid):''}
+ <div class="rsopts">${zotero(r,page)}${material(r,page)}${r.doi?linked('https://doi.org/'+r.doi,'DOI '+r.doi):r.isbn?`<span>ISBN ${r.isbn}</span>`:''}${r.pmid?linked('https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/','PMID '+r.pmid):''}
  <button data-act="ris" data-id="${r.id}">${I('export',14)} RIS</button>
- ${small?'':`<button data-act="used" data-id="${r.id}">引用条目 ${I('next',13)}</button>`}</div>
+ ${small?'':`<button data-act="used" data-id="${r.id}">引用位置 ${I('next',13)}</button>`}</div>
  </div></article>`
 }
 function directed(e,pivot){
@@ -226,6 +272,22 @@ function personRef(n){
  if(!n.personal||!n.source)return'';
  return `<div class="paper-person"><h2>资料来源</h2>${linked(n.source,n.source)}</div>`
 }
+ // Keep quantities, their units and short expressions together across Chinese line breaks.
+ function typeset(value){
+  const units=/(\d+(?:\.\d+)?) (mL\/\(kg·min\)|mmHg·min\/L|cmH₂O|L\/min|mmHg|m\/s|mL|μm|nm|cm[²³]?|L|s|min|次|名|人|周|搏|个百分点)/g;
+  const equations=/Q = ΔP\/R|σ ≈ Pr\/\(2h\)|SV = EDV − ESV|CO = HR × SV|ΔP ≈ 4v²|πab\/4|[0-9.]+ [÷×] [0-9]+ = [0-9.]+/g;
+  return esc(value).replace(units,'$1\u00a0$2').replace(equations,eq=>'<span class="equation">'+eq+'</span>')
+ }
+function citeMark(ids,all,pages={}){
+ return ids.length?`<sup><button class="cite" data-act="cite" data-refs="${ids.join(' ')}" data-pages="${ids.map(k=>pages[k]||0).join(' ')}" aria-label="查看参考资料 ${ids.map(k=>all.indexOf(k)+1).join('、')}">[${ids.map(k=>all.indexOf(k)+1).join(', ')}]</button></sup>`:'';
+}
+function paragraph(body,ref){
+  // Keep a source marker on the same line as the end of its sentence.
+  const tail=ref&&body.match(/(?:[\p{Script=Han}]{2,4}|\d+(?:\.\d+)?\u00a0[\p{L}²³/]+)[。！？]$/u);
+  if(tail)return `<p>${body.slice(0,tail.index)}<span class="sentence-end">${tail[0]}${ref}</span></p>`;
+  return `<p>${body}${ref}</p>`
+ }
+
 function nodePage(n){
  const s=sysFor(n), sections=data.profiles[n.id]||[], near=adj.get(n.id);
  const models={'blood-hb':'hb','blood-hbb':'hb','kidney-aqp2':'aqp','kidney-structure':'aqp','immune-structure':'ige','sense-rhodopsin':'rho','sense-rpe65':'rpe','heart-output':'pump','heart-echo':'pump','heart-starling':'pump','blood-anemia':'air','blood-oxygen':'air','blood-delivery':'air'};
@@ -234,14 +296,7 @@ function nodePage(n){
  const book=list.filter(x=>x.system===s.id), pos=book.indexOf(n);
  const neighbor=(x,back)=>x?`<a href="#node/${x.id}">${back?I('left',15):''}${esc(x.name)}${back?'':I('next',15)}</a>`:'<span></span>';
  const all=unique([...n.refs,...sections.flatMap(p=>p.refs)]);
- const cite=ids=>ids.length?`<sup><button class="cite" data-act="cite" data-refs="${ids.join(' ')}" aria-label="查看参考资料 ${ids.map(k=>all.indexOf(k)+1).join('、')}">[${ids.map(k=>all.indexOf(k)+1).join(', ')}]</button></sup>`:'';
  const mentioned=new Set();
- // Keep quantities, their units and short expressions together across Chinese line breaks.
- function typeset(value){
-  const units=/(\d+(?:\.\d+)?) (mL\/\(kg·min\)|mmHg·min\/L|cmH₂O|L\/min|mmHg|m\/s|mL|μm|nm|cm[²³]?|L|s|min|次|名|人|周|搏|个百分点)/g;
-  const equations=/Q = ΔP\/R|σ ≈ Pr\/\(2h\)|SV = EDV − ESV|CO = HR × SV|ΔP ≈ 4v²|πab\/4|[0-9.]+ [÷×] [0-9]+ = [0-9.]+/g;
-  return esc(value).replace(units,'$1\u00a0$2').replace(equations,eq=>'<span class="equation">'+eq+'</span>')
- }
  function para(value,ids=[]){
   let body=n.personal?esc(value):typeset(value);
   // Only trusted cross-references can generate internal links. Notes stay plain text.
@@ -249,11 +304,7 @@ function nodePage(n){
    if(!nodes.has(id)||mentioned.has(id)||!body.includes(esc(term)))continue;
    body=body.replace(esc(term),()=>`<a href="#node/${id}">${esc(term)}</a>`);mentioned.add(id)
   }
-  const ref=cite(ids);
-  // Keep a source marker on the same line as the end of its sentence.
-  const tail=ref&&body.match(/(?:[\p{Script=Han}]{2,4}|\d+(?:\.\d+)?\u00a0[\p{L}²³/]+)[。！？]$/u);
-  if(tail)return `<p>${body.slice(0,tail.index)}<span class="sentence-end">${tail[0]}${ref}</span></p>`;
-  return `<p>${body}${ref}</p>`
+   return paragraph(body,citeMark(ids,all))
  }
  function section(p){
   const paras=p.text.split('\n').filter(Boolean);
@@ -266,7 +317,7 @@ function nodePage(n){
   <div class="prose intro">${n.personal||n.system!=='heart'?para(n.summary):''}${n.body.map((p,i)=>para(p,i===n.body.length-1?n.refs:[])).join('')}</div>
   ${sections.map(section).join('')}
   ${calc?`<details class="extra"><summary>${model==='pump'?'心排血量试算':'氧输送量试算'}</summary><div id="model"></div></details>`:model?'<div id="model"></div>':''}
-  ${personRef(n)}${citations(all)}
+  ${personRef(n)}${linkedViews(n)}${citations(all)}
   ${near.length?`<details class="extra related"><summary>相关条目 · ${neighborIds(n.id).length}</summary>
     ${near.map(e=>directed(e,n.id)).join('')}<a class="networklink" href="#graph/${n.id}">查看知识网络 ${I('right',16)}</a>
     ${ps.map(p=>`<a class="along" href="#topic/${p.id}">专题 · ${esc(p.name)}${I('next',14)}</a>`).join('')}</details>`:''}
@@ -468,10 +519,12 @@ function closeModal(){
 const dialogHeader=title=>`<div class="dialog-bar"><h2 id="overlay-label">${esc(title)}</h2>${btn('close','close','关闭')}</div>`;
 function used(k){
  const r=refs.get(k),ns=unique(data.sources.filter(x=>x.url===r.url).flatMap(x=>refNodes(x.id).map(n=>n.id)));
- showModal(`${dialogHeader('引用条目 · '+ns.length)}<div class="inside">${refCard(r,true)}${ns.map(k=>row(nodes.get(k),true)).join('')}</div>`)
+ const referenced=angles.filter(v=>v.sources.some(id=>refs.get(id).url===r.url));
+ const contexts=referenced.length?`<nav class="view-links" aria-label="引用文献的讨论">${angleLinks(referenced)}</nav>`:'';
+ showModal(`${dialogHeader('引用位置 · '+(ns.length+referenced.length))}<div class="inside">${refCard(r,true)}${contexts}${ns.map(k=>row(nodes.get(k),true)).join('')}</div>`)
 }
 function searchBox(start=''){
- showModal(`<div class="search-head">${I('find',22)}<input type="search" id="omni" autocomplete="off" aria-label="搜索知识、分子、研究或文献" placeholder="输入中文、英文、缩写或文献标识" value="${esc(start)}"><button class="key" data-act="close">Esc</button></div>
+ showModal(`<div class="search-head">${I('find',22)}<input type="search" id="omni" autocomplete="off" aria-label="搜索正文、条目或文献" placeholder="输入中文、英文、缩写或文献标识" value="${esc(start)}"><button class="key" data-act="close">Esc</button></div>
  <h2 class="sr" id="overlay-label">全站检索</h2><div id="omni-results"></div><div class="keyline"><span>↑ ↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>`,'search-modal','#omni');
  search(start)
 }
@@ -491,11 +544,13 @@ function search(t){
  const ss=query?data.systems.filter(s=>norm(s.name+s.en).includes(query)):[];
  const ts=query?window.MEDICAL_THEMES.filter(t=>norm(t.name+t.intro+t.body.join('')).includes(query)):[];
  const ps=query?data.paths.filter(p=>norm(p.name+p.summary).includes(query)):[];
+ const relevant=query?angles.filter(v=>v.keywords.includes(query)):[];
  const item=(href,icon,name,info)=>`<a class="hit" href="${href}">${icon}<div><h3>${esc(name)}</h3><p>${esc(info)}</p></div>${I('next',15)}</a>`;
  root.innerHTML=[
   ss.length?'<h4>器官系统</h4>':'',ss.map(s=>item('#system/'+s.id,art(s.id),s.name,s.en)).join(''),
-  found.length?`<h4>${query?'知识条目 · '+found.length:'推荐条目'}</h4>`:'',
+  found.length?`<h4>${query?'条目 · '+found.length:'推荐条目'}</h4>`:'',
   found.map(n=>item('#node/'+n.id,ico(n),n.name,[sysFor(n).name,n.en].filter(Boolean).join(' · '))).join(''),
+   relevant.length?`<h4>正文 · ${relevant.length}</h4>`:'',relevant.map(v=>item(v.href,I('book'),v.title,systems.get(v.system).name+' · '+v.angle)).join(''),
   ts.length?'<h4>共同机制</h4>':'',ts.map(t=>item('#theme/'+t.id,I('layers'),t.name,t.intro)).join(''),
   ps.length?'<h4>专题研读</h4>':'',ps.map(p=>item('#topic/'+p.id,I('book'),p.name,p.summary)).join(''),
   rs.length?'<h4>文献与数据</h4>':'',rs.map(r=>`<button class="hit" data-act="used" data-id="${r.id}">${I('library')}<div><h3>${esc(r.title)}</h3><p>${esc(r.author)} · ${esc(r.year||r.kind)}</p></div>${I('next',15)}</button>`).join('')
@@ -580,7 +635,7 @@ async function restore(file){
 }
 function about(){
  main.innerHTML=`${heading('关于医学图谱','Medical Atlas · 以器官系统为入口的医学知识库')}
- <article class="card paper about"><h2>如何阅读</h2><p>图谱从一个器官的结构和功能出发，追溯组织、细胞与分子的作用，再进入发育、进化、疾病、药理和实验方法。首批 ${data.nodes.length} 个条目选取了 ${systems.size} 个系统中的代表性问题。</p>
+ <article class="card paper about"><h2>如何阅读</h2><p>从<a href="#system/heart">心室与室间隔</a>开始，比较左右心室的血流和压力。换到<a href="#system/heart/development">发育</a>，可以追踪两侧血流通道的形成。换到<a href="#system/heart/evolution">演化</a>，则可借助不同动物的心室测压，检验根据形态作出的推断。点正文中的链接可以继续读相关讨论，或在「条目索引」中查阅具体概念。</p>
  <p>在<a href="#subject">学科索引</a>中可按学科浏览条目，比较不同器官的共同机制。在<a href="#graph/lung-exchange/blood-delivery">知识网络</a>中选择起点和终点，可查询相邻概念之间的最短路径。箭头旁的文字说明具体关系。结构归属、实验测量、群体关联与机制证据需要分别理解。<a href="#topics">专题研读</a>按问题组织阅读顺序。各系统思考题为自拟练习。</p>
  <h2>文献与资料</h2><p>条目下方列出书刊、研究、数据库记录或药品说明书，尽可能定位到具体章节、图表和摘要。<a href="#library">文献库</a>按原始链接合并同一版本中的不同章节，可筛选并导出 RIS。将文件导入 Zotero 后即可在本地管理书目。网站不读取个人文库。</p>
  <p><a href="#node/blood-hb">血红蛋白模型</a>采用公开的 ${linked(refs.get('pdb2').url,'2HHB')} 和 ${linked(refs.get('pdb1').url,'1HHO')} 坐标。另可观察<a href="#node/kidney-structure">人水通道蛋白 2</a>、<a href="#node/immune-structure">IgE 受体复合物</a>、<a href="#node/sense-rhodopsin">视紫红质</a>和<a href="#node/sense-rpe65">RPE65</a>的实验结构。模型以相邻 Cα 原子的连线表示主链，仅标示部分配体。生理计算采用教学示例，药物部分讨论研究证据，不提供个人诊疗方案。</p>
@@ -627,7 +682,7 @@ function render(reset=true){
  else if(route==='about')about();
  else if(route==='main'){go('#system/'+active);return}
  else main.innerHTML=none('本次访问找不到该条目','若是个人条目，请先在此浏览器导入对应的备份。','<a href="#system/heart" class="linkbtn">返回器官系统</a>');
- document.title=(main.querySelector('h1')?.textContent||'器官系统')+' · 医学图谱';
+ document.title=(main.querySelector('.perspective h2')?.textContent||main.querySelector('h1')?.textContent||'器官系统')+' · 医学图谱';
  if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
  if(params[1]&&ctx.jump)ctx.jump(params[1]);
 }
@@ -650,7 +705,8 @@ document.addEventListener('click',async ev=>{
   case 'close':closeModal();break;
   case 'cite':{
    const ids=b.dataset.refs.split(' ').filter(k=>refs.has(k));
-   showModal(dialogHeader('本段参考资料')+'<div class="inside">'+ids.map(k=>refCard(refs.get(k),true)).join('')+'</div>');break
+   const pages=(b.dataset.pages||'').split(' ').map(Number);
+   showModal(dialogHeader('本段参考资料')+'<div class="inside">'+ids.map((k,i)=>refCard(refs.get(k),true,pages[i])).join('')+'</div>');break
   }
   case 'ris':exportRIS([refs.get(id)]);break;
   case 'risall':exportRIS(ctx.visible);break;

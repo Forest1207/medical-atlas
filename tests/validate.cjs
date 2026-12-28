@@ -112,3 +112,50 @@ assert(!/assets\/(heart|systems)\.webp/.test(html+style+app),'decorative artwork
 for(const [bundle,globalName]of [['atlas','MEDICAL_ATLAS'],['themes','MEDICAL_THEMES']]){
  assert(html.includes('data/'+bundle+'.js')&&app.includes('window.'+globalName))
 }
+
+// Readings can revisit one structure through more than one independent argument.
+const essays=dataset('perspectives','MEDICAL_PERSPECTIVES');
+assert(html.includes('data/perspectives.js')&&app.includes('window.MEDICAL_PERSPECTIVES'));
+const coverage=new Set(),cited=new Set(),reach=new Map();
+let viewCount=0,paraCount=0,refCount=0;
+for(const [s,book]of Object.entries(essays)){
+ assert(S.has(s)&&book.subject&&book.views.length>=2,s);
+ const views=index(book.views);
+ assert.equal(new Set(book.views.map(v=>v.angle)).size,book.views.length);
+ for(const v of book.views){
+  viewCount++;
+  const key=s+'/'+v.id,next=new Set();
+  reach.set(key,next);
+  assert(v.id!=='index'&&v.angle&&v.title&&v.paras.length>=2,key);
+  let quote=0;
+  for(const p of v.paras){
+   paraCount++;
+   checkRefs(p);p.refs.forEach(r=>cited.add(R.get(r).url));refCount+=p.refs.length;
+   for(const [id,num]of Object.entries(p.pages||{}))assert(p.refs.includes(id)&&Number.isInteger(num)&&num>0,id);
+   const clean=p.text.replace(/\[([^\[\]]+)\]\(#(node|system)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\)/g,(_,name,kind,target,section)=>{
+    if(kind==='system'){
+     assert(S.has(target),target);
+     if(section){
+      assert(essays[target].views.some(u=>u.id===section),target+'/'+section);
+      assert(key!==target+'/'+section);
+      next.add(target+'/'+section)
+     }
+    }else{
+     assert(N.has(target),target);coverage.add(target);quote++;
+     if(section)assert(/^s[1-9]\d*$/.test(section)&&Number(section.slice(1))<=profiles[target]?.length,target)
+    }
+    return name
+   });
+   assert(clean.length>20&&!/[[\]<>#]|https?:|zotero:/.test(clean),key);
+  }
+  assert(quote>0&&[...next].some(k=>k.startsWith(s+'/')),key+' has no path to a related reading');
+ }
+ // All of an organ's perspectives should be accessible by following its prose.
+ for(const start of views.keys()){
+  const seen=new Set([s+'/'+start]);
+  for(const path of seen)for(const other of reach.get(path))if(other.startsWith(s+'/'))seen.add(other);
+  assert.equal(seen.size,views.size,'missing transitions from '+s+'/'+start)
+ }
+}
+assert(nodes.filter(n=>n.system==='heart').every(n=>coverage.has(n.id)),'unlinked heart article');
+console.log('Reading perspectives',JSON.stringify({systems:Object.keys(essays).length,views:viewCount,paragraphs:paraCount,sources:cited.size,citations:refCount,linkedArticles:coverage.size}));
