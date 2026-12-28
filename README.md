@@ -2,9 +2,11 @@
 
 [浏览网站](https://forest1207.github.io/medical-atlas/) · [血红蛋白](https://forest1207.github.io/medical-atlas/#node/blood-hb) · [知识网络](https://forest1207.github.io/medical-atlas/#graph/lung-exchange/blood-delivery) · [文献库](https://forest1207.github.io/medical-atlas/#library)
 
-本项目以器官系统为入口，把解剖和组织、正常功能、细胞与分子、病理改变、发育、进化、干预靶点及研究方法联系起来。首批选取 12 个系统的 156 个条目，建立 239 条有向关系、12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。每个系统各有一道自拟思考题。
+12 个系统的阅读页各有一个共同考察的对象，共 42 个角度。心血管系统先展开九个角度，其他系统各选三个。既可从一次观察追问它的生理意义，也可换用发育、物种比较或药理证据检验同一个解释。查阅部分保留 156 篇长短文章、239 条有向关系、12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。每个系统各有一道自拟思考题。
 
 打开[心血管系统](https://forest1207.github.io/medical-atlas/#system/heart)，可以从九个角度考察心室与室间隔。沿[血流方向](https://forest1207.github.io/medical-atlas/#system/heart/flow)判断两个心室的平均流量，按[发育时期](https://forest1207.github.io/medical-atlas/#system/heart/development)追踪室间孔，再比较[不同物种的压力记录](https://forest1207.github.io/medical-atlas/#system/heart/evolution)。页顶切换角度，文中的链接指向其他讨论及其依据。
+
+也可以跨系统阅读。例如，先确认[心室容积的变化与前向血流](https://forest1207.github.io/medical-atlas/#system/heart/measurement)的关系，再判断[组织每分钟能得到多少氧](https://forest1207.github.io/medical-atlas/#system/blood/content)。从[视网膜的电反应](https://forest1207.github.io/medical-atlas/#system/sense/recording)还能追到[视神经的传导时间](https://forest1207.github.io/medical-atlas/#system/neuro/recording)。
 
 在[条目索引](https://forest1207.github.io/medical-atlas/#system/heart/index)中仍可按名称和学科查阅原来的 13 篇文章。进入正文后，左侧列出同一系统的其他条目，有小节的文章在右侧显示本文目录。窄屏下小节列在当前条目下方，手机上点左上角按钮即可展开。可直接分享[某一节](https://forest1207.github.io/medical-atlas/#node/heart-output/s2)的链接。点正文中的术语可转到相关条目，点引文序号可查看原文及定位。书目与个人笔记分别位于「文献库」和「我的条目」，「更多」收纳学科索引、专题和知识网络。
 

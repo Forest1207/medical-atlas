@@ -116,6 +116,7 @@ for(const [bundle,globalName]of [['atlas','MEDICAL_ATLAS'],['themes','MEDICAL_TH
 // Readings can revisit one structure through more than one independent argument.
 const essays=dataset('perspectives','MEDICAL_PERSPECTIVES');
 assert(html.includes('data/perspectives.js')&&app.includes('window.MEDICAL_PERSPECTIVES'));
+assert.deepEqual(Object.keys(essays).sort(),[...S.keys()].sort(),'systems missing a reading page');
 const coverage=new Set(),cited=new Set(),reach=new Map();
 let viewCount=0,paraCount=0,refCount=0;
 for(const [s,book]of Object.entries(essays)){

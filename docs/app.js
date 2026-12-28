@@ -243,7 +243,7 @@ function material(r,at){
  const direct=zLocal?.items?.[r.id];
  if(r.pdf&&!direct?.pdf){
   const label=r.pdf.edition?r.pdf.edition+' PDF':r.kind==='药品说明书'?'说明书 PDF':'公开 PDF';
-  const pg=at||r.pdf.page,page=pg>1?'#page='+pg:'';
+  const pg=at||r.pdf.page,page=pg>1||at?'#page='+pg:'';
   return linked(r.pdf.url+page,label,'out directdoc')
  }
  if(r.coordinates&&!direct?.file)return linked(r.coordinates,'PDB 坐标','out directdoc');
@@ -274,7 +274,7 @@ function personRef(n){
 }
  // Keep quantities, their units and short expressions together across Chinese line breaks.
  function typeset(value){
-  const units=/(\d+(?:\.\d+)?) (mL\/\(kg·min\)|mmHg·min\/L|cmH₂O|L\/min|mmHg|m\/s|mL|μm|nm|cm[²³]?|L|s|min|次|名|人|周|搏|个百分点)/g;
+  const units=/(\d+(?:\.\d+)?) (mL\/\(kg·min\)|mL\/min|mL\/dL|mmHg·min\/L|cmH₂O|L\/min|mmHg|m\/s|mL|μm|nm|cm[²³]?|L|ms|s|min|g|次|名|人|周|搏|个百分点)/g;
   const equations=/Q = ΔP\/R|σ ≈ Pr\/\(2h\)|SV = EDV − ESV|CO = HR × SV|ΔP ≈ 4v²|πab\/4|[0-9.]+ [÷×] [0-9]+ = [0-9.]+/g;
   return esc(value).replace(units,'$1\u00a0$2').replace(equations,eq=>'<span class="equation">'+eq+'</span>')
  }
