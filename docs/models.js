@@ -1,7 +1,7 @@
 'use strict';
 window.medModel=(root,type,I)=>{
  const pump=type==='pump';
- if(type!=='hb'){
+ if(['pump','air'].includes(type)){
  const sliders=pump?[
   ['舒张末期容积','EDV','mL',60,210,120,5],
   ['收缩末期容积','ESV','mL',10,150,50,5],
@@ -30,20 +30,41 @@ window.medModel=(root,type,I)=>{
  inputs.forEach(i=>i.addEventListener('input',calc));
  root.querySelector('#resetcalc').onclick=()=>{inputs.forEach((i,k)=>{i.max=sliders[k][4];i.value=sliders[k][5]});calc()};calc();return ()=>{}
  }
- root.innerHTML=`<section class="modelbox mol"><div class="secthead"><h3>血红蛋白的空间结构</h3><button type="button" class="linkbtn" id="resetmol">${I('reset',15)}复位</button></div>
- <div class="molbar"><button data-mol="2HHB" aria-pressed="true">脱氧态 · 2HHB</button><button data-mol="1HHO" aria-pressed="false">氧合态 · 1HHO</button></div>
- <div class="canvasbox"><canvas tabindex="0" aria-label="血红蛋白三维主链模型。拖动或使用方向键旋转，加减号缩放。"></canvas><div class="moltools"><button aria-label="放大">${I('plus',16)}</button><button aria-label="缩小">${I('minus',16)}</button></div><div id="resol"></div></div>
- <div class="legend"><span style="--ink:#266fd9">α 链</span><span style="--ink:#129189">β 链</span><span style="--ink:#bd672a">血红素中心</span><span id="oxykey" style="--ink:#db395f" hidden>氧分子</span></div>
- <p class="subtle" id="moldesc"></p><p class="subtle">拖动或按方向键旋转。两套晶体坐标独立展示，线条连接相邻的 Cα 原子，血红素仅标示中心铁和邻近原子。</p></section>`;
- const canvas=root.querySelector('canvas'),c=canvas.getContext('2d'),coords=window.HB_COORDS;
- let a=.28,b=.24,scale=1,code='2HHB',pts=null,center=[0,0,0],drag=null;
- const interp=(p,q,d)=>p.map((v,i)=>v*(1-d)+q[i]*d);
+ const views={
+ hb:{name:'血红蛋白的空间结构',codes:['2HHB','1HHO']},
+ aqp:{name:'水通道蛋白 2 的跨膜结构',codes:['4NEF']},
+ ige:{name:'IgE 的 Fc 段与受体结合',codes:['2WQR','2Y7Q']},
+ rho:{name:'视紫红质与视黄醛',codes:['1F88']},
+ rpe:{name:'RPE65 与活性中心的铁离子',codes:['3FSN']}
+ };
+ const spec={
+ '2HHB':['脱氧态','1.74','脱氧结构的四个血红素中心均未结合氧分子。','α 链','β 链','血红素中心'],
+ '1HHO':['氧合态','2.10','氧合结构的四个血红素中心各结合一个氧分子。依据生物学组装体的对称操作重建四聚体。','α 链','β 链','血红素中心','氧分子'],
+ '4NEF':['人 AQP2','2.75','显示 A、B、C、D 四条链的已解析区段。每个亚基内各有一条水通路，水分子并不沿四聚体中央通过。','A 链','B 链','C 链','D 链'],
+ '2WQR':['游离态','1.90','人 IgE 的 Fc 段由两条重链的恒定区组成。此处显示 A、B 链，未画出糖链。','Fc 段 A 链','Fc 段 B 链'],
+ '2Y7Q':['受体结合态','3.40','B、D 链是人 IgE 的 Fc 段。橙色的 A 链为受体 α 亚基的胞外区。此处展示复合物中已解析的部分。','Fc 段 B 链','Fc 段 D 链','受体 α 链'],
+ '1F88':['牛视紫红质','2.80','显示 A 链及视黄醛的碳原子位置。橙色原子位于蛋白质内部的配体结合口袋。','视蛋白 A 链','视黄醛'],
+ '3FSN':['牛 RPE65','2.14','显示 A 链及其结合的二价铁。该蛋白的结构与视网膜色素上皮中维生素 A 衍生物的转化有关。','RPE65 A 链','Fe²⁺']
+ };
+ const config=views[type];
+ root.innerHTML=`<section class="modelbox mol"><div class="secthead"><h3>${config.name}</h3><button type="button" class="linkbtn" id="resetmol">${I('reset',15)}复位</button></div>
+ <div class="molbar">${config.codes.map(k=>config.codes.length>1?`<button data-mol="${k}">${spec[k][0]} · ${k}</button>`:`<a class="out" href="https://www.rcsb.org/structure/${k}" target="_blank" rel="noopener noreferrer">${spec[k][0]} · PDB ${k} ${I('external',14)}</a>`).join('')}</div>
+ <div class="canvasbox"><canvas tabindex="0" aria-label="${config.name}三维模型。拖动或使用方向键旋转，加减号缩放。"></canvas><div class="moltools"><button aria-label="放大">${I('plus',16)}</button><button aria-label="缩小">${I('minus',16)}</button></div><div id="resol"></div></div>
+ <div class="legend"></div>
+ <p class="subtle" id="moldesc"></p><p class="subtle">拖动或按方向键旋转。线条连接相邻的 Cα 原子。${type==='hb'?'血红素仅示意中心铁和附近的环原子。':''}${config.codes.length>1?'两套坐标各自展示，未按同一参照系叠合。':'轨迹在未解析的区段断开。'}</p></section>`;
+ const canvas=root.querySelector('canvas'),c=canvas.getContext('2d'),coords={...window.HB_COORDS,...window.ATLAS_STRUCTURES};
+ let a=.28,b=.24,scale=1,code=config.codes[0],pts=null,center=[0,0,0],drag=null,span=80,colors=[];
  function load(){
    pts=coords[code];let all=pts.flatMap(p=>p.ca);
    center=center.map((_,i)=>all.reduce((s,p)=>s+p[i],0)/all.length);
-   root.querySelector('#resol').textContent=code==='2HHB'?'X 射线衍射 · 1.74 Å':'X 射线衍射 · 2.10 Å';
-   root.querySelector('#moldesc').textContent=code==='2HHB'?'脱氧结构的四个血红素中心均未结合氧分子。':'氧合结构的每个血红素中心旁各有一个氧分子。模型根据生物学组装体的对称操作重建四聚体。';
-   root.querySelector('#oxykey').hidden=code==='2HHB';
+   span=type==='hb'?80:Math.max(...all.map(p=>Math.hypot(...p.map((x,i)=>x-center[i]))))*2.09;
+   const palette=type==='aqp'?['#2264ca','#10827f','#9657cd','#d67b28']:['#2264ca','#10827f','#c06221','#db395f'];
+   if(type==='rho'||type==='rpe')palette[1]='#bd672a';
+   colors=type==='hb'?['#2264ca','#10827f','#4081e5','#139b90']:palette;
+   const [,res,txt,...labels]=spec[code];
+   root.querySelector('#resol').textContent='X 射线衍射 · '+res+' Å';
+   root.querySelector('#moldesc').textContent=txt;
+   root.querySelector('.legend').innerHTML=labels.map((l,i)=>`<span ${l==='氧分子'?'id="oxykey"':''} style="--ink:${palette[i]}">${l}</span>`).join('');
    root.querySelectorAll('[data-mol]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.mol===code));
    draw()
  }
@@ -51,16 +72,18 @@ window.medModel=(root,type,I)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||!pts)return;
   const dpi=Math.min(2,window.devicePixelRatio||1);
   canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);c.setTransform(dpi,0,0,dpi,0,0);
-  const unit=scale*Math.min(w,h)/80,co=Math.cos(a),si=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  const unit=scale*Math.min(w,h)/span,co=Math.cos(a),si=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
   function project(p){
    const [x,y,z]=p.map((v,i)=>v-center[i]),zz=z*co-x*si;
    return [w/2+unit*(co*x+si*z),h/2+unit*(cb*y-sb*zz),sb*y+cb*zz]
   }
-  const lines=[],colors=['#2264ca','#10827f','#4081e5','#139b90'];
+  const lines=[];
   function seg(p,q,col,width){lines.push({p,q,col,width,z:(p[2]+q[2])*.5})}
   pts.forEach((ch,i)=>{
     const ca=ch.ca.map(project);
-    for(let j=1;j<ca.length;j++)seg(ca[j-1],ca[j],colors[i],1.43);
+    for(let j=1;j<ca.length;j++)if(!ch.breaks?.includes(j))seg(ca[j-1],ca[j],colors[i],1.43);
+    if(ch.ligand)for(const a of ch.ligand){let p=project(a);lines.push({p,z:p[2]+.8,col:'#ca6524',radius:ch.ligand.length>1?.94:1.75})}
+    if(!ch.fe?.length)return;
     const fe=project(ch.fe),coords=ch.heme.map(r=>project(r[1]));
     for(let j=0;j<coords.length;j++){seg(coords[j],fe,'#c57a3e',.53);const q=coords.filter(p=>p!==coords[j]).sort((a,b)=>Math.hypot(...a.map((v,k)=>v-coords[j][k]))-Math.hypot(...b.map((v,k)=>v-coords[j][k])));seg(coords[j],q[0],'#b7652c',.66);seg(coords[j],q[1],'#b7652c',.66)}
     lines.push({p:fe,z:fe[2]+1,col:'#b8652c',radius:1.3});
@@ -72,7 +95,7 @@ window.medModel=(root,type,I)=>{
    if(e.radius){c.beginPath();c.arc(x,y,e.radius*unit,0,Math.PI*2);c.fillStyle=e.col;c.fill();c.strokeStyle='#ffffffaf';c.lineWidth=.7;c.stroke();continue}
    const [u,v]=e.q;
    const line=(col,width,add=0)=>{c.beginPath();c.moveTo(x+add,y+add);c.lineTo(u+add,v+add);c.lineWidth=width;c.strokeStyle=col;c.stroke()};
-   line('#f9fbff',unit*e.width+1);c.globalAlpha=lit;line(e.col,unit*e.width);c.globalAlpha=.28;line('#ffffff',unit*e.width*.3,-.17*unit)
+   line('#f9fbff',unit*e.width+.68);c.globalAlpha=lit;line(e.col,unit*e.width);c.globalAlpha=.28;line('#ffffff',unit*e.width*.3,-.17*unit)
   }
  }
  const zoom=d=>{scale=Math.min(2.5,Math.max(.6,scale+d));draw()};

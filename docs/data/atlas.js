@@ -3890,7 +3890,7 @@ window.MEDICAL_ATLAS = {
       "b": "kidney-vasopressin",
       "r": "降低时可促进释放",
       "note": "在低心排血量型心力衰竭中，有效动脉充盈不足可引起血管加压素的代偿性释放，促进水潴留。",
-      "ref": "cross-renal"
+      "ref": "cross-avp"
     },
     {
       "a": "kidney-nephron",
@@ -5397,6 +5397,17 @@ window.MEDICAL_ATLAS = {
     }
   ],
   "profiles": {
+    "heart-output": [
+      {
+        "title": "低心排血量与水潴留",
+        "text": "心力衰竭时，心排血量下降可使动脉系统充盈不足。感受血管壁牵张变化的感受器将这一信息传入中枢，促使血管加压素经非渗透性刺激释放。肾集合管对水的重吸收随之增加。即使全身液体总量已经增多，维系有效循环的代偿反应仍可能持续，从而加重淤血。",
+        "refs": [
+          "cross-renal",
+          "cross-avp",
+          "sa-kw"
+        ]
+      }
+    ],
     "blood-hb": [
       {
         "title": "结构与功能",
@@ -5454,9 +5465,12 @@ window.MEDICAL_ATLAS = {
       "author": "Linda S. Costanzo",
       "year": "2018",
       "url": "https://lccn.loc.gov/2017002153",
-      "where": "第 4 章，图 4.18、4.21–4.23，第 144–151 页。第 5 章，第 216–220 页",
+      "where": "第 4 章，图 4.18、4.21–4.23，第 144–151、156–157 页。第 5 章，第 216–220 页",
       "kind": "教材",
-      "isbn": "9780323478816"
+      "isbn": "9780323478816",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "b7",
@@ -5464,9 +5478,12 @@ window.MEDICAL_ATLAS = {
       "author": "Linda S. Costanzo",
       "year": "2019",
       "url": "https://lccn.loc.gov/2017054852",
-      "where": "第 3 章，Stroke volume, cardiac output, and ejection fraction。第 4 章，Oxygen transport，图 4.7、4.8",
+      "where": "第 3 章，心功能曲线、每搏量与心排血量、Fick 原理及图 3.15。第 4 章，Oxygen transport，图 4.7、4.8",
       "kind": "教材",
-      "isbn": "9781496367617"
+      "isbn": "9781496367617",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "ha",
@@ -5487,7 +5504,15 @@ window.MEDICAL_ATLAS = {
       "kind": "综述",
       "doi": "10.1113/jphysiol.2013.254540",
       "pmid": "23652596",
-      "journal": "The Journal of physiology"
+      "journal": "The Journal of physiology",
+      "creators": [
+        "Orchard, C H",
+        "Bryant, S M",
+        "James, A F"
+      ],
+      "volume": "591",
+      "issue": "17",
+      "pages": "4141-4147"
     },
     {
       "id": "heart-embryo",
@@ -5499,7 +5524,15 @@ window.MEDICAL_ATLAS = {
       "kind": "综述",
       "doi": "10.1002/ajmg.c.31778",
       "pmid": "32048790",
-      "journal": "American journal of medical genetics. Part C, Seminars in medical genetics"
+      "journal": "American journal of medical genetics. Part C, Seminars in medical genetics",
+      "creators": [
+        "Buijtendijk, Marieke F J",
+        "Barnett, Phil",
+        "van den Hoff, Maurice J B"
+      ],
+      "volume": "184",
+      "issue": "1",
+      "pages": "7-22"
     },
     {
       "id": "heart-evolution",
@@ -5511,7 +5544,28 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1038/nature08324",
       "pmid": "19727199",
-      "journal": "Nature"
+      "journal": "Nature",
+      "creators": [
+        "Koshiba-Takeuchi, Kazuko",
+        "Mori, Alessandro D",
+        "Kaynak, Bogac L",
+        "Cebra-Thomas, Judith",
+        "Sukonnik, Tatyana",
+        "Georges, Romain O",
+        "Latham, Stephany",
+        "Beck, Laurel",
+        "Henkelman, R Mark",
+        "Black, Brian L",
+        "Olson, Eric N",
+        "Wade, Juli",
+        "Takeuchi, Jun K",
+        "Nemer, Mona",
+        "Gilbert, Scott F",
+        "Bruneau, Benoit G"
+      ],
+      "volume": "461",
+      "issue": "7260",
+      "pages": "95-98"
     },
     {
       "id": "heart-guide",
@@ -5523,7 +5577,18 @@ window.MEDICAL_ATLAS = {
       "kind": "机构资料",
       "doi": "10.1530/erp-19-0050",
       "pmid": "32105051",
-      "journal": "Echo research and practice"
+      "journal": "Echo research and practice",
+      "creators": [
+        "Harkness, Allan",
+        "Ring, Liam",
+        "Augustine, Daniel X",
+        "Oxborough, David",
+        "Robinson, Shaun",
+        "Sharma, Vishal"
+      ],
+      "volume": "7",
+      "issue": "1",
+      "pages": "G1-G18"
     },
     {
       "id": "hcm",
@@ -5533,7 +5598,12 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK1768/",
       "where": "GeneReviews，临床表型、左室流出道梗阻、遗传病因",
       "kind": "综述",
-      "pmid": "20301725"
+      "pmid": "20301725",
+      "creators": [
+        "Cirino, Allison L.",
+        "Channaoui, Nadine",
+        "Ho, Carolyn"
+      ]
     },
     {
       "id": "cam",
@@ -5554,7 +5624,40 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1016/s0140-6736(20)31792-x",
       "pmid": "32871100",
-      "journal": "Lancet (London, England)"
+      "journal": "Lancet (London, England)",
+      "creators": [
+        "Olivotto, Iacopo",
+        "Oreziak, Artur",
+        "Barriales-Villa, Roberto",
+        "Abraham, Theodore P",
+        "Masri, Ahmad",
+        "Garcia-Pavia, Pablo",
+        "Saberi, Sara",
+        "Lakdawala, Neal K",
+        "Wheeler, Matthew T",
+        "Owens, Anjali",
+        "Kubanek, Milos",
+        "Wojakowski, Wojciech",
+        "Jensen, Morten K",
+        "Gimeno-Blanes, Juan",
+        "Afshar, Kia",
+        "Myers, Jonathan",
+        "Hegde, Sheila M",
+        "Solomon, Scott D",
+        "Sehnert, Amy J",
+        "Zhang, David",
+        "Li, Wanying",
+        "Bhattacharya, Mondira",
+        "Edelberg, Jay M",
+        "Waldman, Cynthia Burstein",
+        "Lester, Steven J",
+        "Wang, Andrew",
+        "Ho, Carolyn Y",
+        "Jacoby, Daniel"
+      ],
+      "volume": "396",
+      "issue": "10253",
+      "pages": "759-769"
     },
     {
       "id": "blood-rbcstudy",
@@ -5566,7 +5669,21 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1073/pnas.2300095120",
       "pmid": "37874856",
-      "journal": "Proceedings of the National Academy of Sciences of the United States of America"
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "creators": [
+        "Moreau, Alexis",
+        "Yaya, François",
+        "Lu, Huijie",
+        "Surendranath, Anagha",
+        "Charrier, Anne",
+        "Dehapiot, Benoit",
+        "Helfer, Emmanuèle",
+        "Viallat, Annie",
+        "Peng, Zhangli"
+      ],
+      "volume": "120",
+      "issue": "44",
+      "pages": "e2300095120"
     },
     {
       "id": "blood-variant",
@@ -5578,7 +5695,16 @@ window.MEDICAL_ATLAS = {
       "kind": "综述",
       "doi": "10.1101/cshperspect.a011858",
       "pmid": "23388674",
-      "journal": "Cold Spring Harbor perspectives in medicine"
+      "journal": "Cold Spring Harbor perspectives in medicine",
+      "creators": [
+        "Thom, Christopher S",
+        "Dickson, Claire F",
+        "Gell, David A",
+        "Weiss, Mitchell J"
+      ],
+      "volume": "3",
+      "issue": "3",
+      "pages": "a011858"
     },
     {
       "id": "blood-polymer",
@@ -5590,7 +5716,15 @@ window.MEDICAL_ATLAS = {
       "kind": "综述",
       "doi": "10.1063/5.0238698",
       "pmid": "40124403",
-      "journal": "Biophysics reviews"
+      "journal": "Biophysics reviews",
+      "creators": [
+        "Williams, Dillon C",
+        "Szafraniec, Hannah M",
+        "Wood, David K"
+      ],
+      "volume": "6",
+      "issue": "1",
+      "pages": "011309"
     },
     {
       "id": "blood-history",
@@ -5602,7 +5736,14 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1126/science.110.2865.543",
       "pmid": "15395398",
-      "journal": "Science (New York, N.Y.)"
+      "journal": "Science (New York, N.Y.)",
+      "creators": [
+        "PAULING, L",
+        "ITANO, H A"
+      ],
+      "volume": "110",
+      "issue": "2865",
+      "pages": "543-548"
     },
     {
       "id": "blood-ingram",
@@ -5614,7 +5755,12 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1016/0006-3002(59)90183-0",
       "pmid": "13852872",
-      "journal": "Biochimica et biophysica acta"
+      "journal": "Biochimica et biophysica acta",
+      "creators": [
+        "INGRAM, V M"
+      ],
+      "volume": "36",
+      "pages": "402-411"
     },
     {
       "id": "blood-historyreview",
@@ -5626,7 +5772,13 @@ window.MEDICAL_ATLAS = {
       "kind": "综述",
       "doi": "10.1080/08998280.2006.11928171",
       "pmid": "17252042",
-      "journal": "Proceedings (Baylor University. Medical Center)"
+      "journal": "Proceedings (Baylor University. Medical Center)",
+      "creators": [
+        "Marengo-Rowe, Alain J"
+      ],
+      "volume": "19",
+      "issue": "3",
+      "pages": "239-245"
     },
     {
       "id": "blood-cohort",
@@ -5638,7 +5790,19 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1086/430744",
       "pmid": "15942909",
-      "journal": "The Journal of infectious diseases"
+      "journal": "The Journal of infectious diseases",
+      "creators": [
+        "Williams, Thomas N",
+        "Mwangi, Tabitha W",
+        "Wambua, Sammy",
+        "Alexander, Neal D",
+        "Kortok, Moses",
+        "Snow, Robert W",
+        "Marsh, Kevin"
+      ],
+      "volume": "192",
+      "issue": "1",
+      "pages": "178-186"
     },
     {
       "id": "blood-hydrox",
@@ -5650,7 +5814,20 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1056/nejm199505183322001",
       "pmid": "7715639",
-      "journal": "The New England journal of medicine"
+      "journal": "The New England journal of medicine",
+      "creators": [
+        "Charache, S",
+        "Terrin, M L",
+        "Moore, R D",
+        "Dover, G J",
+        "Barton, F B",
+        "Eckert, S V",
+        "McMahon, R P",
+        "Bonds, D R"
+      ],
+      "volume": "332",
+      "issue": "20",
+      "pages": "1317-1322"
     },
     {
       "id": "blood-therapy",
@@ -5662,7 +5839,40 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1056/nejmoa2309676",
       "pmid": "38661449",
-      "journal": "The New England journal of medicine"
+      "journal": "The New England journal of medicine",
+      "creators": [
+        "Frangoul, Haydar",
+        "Locatelli, Franco",
+        "Sharma, Akshay",
+        "Bhatia, Monica",
+        "Mapara, Markus",
+        "Molinari, Lyndsay",
+        "Wall, Donna",
+        "Liem, Robert I",
+        "Telfer, Paul",
+        "Shah, Ami J",
+        "Cavazzana, Marina",
+        "Corbacioglu, Selim",
+        "Rondelli, Damiano",
+        "Meisel, Roland",
+        "Dedeken, Laurence",
+        "Lobitz, Stephan",
+        "de Montalembert, Mariane",
+        "Steinberg, Martin H",
+        "Walters, Mark C",
+        "Eckrich, Michael J",
+        "Imren, Suzan",
+        "Bower, Laura",
+        "Simard, Christopher",
+        "Zhou, Weiyu",
+        "Xuan, Fengjuan",
+        "Morrow, Phuong Khanh",
+        "Hobbs, William E",
+        "Grupp, Stephan A"
+      ],
+      "volume": "390",
+      "issue": "18",
+      "pages": "1649-1662"
     },
     {
       "id": "scd",
@@ -5672,7 +5882,11 @@ window.MEDICAL_ATLAS = {
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK1377/",
       "where": "GeneReviews，Diagnosis、Molecular Pathogenesis、Management",
       "kind": "综述",
-      "pmid": "20301551"
+      "pmid": "20301551",
+      "creators": [
+        "Bender, M. A.",
+        "Carlberg, Katie"
+      ]
     },
     {
       "id": "assay",
@@ -5681,7 +5895,11 @@ window.MEDICAL_ATLAS = {
       "year": "2022",
       "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK1377/bin/sickle-hemo_assays.pdf",
       "where": "GeneReviews 补充材料，第 1 页，HPLC 的鉴别范围",
-      "kind": "机构资料"
+      "kind": "机构资料",
+      "creators": [
+        "Bender, M. A.",
+        "Carlberg, Katie"
+      ]
     },
     {
       "id": "pdb2",
@@ -5758,7 +5976,26 @@ window.MEDICAL_ATLAS = {
       "kind": "原始研究",
       "doi": "10.1016/j.jaci.2014.08.011",
       "pmid": "25282568",
-      "journal": "The Journal of allergy and clinical immunology"
+      "journal": "The Journal of allergy and clinical immunology",
+      "creators": [
+        "Brough, Helen A",
+        "Simpson, Angela",
+        "Makinson, Kerry",
+        "Hankinson, Jenny",
+        "Brown, Sara",
+        "Douiri, Abdel",
+        "Belgrave, Danielle C M",
+        "Penagos, Martin",
+        "Stephens, Alick C",
+        "McLean, W H Irwin",
+        "Turcanu, Victor",
+        "Nicolaou, Nicolaos",
+        "Custovic, Adnan",
+        "Lack, Gideon"
+      ],
+      "volume": "134",
+      "issue": "4",
+      "pages": "867-875.e1"
     },
     {
       "id": "cross-renal",
@@ -5766,11 +6003,40 @@ window.MEDICAL_ATLAS = {
       "author": "Miller WL",
       "year": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9683650/",
-      "where": "心肾反射、低心排血量与动脉充盈不足",
+      "where": "Heart Failure—A Cardiac View of Physiologic Responses，低心排血量与动脉充盈不足",
       "kind": "综述",
       "doi": "10.1161/jaha.122.026668",
       "pmid": "36073644",
-      "journal": "Journal of the American Heart Association"
+      "journal": "Journal of the American Heart Association",
+      "creators": [
+        "Miller, Wayne L"
+      ],
+      "volume": "11",
+      "issue": "18",
+      "pages": "e026668"
+    },
+    {
+      "id": "cross-avp",
+      "title": "Pathophysiology-Based Management of Acute Heart Failure",
+      "author": "Falco L 等",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9955619/",
+      "where": "第 2.1 节，第 207 页，心排血量下降与血管加压素的非渗透性释放",
+      "kind": "综述",
+      "doi": "10.3390/clinpract13010019",
+      "pmid": "36826161",
+      "journal": "Clinics and practice",
+      "creators": [
+        "Falco, Luigi",
+        "Martucci, Maria Luigia",
+        "Valente, Fabio",
+        "Verrengia, Marina",
+        "Pacileo, Giuseppe",
+        "Masarone, Daniele"
+      ],
+      "volume": "13",
+      "issue": "1",
+      "pages": "206-218"
     },
     {
       "id": "rs334",
@@ -5816,7 +6082,10 @@ window.MEDICAL_ATLAS = {
       "url": "https://lccn.loc.gov/2017002153",
       "where": "第 5 章，第 199–200、202–203 页，肺顺应性、表面张力及图 5.11",
       "kind": "教材",
-      "isbn": "9780323478816"
+      "isbn": "9780323478816",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "sa-lb",
@@ -5826,7 +6095,10 @@ window.MEDICAL_ATLAS = {
       "url": "https://lccn.loc.gov/2017054852",
       "where": "第 4 章，Surface tension of alveoli and surfactant，图 4.3–4.5",
       "kind": "教材",
-      "isbn": "9781496367617"
+      "isbn": "9781496367617",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "sa-ld",
@@ -5846,6 +6118,13 @@ window.MEDICAL_ATLAS = {
       "where": "Biophysical Journal 123，1519–1530，摘要和 Significance",
       "kind": "综述",
       "pmid": "38664968",
+      "creators": [
+        "Hall, Stephen B",
+        "Zuo, Yi Y"
+      ],
+      "volume": "123",
+      "issue": "12",
+      "pages": "1519-1530",
       "doi": "10.1016/j.bpj.2024.04.021",
       "journal": "Biophysical journal"
     },
@@ -5858,6 +6137,19 @@ window.MEDICAL_ATLAS = {
       "where": "Physiological and Biochemical Zoology 77，732–749，摘要中的三种硬骨鱼比较",
       "kind": "原始研究",
       "pmid": "15547792",
+      "creators": [
+        "Daniels, Christopher B",
+        "Orgeig, Sandra",
+        "Sullivan, Lucy C",
+        "Ling, Nicholas",
+        "Bennett, Michael B",
+        "Schürch, Samuel",
+        "Val, Adalberto Luis",
+        "Brauner, Colin J"
+      ],
+      "volume": "77",
+      "issue": "5",
+      "pages": "732-749",
       "doi": "10.1086/422058",
       "journal": "Physiological and biochemical zoology : PBZ"
     },
@@ -5887,7 +6179,10 @@ window.MEDICAL_ATLAS = {
       "url": "https://lccn.loc.gov/2017054852",
       "where": "第 6 章第 IV 节 B–D，胃液、胰液与胆汁的分泌，图 6.8、6.9、6.12 所在小节",
       "kind": "教材",
-      "isbn": "9781496367617"
+      "isbn": "9781496367617",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "sa-gd",
@@ -5907,6 +6202,17 @@ window.MEDICAL_ATLAS = {
       "where": "Proceedings of the Royal Society B 281，20132669，摘要中的有颌类比较",
       "kind": "原始研究",
       "pmid": "24307675",
+      "creators": [
+        "Castro, L Filipe C",
+        "Gonçalves, Odete",
+        "Mazan, Sylvie",
+        "Tay, Boon-Hui",
+        "Venkatesh, Byrappa",
+        "Wilson, Jonathan M"
+      ],
+      "volume": "281",
+      "issue": "1775",
+      "pages": "20132669",
       "doi": "10.1098/rspb.2013.2669",
       "journal": "Proceedings. Biological sciences"
     },
@@ -5919,6 +6225,15 @@ window.MEDICAL_ATLAS = {
       "where": "Pflügers Archiv 457，609–622，摘要中的亚基组成与离子转运",
       "kind": "综述",
       "pmid": "18536934",
+      "creators": [
+        "Shin, Jai Moo",
+        "Munson, Keith",
+        "Vagin, Olga",
+        "Sachs, George"
+      ],
+      "volume": "457",
+      "issue": "3",
+      "pages": "609-622",
       "doi": "10.1007/s00424-008-0495-4",
       "journal": "Pflugers Archiv : European journal of physiology"
     },
@@ -5931,6 +6246,15 @@ window.MEDICAL_ATLAS = {
       "where": "Annual Review of Pharmacology and Toxicology 35，277–305，摘要中的酸性环境活化、二硫键与作用持续时间",
       "kind": "综述",
       "pmid": "7598495",
+      "creators": [
+        "Sachs, G",
+        "Shin, J M",
+        "Briving, C",
+        "Wallmark, B",
+        "Hersey, S"
+      ],
+      "volume": "35",
+      "pages": "277-305",
       "doi": "10.1146/annurev.pa.35.040195.001425",
       "journal": "Annual review of pharmacology and toxicology"
     },
@@ -5952,6 +6276,13 @@ window.MEDICAL_ATLAS = {
       "where": "American Journal of Physiology – Cell Physiology 288，C1–C19，摘要中的表面pH梯度与胃蛋白酶屏障",
       "kind": "综述",
       "pmid": "15591243",
+      "creators": [
+        "Allen, Adrian",
+        "Flemström, Gunnar"
+      ],
+      "volume": "288",
+      "issue": "1",
+      "pages": "C1-19",
       "doi": "10.1152/ajpcell.00102.2004",
       "journal": "American journal of physiology. Cell physiology"
     },
@@ -5999,7 +6330,10 @@ window.MEDICAL_ATLAS = {
       "url": "https://lccn.loc.gov/2017054852",
       "where": "第 5 章第 VII 节 B–E，图 5.18、5.19 所在小节及自由水清除率",
       "kind": "教材",
-      "isbn": "9781496367617"
+      "isbn": "9781496367617",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "sa-kp",
@@ -6009,7 +6343,10 @@ window.MEDICAL_ATLAS = {
       "url": "https://lccn.loc.gov/2017002153",
       "where": "第 6 章，第 303–304 页，直小血管逆流交换及图 6.41、6.42",
       "kind": "教材",
-      "isbn": "9780323478816"
+      "isbn": "9780323478816",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "sa-kd",
@@ -6029,6 +6366,16 @@ window.MEDICAL_ATLAS = {
       "where": "PLOS ONE 9，e113686，摘要中的分子系统发育与基因共线性分析",
       "kind": "原始研究",
       "pmid": "25426855",
+      "creators": [
+        "Finn, Roderick Nigel",
+        "Chauvigné, François",
+        "Hlidberg, Jón Baldur",
+        "Cutler, Christopher P",
+        "Cerdà, Joan"
+      ],
+      "volume": "9",
+      "issue": "11",
+      "pages": "e113686",
       "doi": "10.1371/journal.pone.0113686",
       "journal": "PloS one"
     },
@@ -6041,6 +6388,13 @@ window.MEDICAL_ATLAS = {
       "where": "American Journal of Physiology – Renal Physiology 311，F1318–F1328，摘要与引言的短期转位、长期表达调节",
       "kind": "综述",
       "pmid": "27760771",
+      "creators": [
+        "Jung, Hyun Jun",
+        "Kwon, Tae-Hwan"
+      ],
+      "volume": "311",
+      "issue": "6",
+      "pages": "F1318-F1328",
       "doi": "10.1152/ajprenal.00485.2016",
       "journal": "American journal of physiology. Renal physiology"
     },
@@ -6053,6 +6407,12 @@ window.MEDICAL_ATLAS = {
       "where": "Molecular Aspects of Medicine 33，547–552，Localization and function of aquaporins in the kidney",
       "kind": "综述",
       "pmid": "22252122",
+      "creators": [
+        "Holmes, Ross P"
+      ],
+      "volume": "33",
+      "issue": "5-6",
+      "pages": "547-552",
       "doi": "10.1016/j.mam.2012.01.001",
       "journal": "Molecular aspects of medicine"
     },
@@ -6101,6 +6461,20 @@ window.MEDICAL_ATLAS = {
       "where": "PNAS 111，6305–6310，摘要中的跨膜区变异、羧基末端和转运",
       "kind": "原始研究",
       "pmid": "24733887",
+      "creators": [
+        "Frick, Anna",
+        "Eriksson, Urszula Kosinska",
+        "de Mattia, Fabrizio",
+        "Oberg, Fredrik",
+        "Hedfalk, Kristina",
+        "Neutze, Richard",
+        "de Grip, Willem J",
+        "Deen, Peter M T",
+        "Törnroth-Horsefield, Susanna"
+      ],
+      "volume": "111",
+      "issue": "17",
+      "pages": "6305-6310",
       "doi": "10.1073/pnas.1321406111",
       "journal": "Proceedings of the National Academy of Sciences of the United States of America"
     },
@@ -6131,7 +6505,10 @@ window.MEDICAL_ATLAS = {
       "url": "https://lccn.loc.gov/2017054852",
       "where": "第 7 章第 VI 节，胰岛细胞、胰高血糖素、胰岛素分泌与受体作用",
       "kind": "教材",
-      "isbn": "9781496367617"
+      "isbn": "9781496367617",
+      "creators": [
+        "Costanzo, Linda S."
+      ]
     },
     {
       "id": "sa-et",
@@ -6151,6 +6528,13 @@ window.MEDICAL_ATLAS = {
       "where": "Physiological Reviews 98，117–214，摘要、The ATP-sensitive K⁺ channel 及 Patch-clamp techniques 图注",
       "kind": "综述",
       "pmid": "29212789",
+      "creators": [
+        "Rorsman, Patrik",
+        "Ashcroft, Frances M"
+      ],
+      "volume": "98",
+      "issue": "1",
+      "pages": "117-214",
       "doi": "10.1152/physrev.00008.2017",
       "journal": "Physiological reviews"
     },
@@ -6163,6 +6547,14 @@ window.MEDICAL_ATLAS = {
       "where": "Metabolism 36，463–468，摘要中的肾脏及全身清除结果",
       "kind": "原始研究",
       "pmid": "3553849",
+      "creators": [
+        "Henriksen, J H",
+        "Tronier, B",
+        "Bülow, J B"
+      ],
+      "volume": "36",
+      "issue": "5",
+      "pages": "463-468",
       "doi": "10.1016/0026-0495(87)90044-8",
       "journal": "Metabolism: clinical and experimental"
     },
@@ -6175,6 +6567,15 @@ window.MEDICAL_ATLAS = {
       "where": "FEBS Letters 215，9–12，摘要中的离体人β细胞膜片记录",
       "kind": "原始研究",
       "pmid": "2436949",
+      "creators": [
+        "Ashcroft, F M",
+        "Kakei, M",
+        "Kelly, R P",
+        "Sutton, R"
+      ],
+      "volume": "215",
+      "issue": "1",
+      "pages": "9-12",
       "doi": "10.1016/0014-5793(87)80103-5",
       "journal": "FEBS letters"
     },
@@ -6187,6 +6588,18 @@ window.MEDICAL_ATLAS = {
       "where": "eLife 6，e24149，摘要中的Kir6.2与SUR1亚基装配及闭合构象",
       "kind": "原始研究",
       "pmid": "28092267",
+      "creators": [
+        "Martin, Gregory M",
+        "Yoshioka, Craig",
+        "Rex, Emily A",
+        "Fay, Jonathan F",
+        "Xie, Qing",
+        "Whorton, Matthew R",
+        "Chen, James Z",
+        "Shyng, Show-Ling"
+      ],
+      "volume": "6",
+      "pages": "e24149",
       "doi": "10.7554/elife.24149",
       "journal": "eLife"
     },
@@ -6199,6 +6612,13 @@ window.MEDICAL_ATLAS = {
       "where": "British Journal of Pharmacology 133，193–199，摘要中重组通道对格列美脲的反应",
       "kind": "原始研究",
       "pmid": "11325810",
+      "creators": [
+        "Song, D K",
+        "Ashcroft, F M"
+      ],
+      "volume": "133",
+      "issue": "1",
+      "pages": "193-199",
       "doi": "10.1038/sj.bjp.0704062",
       "journal": "British journal of pharmacology"
     },
@@ -6220,6 +6640,19 @@ window.MEDICAL_ATLAS = {
       "where": "eLife 6，e27564，摘要中的人胰腺发育、GP2与NEUROG3表达变化",
       "kind": "原始研究",
       "pmid": "28731406",
+      "creators": [
+        "Ramond, Cyrille",
+        "Glaser, Nicolas",
+        "Berthault, Claire",
+        "Ameri, Jacqueline",
+        "Kirkegaard, Jeannette Schlichting",
+        "Hansson, Mattias",
+        "Honoré, Christian",
+        "Semb, Henrik",
+        "Scharfmann, Raphaël"
+      ],
+      "volume": "6",
+      "pages": "e27564",
       "doi": "10.7554/elife.27564",
       "journal": "eLife"
     },
@@ -6232,6 +6665,17 @@ window.MEDICAL_ATLAS = {
       "where": "Islets 1，129–136，摘要中多物种和同一物种内的胰岛形态差异",
       "kind": "原始研究",
       "pmid": "20606719",
+      "creators": [
+        "Kim, Abraham",
+        "Miller, Kevin",
+        "Jo, Junghyo",
+        "Kilimnik, German",
+        "Wojcik, Pawel",
+        "Hara, Manami"
+      ],
+      "volume": "1",
+      "issue": "2",
+      "pages": "129-136",
       "doi": "10.4161/isl.1.2.9480",
       "journal": "Islets"
     },
@@ -6244,6 +6688,15 @@ window.MEDICAL_ATLAS = {
       "where": "Regulatory Peptides 171，26–34，摘要中的跨物种组织表达与系统发育分析",
       "kind": "原始研究",
       "pmid": "21723886",
+      "creators": [
+        "Musson, Michelle C",
+        "Jepeal, Lisa I",
+        "Finnerty, John R",
+        "Wolfe, M Michael"
+      ],
+      "volume": "171",
+      "issue": "1-3",
+      "pages": "26-34",
       "doi": "10.1016/j.regpep.2011.06.001",
       "journal": "Regulatory peptides"
     },
@@ -6274,6 +6727,13 @@ window.MEDICAL_ATLAS = {
       "where": "Myelin and the node of Ranvier、Electrical principles、Molecular organisation of the paranode，图 1–3",
       "kind": "综述",
       "pmid": "24913350",
+      "creators": [
+        "Arancibia-Carcamo, I Lorena",
+        "Attwell, David"
+      ],
+      "volume": "128",
+      "issue": "2",
+      "pages": "161-175",
       "doi": "10.1007/s00401-014-1305-z",
       "journal": "Acta neuropathologica"
     },
@@ -6286,6 +6746,14 @@ window.MEDICAL_ATLAS = {
       "where": "Mechanisms of CNS Heminode Formation and the Underlying Axonal Cytoskeleton，图 2",
       "kind": "综述",
       "pmid": "28534438",
+      "creators": [
+        "Ghosh, Aniket",
+        "Sherman, Diane L",
+        "Brophy, Peter J"
+      ],
+      "volume": "24",
+      "issue": "2",
+      "pages": "104-110",
       "doi": "10.1177/1073858417710897",
       "journal": "The Neuroscientist : a review journal bringing neurobiology, neurology and psychiatry"
     },
@@ -6298,6 +6766,22 @@ window.MEDICAL_ATLAS = {
       "where": "摘要与 Significance Statement，海七鳃鳗侧线神经与脊髓比较",
       "kind": "原始研究",
       "pmid": "29941446",
+      "creators": [
+        "Weil, Marie-Theres",
+        "Heibeck, Saskia",
+        "Töpperwien, Mareike",
+        "Tom Dieck, Susanne",
+        "Ruhwedel, Torben",
+        "Salditt, Tim",
+        "Rodicio, María C",
+        "Morgan, Jennifer R",
+        "Nave, Klaus-Armin",
+        "Möbius, Wiebke",
+        "Werner, Hauke B"
+      ],
+      "volume": "38",
+      "issue": "29",
+      "pages": "6586-6596",
       "doi": "10.1523/jneurosci.1034-18.2018",
       "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience"
     },
@@ -6310,6 +6794,22 @@ window.MEDICAL_ATLAS = {
       "where": "Results 中的 VEPs，图 2，猫视神经脱髓鞘及再髓鞘化",
       "kind": "原始研究",
       "pmid": "31843913",
+      "creators": [
+        "Heidari, Moones",
+        "Radcliff, Abigail B",
+        "McLellan, Gillian J",
+        "Ver Hoeve, James N",
+        "Chan, Kore",
+        "Kiland, Julie A",
+        "Keuler, Nicholas S",
+        "August, Benjamin K",
+        "Sebo, Dylan",
+        "Field, Aaron S",
+        "Duncan, Ian D"
+      ],
+      "volume": "116",
+      "issue": "52",
+      "pages": "27074-27083",
       "doi": "10.1073/pnas.1906358116",
       "journal": "Proceedings of the National Academy of Sciences of the United States of America"
     },
@@ -6331,6 +6831,19 @@ window.MEDICAL_ATLAS = {
       "where": "The full-field ERG、Visual evoked potentials，图 1、2",
       "kind": "机构资料",
       "pmid": "29397523",
+      "creators": [
+        "Robson, Anthony G",
+        "Nilsson, Josefin",
+        "Li, Shiying",
+        "Jalali, Subhadra",
+        "Fulton, Anne B",
+        "Tormene, Alma Patrizia",
+        "Holder, Graham E",
+        "Brodie, Scott E"
+      ],
+      "volume": "136",
+      "issue": "1",
+      "pages": "1-26",
       "doi": "10.1007/s10633-017-9621-y",
       "journal": "Documenta ophthalmologica. Advances in ophthalmology"
     },
@@ -6343,6 +6856,11 @@ window.MEDICAL_ATLAS = {
       "where": "The Skeleton、Bone Growth, Modeling, and Remodeling、Osteoclasts、Osteoblasts、Osteocytes，图 1–3",
       "kind": "综述",
       "pmid": "18988698",
+      "creators": [
+        "Clarke, Bart"
+      ],
+      "volume": "3 Suppl 3",
+      "pages": "S131-9",
       "doi": "10.2215/cjn.04151206",
       "journal": "Clinical journal of the American Society of Nephrology : CJASN"
     },
@@ -6373,6 +6891,21 @@ window.MEDICAL_ATLAS = {
       "where": "Structural Properties of the Bone of the Billfish Rostrum，图 1–3 及 Conclusion",
       "kind": "原始研究",
       "pmid": "25331870",
+      "creators": [
+        "Atkins, Ayelet",
+        "Dean, Mason N",
+        "Habegger, Maria Laura",
+        "Motta, Phillip J",
+        "Ofer, Lior",
+        "Repp, Felix",
+        "Shipov, Anna",
+        "Weiner, Steve",
+        "Currey, John D",
+        "Shahar, Ron"
+      ],
+      "volume": "111",
+      "issue": "45",
+      "pages": "16047-16052",
       "doi": "10.1073/pnas.1412372111",
       "journal": "Proceedings of the National Academy of Sciences of the United States of America"
     },
@@ -6385,6 +6918,17 @@ window.MEDICAL_ATLAS = {
       "where": "摘要，条件性缺失 RANKL 的小鼠骨组织与卸载研究",
       "kind": "原始研究",
       "pmid": "21909103",
+      "creators": [
+        "Xiong, Jinhu",
+        "Onal, Melda",
+        "Jilka, Robert L",
+        "Weinstein, Robert S",
+        "Manolagas, Stavros C",
+        "O'Brien, Charles A"
+      ],
+      "volume": "17",
+      "issue": "10",
+      "pages": "1235-1241",
       "doi": "10.1038/nm.2448",
       "journal": "Nature medicine"
     },
@@ -6406,6 +6950,13 @@ window.MEDICAL_ATLAS = {
       "where": "Diagnostic Techniques to Measure Bone Mineral Density，Dual-Energy X-ray Absorptiometry 小节",
       "kind": "综述",
       "pmid": "32270332",
+      "creators": [
+        "Link, Thomas M",
+        "Kazakia, Galateia"
+      ],
+      "volume": "22",
+      "issue": "5",
+      "pages": "13",
       "doi": "10.1007/s11926-020-00892-w",
       "journal": "Current rheumatology reports"
     },
@@ -6427,6 +6978,13 @@ window.MEDICAL_ATLAS = {
       "where": "Barrier Defects and the Epidermis，图 2，丝聚蛋白与脂质相关小节",
       "kind": "综述",
       "pmid": "24633617",
+      "creators": [
+        "Agrawal, Rachana",
+        "Woodfolk, Judith A"
+      ],
+      "volume": "14",
+      "issue": "5",
+      "pages": "433",
       "doi": "10.1007/s11882-014-0433-9",
       "journal": "Current allergy and asthma reports"
     },
@@ -6439,6 +6997,18 @@ window.MEDICAL_ATLAS = {
       "where": "第 1、3、4 节，丝聚蛋白加工、功能缺失变异和局部炎症",
       "kind": "综述",
       "pmid": "35628125",
+      "creators": [
+        "Moosbrugger-Martinz, Verena",
+        "Leprince, Corinne",
+        "Méchin, Marie-Claire",
+        "Simon, Michel",
+        "Blunder, Stefan",
+        "Gruber, Robert",
+        "Dubrac, Sandrine"
+      ],
+      "volume": "23",
+      "issue": "10",
+      "pages": "5318",
       "doi": "10.3390/ijms23105318",
       "journal": "International journal of molecular sciences"
     },
@@ -6451,6 +7021,21 @@ window.MEDICAL_ATLAS = {
       "where": "摘要 Methods 和 Results，患者皮肤与培养的角质形成细胞",
       "kind": "原始研究",
       "pmid": "17512043",
+      "creators": [
+        "Howell, Michael D",
+        "Kim, Byung Eui",
+        "Gao, Peisong",
+        "Grant, Audrey V",
+        "Boguniewicz, Mark",
+        "Debenedetto, Anna",
+        "Schneider, Lynda",
+        "Beck, Lisa A",
+        "Barnes, Kathleen C",
+        "Leung, Donald Y M"
+      ],
+      "volume": "120",
+      "issue": "1",
+      "pages": "150-155",
       "doi": "10.1016/j.jaci.2007.04.031",
       "journal": "The Journal of allergy and clinical immunology"
     },
@@ -6463,6 +7048,16 @@ window.MEDICAL_ATLAS = {
       "where": "摘要与 Results 的表皮发育分期，图 1–4 对应文字",
       "kind": "原始研究",
       "pmid": "2413039",
+      "creators": [
+        "Dale, B A",
+        "Holbrook, K A",
+        "Kimball, J R",
+        "Hoff, M",
+        "Sun, T T"
+      ],
+      "volume": "101",
+      "issue": "4",
+      "pages": "1257-1269",
       "doi": "10.1083/jcb.101.4.1257",
       "journal": "The Journal of cell biology"
     },
@@ -6475,6 +7070,19 @@ window.MEDICAL_ATLAS = {
       "where": "Results 中同源基因簇的鉴定及 Discussion，图 1",
       "kind": "原始研究",
       "pmid": "25169930",
+      "creators": [
+        "Strasser, Bettina",
+        "Mlitz, Veronika",
+        "Hermann, Marcela",
+        "Rice, Robert H",
+        "Eigenheer, Richard A",
+        "Alibardi, Lorenzo",
+        "Tschachler, Erwin",
+        "Eckhart, Leopold"
+      ],
+      "volume": "31",
+      "issue": "12",
+      "pages": "3194-3205",
       "doi": "10.1093/molbev/msu251",
       "journal": "Molecular biology and evolution"
     },
@@ -6496,6 +7104,36 @@ window.MEDICAL_ATLAS = {
       "where": "摘要 Methods 和 Results，SOLO 1 和 SOLO 2 试验第 16 周的主要结局",
       "kind": "原始研究",
       "pmid": "27690741",
+      "creators": [
+        "Simpson, Eric L",
+        "Bieber, Thomas",
+        "Guttman-Yassky, Emma",
+        "Beck, Lisa A",
+        "Blauvelt, Andrew",
+        "Cork, Michael J",
+        "Silverberg, Jonathan I",
+        "Deleuran, Mette",
+        "Kataoka, Yoko",
+        "Lacour, Jean-Philippe",
+        "Kingo, Külli",
+        "Worm, Margitta",
+        "Poulin, Yves",
+        "Wollenberg, Andreas",
+        "Soo, Yuhwen",
+        "Graham, Neil M H",
+        "Pirozzi, Gianluca",
+        "Akinlade, Bolanle",
+        "Staudinger, Heribert",
+        "Mastey, Vera",
+        "Eckert, Laurent",
+        "Gadkari, Abhijit",
+        "Stahl, Neil",
+        "Yancopoulos, George D",
+        "Ardeleanu, Marius"
+      ],
+      "volume": "375",
+      "issue": "24",
+      "pages": "2335-2348",
       "doi": "10.1056/nejmoa1610020",
       "journal": "The New England journal of medicine"
     },
@@ -6508,6 +7146,22 @@ window.MEDICAL_ATLAS = {
       "where": "Instrumentation and Measurement Principles、Factors Influencing TEWL and Skin Hydration Measurements",
       "kind": "机构资料",
       "pmid": "23331328",
+      "creators": [
+        "du Plessis, Johan",
+        "Stefaniak, Aleksandr",
+        "Eloff, Fritz",
+        "John, Swen",
+        "Agner, Tove",
+        "Chou, Tzu-Chieh",
+        "Nixon, Rosemary",
+        "Steiner, Markus",
+        "Franken, Anja",
+        "Kudla, Irena",
+        "Holness, Linn"
+      ],
+      "volume": "19",
+      "issue": "3",
+      "pages": "265-278",
       "doi": "10.1111/srt.12037",
       "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)"
     },
@@ -6547,6 +7201,11 @@ window.MEDICAL_ATLAS = {
       "where": "Overview of the Classical Visual Cycle 及 Structural Biochemistry of RPE65，图 1、4",
       "kind": "综述",
       "pmid": "34607013",
+      "creators": [
+        "Kiser, Philip D"
+      ],
+      "volume": "88",
+      "pages": "101013",
       "doi": "10.1016/j.preteyeres.2021.101013",
       "journal": "Progress in retinal and eye research"
     },
@@ -6579,6 +7238,14 @@ window.MEDICAL_ATLAS = {
       "where": "视泡折叠成视杯的物种比较，图 1、2 与术语框",
       "kind": "综述",
       "pmid": "36714981",
+      "creators": [
+        "Cardozo, Marcos J",
+        "Sánchez-Bustamante, Elena",
+        "Bovolenta, Paola"
+      ],
+      "volume": "150",
+      "issue": "2",
+      "pages": "dev200399",
       "doi": "10.1242/dev.200399",
       "journal": "Development (Cambridge, England)"
     },
@@ -6591,6 +7258,13 @@ window.MEDICAL_ATLAS = {
       "where": "第 3 节 Rods appeared very early，图 3",
       "kind": "综述",
       "pmid": "28193819",
+      "creators": [
+        "Morshedian, Ala",
+        "Fain, Gordon L"
+      ],
+      "volume": "372",
+      "issue": "1717",
+      "pages": "20160074",
       "doi": "10.1098/rstb.2016.0074",
       "journal": "Philosophical transactions of the Royal Society of London. Series B, Biological sciences"
     },
@@ -6603,6 +7277,13 @@ window.MEDICAL_ATLAS = {
       "where": "摘要，海七鳃鳗感光细胞的单光子反应和外段结构",
       "kind": "原始研究",
       "pmid": "25660538",
+      "creators": [
+        "Morshedian, Ala",
+        "Fain, Gordon L"
+      ],
+      "volume": "25",
+      "issue": "4",
+      "pages": "484-487",
       "doi": "10.1016/j.cub.2014.12.031",
       "journal": "Current biology : CB"
     },
@@ -6633,6 +7314,47 @@ window.MEDICAL_ATLAS = {
       "where": "摘要 Methods 和 Findings，随机对照Ⅲ期试验，一年双眼多照度行走测试",
       "kind": "原始研究",
       "pmid": "28712537",
+      "creators": [
+        "Russell, Stephen",
+        "Bennett, Jean",
+        "Wellman, Jennifer A",
+        "Chung, Daniel C",
+        "Yu, Zi-Fan",
+        "Tillman, Amy",
+        "Wittes, Janet",
+        "Pappas, Julie",
+        "Elci, Okan",
+        "McCague, Sarah",
+        "Cross, Dominique",
+        "Marshall, Kathleen A",
+        "Walshire, Jean",
+        "Kehoe, Taylor L",
+        "Reichert, Hannah",
+        "Davis, Maria",
+        "Raffini, Leslie",
+        "George, Lindsey A",
+        "Hudson, F Parker",
+        "Dingfield, Laura",
+        "Zhu, Xiaosong",
+        "Haller, Julia A",
+        "Sohn, Elliott H",
+        "Mahajan, Vinit B",
+        "Pfeifer, Wanda",
+        "Weckmann, Michelle",
+        "Johnson, Chris",
+        "Gewaily, Dina",
+        "Drack, Arlene",
+        "Stone, Edwin",
+        "Wachtel, Katie",
+        "Simonelli, Francesca",
+        "Leroy, Bart P",
+        "Wright, J Fraser",
+        "High, Katherine A",
+        "Maguire, Albert M"
+      ],
+      "volume": "390",
+      "issue": "10097",
+      "pages": "849-860",
       "doi": "10.1016/s0140-6736(17)31868-8",
       "journal": "Lancet (London, England)"
     },
@@ -6672,6 +7394,18 @@ window.MEDICAL_ATLAS = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4731844/",
       "where": "Blood 127，383–391 页，摘要及讨论中关于人外周血祖细胞的段落",
       "pmid": "26626992",
+      "creators": [
+        "Dahlin, Joakim S",
+        "Malinovschi, Andrei",
+        "Öhrvik, Helena",
+        "Sandelin, Martin",
+        "Janson, Christer",
+        "Alving, Kjell",
+        "Hallgren, Jenny"
+      ],
+      "volume": "127",
+      "issue": "4",
+      "pages": "383-391",
       "doi": "10.1182/blood-2015-06-650648",
       "journal": "Blood"
     },
@@ -6704,6 +7438,15 @@ window.MEDICAL_ATLAS = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/12209626/",
       "where": "Eur J Immunol 32，2145–2155 页，摘要中有关氨基酸序列比较的结果",
       "pmid": "12209626",
+      "creators": [
+        "Vernersson, M",
+        "Aveskogh, M",
+        "Munday, B",
+        "Hellman, Lars"
+      ],
+      "volume": "32",
+      "issue": "8",
+      "pages": "2145-2155",
       "doi": "10.1002/1521-4141(200208)32:8<2145::aid-immu2145>3.0.co;2-i",
       "journal": "European journal of immunology"
     },
@@ -6734,6 +7477,15 @@ window.MEDICAL_ATLAS = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/7569656/",
       "where": "Rhinology 33，78–81 页，摘要中关于嗜酸性粒细胞比例与鼻阻塞的结果",
       "pmid": "7569656",
+      "creators": [
+        "Wang, D",
+        "Clement, P",
+        "De Waele, M",
+        "Derde, M P"
+      ],
+      "volume": "33",
+      "issue": "2",
+      "pages": "78-81",
       "journal": "Rhinology"
     },
     {
@@ -6781,6 +7533,19 @@ window.MEDICAL_ATLAS = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/23071612/",
       "where": "PLoS One 7，e46682，摘要中人颗粒细胞的环磷酸腺苷、ERK 及 AKT 反应",
       "pmid": "23071612",
+      "creators": [
+        "Casarini, Livio",
+        "Lispi, Monica",
+        "Longobardi, Salvatore",
+        "Milosa, Fabiola",
+        "La Marca, Antonio",
+        "Tagliasacchi, Daniela",
+        "Pignatti, Elisa",
+        "Simoni, Manuela"
+      ],
+      "volume": "7",
+      "issue": "10",
+      "pages": "e46682",
       "doi": "10.1371/journal.pone.0046682",
       "journal": "PloS one"
     },
@@ -6793,6 +7558,19 @@ window.MEDICAL_ATLAS = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/29091755/",
       "where": "Cell Reports 21，1150–1159 页，摘要中人滋养细胞融合与细胞周期的关系",
       "pmid": "29091755",
+      "creators": [
+        "Lu, Xiaoyin",
+        "Wang, Rui",
+        "Zhu, Cheng",
+        "Wang, Haibin",
+        "Lin, Hai-Yan",
+        "Gu, Yan",
+        "Cross, James C",
+        "Wang, Hongmei"
+      ],
+      "volume": "21",
+      "issue": "5",
+      "pages": "1150-1159",
       "doi": "10.1016/j.celrep.2017.10.019",
       "journal": "Cell reports"
     },
@@ -6805,6 +7583,14 @@ window.MEDICAL_ATLAS = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2789053/",
       "where": "Retrovirology 6，107，摘要与结论中的物种分布及趋同演化证据",
       "pmid": "19943933",
+      "creators": [
+        "Heidmann, Odile",
+        "Vernochet, Cécile",
+        "Dupressoir, Anne",
+        "Heidmann, Thierry"
+      ],
+      "volume": "6",
+      "pages": "107",
       "doi": "10.1186/1742-4690-6-107",
       "journal": "Retrovirology"
     },
@@ -6817,6 +7603,19 @@ window.MEDICAL_ATLAS = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988238/",
       "where": "Am J Obstet Gynecol 226，S844–S866 页，胎盘缺血机制、图 4 与结论",
       "pmid": "35177222",
+      "creators": [
+        "Jung, Eunjung",
+        "Romero, Roberto",
+        "Yeo, Lami",
+        "Gomez-Lopez, Nardhy",
+        "Chaemsaithong, Piya",
+        "Jaovisidha, Adithep",
+        "Gotsch, Francesca",
+        "Erez, Offer"
+      ],
+      "volume": "226",
+      "issue": "2S",
+      "pages": "S844-S866",
       "doi": "10.1016/j.ajog.2021.11.1356",
       "journal": "American journal of obstetrics and gynecology"
     },
@@ -6829,6 +7628,24 @@ window.MEDICAL_ATLAS = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC151901/",
       "where": "J Clin Invest 111，649–658 页，摘要中患者血液、胎盘和体外内皮功能的结果",
       "pmid": "12618519",
+      "creators": [
+        "Maynard, Sharon E",
+        "Min, Jiang-Yong",
+        "Merchan, Jaime",
+        "Lim, Kee-Hak",
+        "Li, Jianyi",
+        "Mondal, Susanta",
+        "Libermann, Towia A",
+        "Morgan, James P",
+        "Sellke, Frank W",
+        "Stillman, Isaac E",
+        "Epstein, Franklin H",
+        "Sukhatme, Vikas P",
+        "Karumanchi, S Ananth"
+      ],
+      "volume": "111",
+      "issue": "5",
+      "pages": "649-658",
       "doi": "10.1172/jci17189",
       "journal": "The Journal of clinical investigation"
     },
@@ -6850,6 +7667,17 @@ window.MEDICAL_ATLAS = {
       "url": "https://pubmed.ncbi.nlm.nih.gov/30414599/",
       "where": "Am J Perinatol 36，930–935 页，摘要中的队列构成及早产型和足月型分层结果",
       "pmid": "30414599",
+      "creators": [
+        "Demers, Suzanne",
+        "Boutin, Amélie",
+        "Gasse, Cédric",
+        "Drouin, Olivier",
+        "Girard, Mario",
+        "Bujold, Emmanuel"
+      ],
+      "volume": "36",
+      "issue": "9",
+      "pages": "930-935",
       "doi": "10.1055/s-0038-1675209",
       "journal": "American journal of perinatology"
     },

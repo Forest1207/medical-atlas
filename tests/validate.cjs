@@ -70,4 +70,21 @@ for(let [id,chains]of Object.entries(xyz)){
  }
 }
 for(let f of ['app.js','models.js','icons.js','atlas.css','data/atlas.js','data/hemoglobin.js','assets/mark.svg','assets/heart.webp','assets/systems.webp'])assert(fs.statSync('docs/'+f).size>20);
-console.log('PASS',JSON.stringify({systems:S.size,entries:N.size,relations:rels.size,crossSystem:edges.filter(e=>N.get(e.a).system!==N.get(e.b).system).length,topics:paths.length,citationLocations:sources.length,sources:new Set(sources.map(s=>s.url)).size,structures:Object.keys(xyz)}));
+const themes=dataset('themes','MEDICAL_THEMES');
+assert.equal(index(themes).size,themes.length);
+for(let t of themes){
+ assert(t.intro&&t.body.length>=2&&t.ids.every(id=>N.has(id)),t.id);
+ assert(new Set(t.ids.map(id=>N.get(id).system)).size>=2,t.id)
+}
+const proteins=dataset('structures','ATLAS_STRUCTURES');
+for(let [id,counts] of Object.entries({'4NEF':[239,233,236,232],'2WQR':[319,323],'2Y7Q':[287,290,158],'1F88':[338],'3FSN':[513]})){
+ assert.deepEqual(proteins[id].map(c=>c.ca.length),counts,id);
+ for(let c of proteins[id]){
+  for(let i=1;i<c.ca.length;i++){
+   const d=Math.hypot(...c.ca[i].map((v,j)=>v-c.ca[i-1][j]));
+   assert(c.breaks.includes(i)||d>2.6&&d<=4.5,id+' missed chain break '+i)
+  }
+ }
+}
+assert.equal(proteins['1F88'][0].ligand.length,20);assert.equal(proteins['3FSN'][0].ligand.length,1);
+console.log('PASS',JSON.stringify({systems:S.size,entries:N.size,relations:rels.size,crossSystem:edges.filter(e=>N.get(e.a).system!==N.get(e.b).system).length,topics:paths.length,citationLocations:sources.length,sources:new Set(sources.map(s=>s.url)).size,themes:themes.length,structures:Object.keys({...xyz,...proteins})}));

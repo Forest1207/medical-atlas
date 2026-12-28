@@ -2,9 +2,9 @@
 
 [浏览网站](https://forest1207.github.io/medical-atlas/) · [血红蛋白](https://forest1207.github.io/medical-atlas/#node/blood-hb) · [知识网络](https://forest1207.github.io/medical-atlas/#graph/lung-exchange/blood-delivery) · [文献库](https://forest1207.github.io/medical-atlas/#library)
 
-本项目以器官系统为入口，把解剖和组织、正常功能、细胞与分子、病理改变、发育、进化、干预靶点及研究方法联系起来。首批选取 12 个系统的 156 个条目，建立 239 条有向关系和 12 个研读专题。每个系统各有一道自拟思考题。
+本项目以器官系统为入口，把解剖和组织、正常功能、细胞与分子、病理改变、发育、进化、干预靶点及研究方法联系起来。首批选取 12 个系统的 156 个条目，建立 239 条有向关系、12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。每个系统各有一道自拟思考题。
 
-从[氧输送专题](https://forest1207.github.io/medical-atlas/#topic/carry)可依次研读气血屏障、血红蛋白、氧解离曲线、动脉血氧含量与心排血量。条目中的实验、队列研究和临床试验均标明适用对象或研究条件，研究结果用于医学学习。
+从[系统全图](https://forest1207.github.io/medical-atlas/#network)可以查看跨系统联系。从[氧输送专题](https://forest1207.github.io/medical-atlas/#topic/carry)可依次研读气血屏障、血红蛋白、氧解离曲线、动脉血氧含量与心排血量。条目中的实验、队列研究和临床试验均标明适用对象或研究条件，研究结果用于医学学习。
 
 ## 浏览与个人补充
 
@@ -16,9 +16,9 @@
 
 ## 数据与图示
 
-医学内容见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 包含按专题展开的深入阅读。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。
+医学内容见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 包含按专题展开的深入阅读。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。共同机制的比较阅读见 [themes.js](docs/data/themes.js)。
 
-目录和封面采用生成式绘制的装饰插图。结构视图采用 RCSB PDB 公开数据 [2HHB](https://www.rcsb.org/structure/2HHB) 和 [1HHO](https://www.rcsb.org/structure/1HHO)，按生物学组装体 1 提取 Cα 坐标、血红素中心和氧配体。1HHO 用存档的 BIOMT 矩阵重建第二对亚基。[PDB 数据使用说明](https://www.rcsb.org/pages/usage-policy)。两个晶体结构用于独立观察，不能由此读出结合速率或亲和力。生理学计算使用可调的教学设定。
+目录和封面采用生成式绘制的装饰插图。结构视图采用 RCSB PDB 公开数据 [2HHB](https://www.rcsb.org/structure/2HHB) 和 [1HHO](https://www.rcsb.org/structure/1HHO)，按生物学组装体 1 提取 Cα 坐标、血红素中心和氧配体。1HHO 用存档的 BIOMT 矩阵重建第二对亚基。[PDB 数据使用说明](https://www.rcsb.org/pages/usage-policy)。两套晶体结构用于独立观察，结合速率和亲和力需借助功能实验测定。另提供 [4NEF](https://www.rcsb.org/structure/4NEF) 的四条链、[2WQR](https://www.rcsb.org/structure/2WQR) 与 [2Y7Q](https://www.rcsb.org/structure/2Y7Q) 的游离及受体结合态 IgE Fc、[1F88](https://www.rcsb.org/structure/1F88) 和 [3FSN](https://www.rcsb.org/structure/3FSN) 的 A 链。主链连线在缺失残基处断开。生理学计算使用可调的教学设定。
 
 ## 维护
 
