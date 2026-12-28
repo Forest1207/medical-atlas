@@ -1575,8 +1575,8 @@ window.MEDICAL_ATLAS = {
       ],
       "summary": "在疟疾流行地区，携带一份 HbS 等位基因与重症疟疾风险降低有关。相同等位基因在不同基因型下的后果差别显著。",
       "body": [
-        "肯尼亚沿海两组儿童队列显示，HbAS 儿童无症状寄生虫血症的比例没有明显下降，但发生重症或复杂性疟疾的风险较低。感染、出现症状和发展为重症是三个不同的研究终点。",
-        "HbSS 可引起严重的镰状细胞病。在疟疾造成较高死亡负担的环境中，杂合子在生存上的优势有助于解释 HbS 等位基因长期保留的现象。选择压力随环境而变，观察到的优势有明确的人群背景。"
+        "Williams 等在肯尼亚沿海的两组儿童中比较了不同基因型与疟疾的关系。横断面调查中，HbAS 与 HbAA 儿童无症状寄生虫血症的检出率相近。在出生队列中，每随访 1 000 儿童年，HbAS 组因重症疟疾住院 3.98 次，HbAA 组为 21.53 次。校正年龄、性别及季节等因素后，两组的发生率比为 0.17（95% 置信区间 0.07–0.40）。",
+        "寄生虫感染、出现临床症状和发展为重症，分别对应疾病过程中的不同阶段。HbAS 儿童的优势主要体现为较少进展到重症。HbSS 则可引起严重的镰状细胞病。在疟疾造成较高死亡负担的地区，这种杂合子优势有助于解释 HbS 等位基因何以在群体中长期保留。"
       ]
     },
     {
@@ -5420,7 +5420,7 @@ window.MEDICAL_ATLAS = {
       },
       {
         "title": "研究沿革",
-        "text": "1949 年，Pauling 等用电泳显示镰状细胞贫血患者的血红蛋白具有不同的迁移特性。随后，Ingram 通过比较酶解后的肽段，把整分子的差异定位到一段特定的肽。由分离整分子到鉴定氨基酸替换，研究对象逐渐明确到一个能在结构中定位的残基。",
+        "text": "1949 年，Pauling 等在相同条件下比较了正常人、镰状细胞贫血患者和杂合携带者的血红蛋白。前两组的电泳峰位置不同，携带者的样本中则同时出现了两种组分。两种血红蛋白的电荷有何差别，又是哪一部分的结构发生了变化？Ingram 随后将珠蛋白酶解，比较所得肽段的分离图谱，把差异定位到一条肽段，并由此查明了 β 链上的氨基酸替换。",
         "refs": [
           "blood-history",
           "blood-ingram",
@@ -5620,7 +5620,7 @@ window.MEDICAL_ATLAS = {
       "author": "Olivotto I 等",
       "year": "2020",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32871100/",
-      "where": "EXPLORER-HCM，摘要 Methods、Findings，30 周主要终点",
+      "where": "EXPLORER-HCM，摘要 Methods、Findings 及表 2，30 周联合主要终点",
       "kind": "原始研究",
       "doi": "10.1016/s0140-6736(20)31792-x",
       "pmid": "32871100",
@@ -5691,7 +5691,7 @@ window.MEDICAL_ATLAS = {
       "author": "Thom CS 等",
       "year": "2013",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3579210/",
-      "where": "血红蛋白结构、氧亲和力与变异效应",
+      "where": "第 5–6 页及图 1，血红蛋白结构、氧亲和力与变异效应",
       "kind": "综述",
       "doi": "10.1101/cshperspect.a011858",
       "pmid": "23388674",
@@ -5728,18 +5728,20 @@ window.MEDICAL_ATLAS = {
     },
     {
       "id": "blood-history",
-      "title": "Sickle cell anemia a molecular disease",
+      "title": "Sickle Cell Anemia, a Molecular Disease",
       "author": "Pauling L 等",
       "year": "1949",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15395398/",
-      "where": "1949 年 Science 原始论文书目，研究结论参见 Marengo-Rowe 历史综述",
+      "where": "原刊第 544–545 页，图 1–3 和表 1，比较正常人、患者与携带者血红蛋白的电泳迁移特性。",
       "kind": "原始研究",
       "doi": "10.1126/science.110.2865.543",
       "pmid": "15395398",
-      "journal": "Science (New York, N.Y.)",
+      "journal": "Science",
       "creators": [
-        "PAULING, L",
-        "ITANO, H A"
+        "Pauling, Linus",
+        "Itano, Harvey A.",
+        "Singer, S. J.",
+        "Wells, Ibert C."
       ],
       "volume": "110",
       "issue": "2865",
@@ -5786,7 +5788,7 @@ window.MEDICAL_ATLAS = {
       "author": "Williams TN 等",
       "year": "2005",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3545189/",
-      "where": "肯尼亚儿童两项队列研究，摘要 Methods、Results",
+      "where": "肯尼亚沿海儿童两项队列研究，第 181–182 页，研究结果及表 2 的重症疟疾住院发生率",
       "kind": "原始研究",
       "doi": "10.1086/430744",
       "pmid": "15942909",
@@ -6458,7 +6460,7 @@ window.MEDICAL_ATLAS = {
       "author": "Anna Frick et al.",
       "year": "2014",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24733887/",
-      "where": "PNAS 111，6305–6310，摘要中的跨膜区变异、羧基末端和转运",
+      "where": "PNAS 111，6305–6310，图 1、2 和 4，四聚体结构、羧基末端与尿崩症相关变异",
       "kind": "原始研究",
       "pmid": "24733887",
       "creators": [
@@ -6763,7 +6765,7 @@ window.MEDICAL_ATLAS = {
       "author": "Weil MT 等",
       "year": "2018",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6705951/",
-      "where": "摘要与 Significance Statement，海七鳃鳗侧线神经与脊髓比较",
+      "where": "摘要、Significance Statement 和图 3，海七鳃鳗侧线神经的轴突包裹及其与脊髓的比较",
       "kind": "原始研究",
       "pmid": "29941446",
       "creators": [
@@ -7626,7 +7628,7 @@ window.MEDICAL_ATLAS = {
       "year": "2003",
       "title": "Excess placental soluble fms-like tyrosine kinase 1 (sFlt1) may contribute to endothelial dysfunction, hypertension, and proteinuria in preeclampsia",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC151901/",
-      "where": "J Clin Invest 111，649–658 页，摘要中患者血液、胎盘和体外内皮功能的结果",
+      "where": "J Clin Invest 111，651–653 页，图 1–3，胎盘表达、患者血清与体外内皮细胞的结果",
       "pmid": "12618519",
       "creators": [
         "Maynard, Sharon E",

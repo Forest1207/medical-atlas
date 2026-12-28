@@ -374,7 +374,9 @@ function download(name,value,type){
 function exportRIS(rows){
  const records=groupSources(rows).map(r=>{
   const type=r.isbn?'BOOK':r.journal?'JOUR':'ELEC';
-  const data=[['TY',type],['TI',r.title],...(r.creators||[r.author]).map(v=>['AU',v]),['PY',r.year],['JO',r.journal],['VL',r.volume],['IS',r.issue],['SP',r.pages],['DO',r.doi],['SN',r.isbn],['UR',r.url],['KW','医学图谱'],['KW',r.kind],['N1',r.where]];
+  const pages=String(r.pages||'').match(/^([a-zA-Z]*[0-9]+)[–-]([a-zA-Z]*[0-9]+)$/);
+  const book=r.isbn==='9780323478816'?['6','Elsevier']:r.isbn==='9781496367617'?['7','Wolters Kluwer']:[];
+  const data=[['TY',type],['TI',r.title],...(r.creators||[r.author]).map(v=>['AU',v]),['PY',r.year],['JO',r.journal],['VL',r.volume],['IS',r.issue],['SP',pages?pages[1]:r.pages],['EP',pages?.[2]],['ET',book[0]],['PB',book[1]],['DO',r.doi],['SN',r.isbn],['UR',r.url],['KW','医学图谱'],['KW',r.kind],['N1',r.where]];
   return data.filter(p=>p[1]).map(([k,v])=>k+'  - '+String(v).replace(/[\r\n]+/g,' ')).join('\r\n')+'\r\nER  - \r\n'
  });download('medical-atlas-'+(rows.length===1?rows[0].id:rows.length)+'.ris',records.join('\r\n'),'application/x-research-info-systems;charset=utf-8');toast('已导出 '+records.length+' 项书目')
 }
