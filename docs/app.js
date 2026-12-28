@@ -47,17 +47,23 @@ function save(id){
 }
 function nav(){
  const looking=({node:'system',topic:'topics',graph:'network',theme:'subject'})[route]||route;
- const links=(pairs)=>pairs.map(([id,text])=>`<a href="#${id}" ${looking===id?'aria-current="page"':''}>${text}</a>`).join('');
+ const reading=route==='node'&&nodes.has(params[0]);
+ const links=pairs=>pairs.map(([id,text])=>`<a href="#${id}" ${looking===id?'aria-current="page"':''}>${text}</a>`).join('');
+ const systemLinks=`<nav class="sysnav" aria-label="按系统浏览">${data.systems.map(s=>`<a href="#system/${s.id}" data-system="${s.id}" ${s.id===active&&looking==='system'?'aria-current="page"':''}>${esc(s.name)}</a>`).join('')}</nav>`;
  $('#top').innerHTML=`<div class="bar">
-  ${btn('menu','menu','打开系统目录','','plain mobile-menu',22)}
-  <a class="brand" href="#system/heart" aria-label="医学图谱首页">${I('book',23)}医学图谱</a>
+  ${btn('menu','menu','打开目录','aria-expanded="false" aria-controls="side"','plain mobile-menu',22)}
+  <a class="brand" href="#system/heart" aria-label="医学图谱首页"><img src="${esc($('link[rel=icon]').href)}" width="27" height="27" alt="">医学图谱</a>
+  <nav class="tabs" aria-label="主要栏目"><a href="#system/${active}" ${looking==='system'?'aria-current="page"':''}>目录</a>${links([['library','文献库']])}</nav>
   <div class="actions">
-   <button type="button" class="find" data-act="search" aria-label="搜索条目或文献">${I('find',17)}<span>搜索</span><kbd>Ctrl K</kbd></button>
-   <nav aria-label="资料">${links([['library','文献库']])}</nav>
-   <button type="button" class="add" data-act="add" aria-label="添加条目">${I('plus',17)}<span>添加条目</span></button>
+   <button type="button" class="find" data-act="search" aria-label="搜索条目或文献">${I('find',17)}<span>搜索条目或文献</span><kbd>Ctrl K</kbd></button>
+   <button type="button" class="add" data-act="add" aria-label="添加条目">${I('plus',18)}<span>添加条目</span></button>
   </div></div>`;
- side.innerHTML=`<div class="sidehead">器官系统 ${btn('closemenu','close','关闭目录','','plain closemenu')}</div>
-  <nav class="sysnav" aria-label="按系统浏览">${data.systems.map(s=>`<a href="#system/${s.id}" data-system="${s.id}" ${s.id===active&&looking==='system'?'aria-current="page"':''}>${s.name}</a>`).join('')}</nav>
+ const close=btn('closemenu','close','关闭目录','','plain closemenu');
+ const chapter=reading?`<div class="sidehead"><a href="#system/${active}">${I('back',14)}${esc(systems.get(active).name)}</a>${close}</div>
+   <nav class="chapters" aria-label="本系统条目">${list.filter(n=>n.system===active).map((n,i)=>`<a href="#node/${n.id}" ${n.id===params[0]?'aria-current="page"':''}><span>${String(i+1).padStart(2,'0')}</span><span class="chapter-name">${esc(n.name)}</span></a>`).join('')}</nav>
+   <details class="switcher"><summary>${I('grid',16)}切换系统 ${I('down',14)}</summary>${systemLinks}</details>`
+   :`<div class="sidehead">器官系统 ${close}</div>${systemLinks}`;
+ side.innerHTML=`${chapter}
   <nav class="sidebottom" aria-label="个人资料">
    <a href="#saved" class="topmark" ${route==='saved'?'aria-current="page"':''}>${I('save',16)}我的收藏</a>
    <a href="#personal" ${route==='personal'?'aria-current="page"':''}>${I('folder',16)}我的条目</a>
@@ -65,15 +71,19 @@ function nav(){
     ${links([['subject','学科索引'],['topics','专题研读'],['network','知识网络'],['about','关于图谱']])}
    </details>
   </nav>`;
- const selected=side.querySelector('[aria-current]');
- if(selected && selected.offsetTop+selected.offsetHeight>side.clientHeight)side.scrollTop=selected.offsetTop-side.clientHeight/2;
+ revealSelection();
 }
-function row(n,scope=false,mark=true,number=0){
+function revealSelection(){
+ const a=side.querySelector('a[aria-current="page"]');
+ if(!a||!side.clientHeight)return;
+ const item=a.getBoundingClientRect(),box=side.getBoundingClientRect();
+ if(item.top<box.top+8||item.bottom>box.bottom-8)side.scrollTop+=item.top-box.top-side.clientHeight/2;
+}
+function row(n,scope=false){
  return `<div class="entry"><a href="#node/${n.id}">
-   ${number?`<span class="entry-num">${String(number).padStart(2,'0')}</span>`:''}
    <div class="entrybody"><div class="name"><h3>${esc(n.name)}</h3>${n.personal?'<small>个人</small>':''}${badge(n)}</div>
     <p>${scope?`<span class="quiet">${sysFor(n).name} · </span>`:''}${esc(n.summary)}</p>
-   </div></a>${mark?savedBtn(n.id):''}</div>`
+   </div></a>${savedBtn(n.id)}</div>`
 }
 function none(title,body='',link=''){return `<div class="empty">${I('book',30)}<h3>${title}</h3><p>${body}</p>${link}</div>`}
 const options=(obj,chosen)=>Object.entries(obj).map(([k,v])=>`<option value="${esc(k)}"${chosen===k?' selected':''}>${esc(v)}</option>`).join('');
@@ -138,9 +148,12 @@ const inCat=(n,k)=>k==='all'||n.cat===k||'lens-'+n.lens===k;
 function showGroup(s){
  const all=list.filter(n=>n.system===s.id), opts=categoryMap(all);
  if(!Object.hasOwn(opts,currentCat))currentCat='all';
- const ns=all.filter(n=>inCat(n,currentCat));
- $('#entries').innerHTML=`<div class="systemhead"><h1>${esc(s.name)}</h1>${select('id="category"','筛选学科',opts,currentCat)}</div>
- <div class="results">${ns.map(n=>row(n,false,false,all.indexOf(n)+1)).join('')}</div>`
+ const entries=all.map((n,i)=>inCat(n,currentCat)?`<li class="entry"><a href="#node/${n.id}">
+   <span class="entry-num">${String(i+1).padStart(2,'0')}</span>
+   <span class="term">${esc(n.name)}${n.personal?'<small>个人</small>':''}</span>
+   ${badge(n)}${I('next',15)}</a></li>`:'').filter(Boolean);
+ $('#entries').innerHTML=`<div class="systemhead"><h1>${esc(s.name)}</h1><span class="total">${entries.length} 条</span>${select('id="category"','筛选学科',opts,currentCat)}</div>
+ <ol class="results" aria-label="${esc(s.name)}目录">${entries.join('')}</ol>`
 }
 function home(s){
  main.innerHTML=`<section id="entries" aria-label="知识条目"></section>
@@ -236,7 +249,11 @@ function nodePage(n){
    if(!nodes.has(id)||mentioned.has(id)||!body.includes(esc(term)))continue;
    body=body.replace(esc(term),()=>`<a href="#node/${id}">${esc(term)}</a>`);mentioned.add(id)
   }
-  return `<p>${body}${cite(ids)}</p>`
+  const ref=cite(ids);
+  // Keep a source marker on the same line as the end of its sentence.
+  const tail=ref&&body.match(/(?:[\p{Script=Han}]{2,4}|\d+(?:\.\d+)?\u00a0[\p{L}²³/]+)[。！？]$/u);
+  if(tail)return `<p>${body.slice(0,tail.index)}<span class="sentence-end">${tail[0]}${ref}</span></p>`;
+  return `<p>${body}${ref}</p>`
  }
  function section(p){
   const paras=p.text.split('\n').filter(Boolean);
@@ -259,6 +276,62 @@ function nodePage(n){
   <nav class="paging" aria-label="相邻条目">${neighbor(book[pos-1],true)}${neighbor(book[pos+1],false)}</nav>
  </article>`;
  if(model)cleanup=window.medModel($('#model'),model,I);
+ if(sections.length)mountOutline(n,sections);
+}
+
+// Long readings keep a single outline. Place it with the chapter list on small screens.
+function mountOutline(n,sections){
+ const outline=document.createElement('nav');
+ outline.className='outline';
+ outline.setAttribute('aria-label','本文目录');
+ const targets=[...main.querySelectorAll('.profile h2')];
+ const sources=main.querySelector('.paper>.citations');
+ const anchor=(key,title)=>`<a href="#node/${n.id}/${key}">${esc(title)}</a>`;
+ outline.innerHTML=`<strong>${I('list',17)}本文目录</strong><div>${sections.map((s,i)=>anchor('s'+(i+1),s.title)).join('')}${sources?anchor('refs','参考资料'):''}</div>`;
+ if(sources)targets.push(sources.querySelector('summary'));
+ const links=[...outline.querySelectorAll('a')];
+ const compact=matchMedia('(max-width:1160px)');
+ function place(){
+  if(compact.matches)side.querySelector('.chapters [aria-current="page"]').after(outline);
+  else main.append(outline);
+  revealSelection();
+ }
+ let task=0,selected=-1;
+ function follow(){
+  task=0;
+  const edge=$('#top').getBoundingClientRect().bottom+60;
+  let next=-1;
+  const bottom=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+  targets.forEach((target,i)=>{
+   const y=target.getBoundingClientRect().top;
+   if((i<sections.length||sources?.open)&&(y<=edge||(bottom&&y<innerHeight)))next=i;
+  });
+  if(selected===next)return;
+  links[selected]?.removeAttribute('aria-current');
+  links[next]?.setAttribute('aria-current','location');
+  selected=next
+ }
+ function queue(){if(!task)task=requestAnimationFrame(follow)}
+ const resize=new ResizeObserver(queue);
+ resize.observe(main.querySelector('.paper'));
+ place();compact.addEventListener('change',place);window.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('resize',queue);
+ ctx.jump=key=>{
+  const index=/^s[1-9]\d*$/.test(key)?Number(key.slice(1))-1:-1;
+  const target=key==='refs'?sources?.querySelector('summary'):index>=0&&index<sections.length?targets[index]:null;
+  if(target){
+   if(key==='refs')sources.open=true;
+   if(target.tagName==='H2')target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'start'});
+  }else{window.scrollTo(0,0);main.focus({preventScroll:true})}
+  queue()
+ };
+ const disposeModel=cleanup;
+ cleanup=()=>{
+  disposeModel();resize.disconnect();cancelAnimationFrame(task);
+  compact.removeEventListener('change',place);window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);
+ };
 }
 
 function heading(title,intro,action='',extra=''){
@@ -515,8 +588,21 @@ function about(){
 }
 
 function toggleMenu(show){
+ const trigger=$('[data-act=menu]');
+ const wasOpen=document.body.classList.contains('menu-open');
  document.body.classList.toggle('menu-open',show);$('#scrim').hidden=!show;
- if(show)side.querySelector('a[aria-current],a')?.focus()
+ trigger?.setAttribute('aria-expanded',String(show));
+ main.inert=show;$('#top').inert=show;
+ if(show){
+  revealSelection();
+  (side.querySelector('[aria-current="page"]')||side.querySelector('a'))?.focus({preventScroll:true});
+ }else if(wasOpen)trigger?.focus({preventScroll:true})
+}
+matchMedia('(max-width:880px)').addEventListener('change',()=>toggleMenu(false));
+function moveInArticle(){
+ const [page,id,anchor]=location.hash.slice(1).split('/');
+ if(page!=='node'||route!=='node'||id!==params[0]||!ctx.jump)return false;
+ params=[id,anchor];ctx.jump(anchor);return true
 }
 function go(h){if(location.hash===h)render();else location.hash=h}
 function render(reset=true){
@@ -543,13 +629,14 @@ function render(reset=true){
  else main.innerHTML=none('本次访问找不到该条目','若是个人条目，请先在此浏览器导入对应的备份。','<a href="#system/heart" class="linkbtn">返回器官系统</a>');
  document.title=(main.querySelector('h1')?.textContent||'器官系统')+' · 医学图谱';
  if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
+ if(params[1]&&ctx.jump)ctx.jump(params[1]);
 }
 document.addEventListener('click',async ev=>{
  const t=ev.target,b=t.closest('[data-act]'),a=t.closest('a[href^="#"]');
  if(a&&a.classList.contains('skip')){ev.preventDefault();main.focus();return}
  if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){
   closeModal();toggleMenu(false);if(a.hasAttribute('data-system'))currentCat='all';
-  if(a.getAttribute('href')===location.hash){ev.preventDefault();render()}return
+  if(a.getAttribute('href')===location.hash){ev.preventDefault();if(!moveInArticle())render()}return
  }
  if(t===$('#scrim'))toggleMenu(false);
  if(t===modal){let r=modal.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeModal()}
@@ -612,9 +699,15 @@ document.addEventListener('keydown',ev=>{
  const t=ev.target;
  if(ev.isComposing)return;
  if(!modal.open&&((ev.key.toLowerCase()==='k'&&(ev.ctrlKey||ev.metaKey))||(ev.key==='/'&&!t.closest('input,textarea,select,[contenteditable]')))){
-  ev.preventDefault();searchBox();return
+  ev.preventDefault();toggleMenu(false);searchBox();return
  }
  if(ev.key==='Escape'&&!modal.open)toggleMenu(false);
+ if(ev.key==='Tab'&&document.body.classList.contains('menu-open')){
+  const controls=[...side.querySelectorAll('button,a,summary')].filter(x=>x.getClientRects().length);
+  const first=controls[0],last=controls.at(-1);
+  if(ev.shiftKey&&t===first){ev.preventDefault();last.focus()}
+  if(!ev.shiftKey&&t===last){ev.preventDefault();first.focus()}
+ }
  if(t.id==='omni'){
   const hits=$$('.hit');if(!hits.length)return;
   if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
@@ -626,7 +719,7 @@ document.addEventListener('keydown',ev=>{
  }
 });
 modal.addEventListener('close',()=>{if(!modal.open){document.body.classList.remove('dialog-open');modal.innerHTML=''}});
-window.addEventListener('hashchange',()=>render());
+window.addEventListener('hashchange',()=>{if(!moveInArticle())render()});
 window.addEventListener('storage',e=>{
  if(e.key!==storageKey||!e.newValue||modal.open)return;
  try{me=validateBackup(JSON.parse(e.newValue));reindex();if(document.activeElement?.id!=='note')render(false)}catch{}
