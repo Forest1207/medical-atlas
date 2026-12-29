@@ -1,5 +1,18 @@
 window.MEDICAL_READING = [
   {
+    "post": "blood/aquaporin",
+    "next": [
+      [
+        "kidney/aqp-evolution",
+        "CHIP28 的序列中有两段很相似的结构。把比较延伸到不同物种，还可以追溯整个基因家族的由来。"
+      ],
+      [
+        "blood/aqp-flow",
+        "红细胞体积保持不变时，标记水仍在交换。沿一条水孔追踪这个过程。"
+      ]
+    ]
+  },
+  {
     "post": "heart/evolution",
     "next": [
       [
@@ -35,6 +48,19 @@ window.MEDICAL_READING = [
       [
         "heart/tissue",
         "换一张切片，看两片外观相近的心肌怎样显出分子差异。"
+      ]
+    ]
+  },
+  {
+    "post": "kidney/aqp-evolution",
+    "next": [
+      [
+        "kidney/aqp-family",
+        "在染色体上相邻的三种通道，分别参与重吸收、分泌和阴离子转运。"
+      ],
+      [
+        "neuro/sheath",
+        "现生的肺鱼和七鳃鳗分别保存了水分调节和神经纤维包裹的演化线索。"
       ]
     ]
   },
@@ -87,6 +113,19 @@ window.MEDICAL_READING = [
       [
         "immune/binding",
         "看看仍然游离的那部分抗体怎样结合到细胞表面。"
+      ]
+    ]
+  },
+  {
+    "post": "kidney/aqp-family",
+    "next": [
+      [
+        "kidney/aqp-pore",
+        "亲缘相近的通道可以有不同的底物。把两种孔的最窄处放在一起比较。"
+      ],
+      [
+        "endo/aqp-glycerol",
+        "沿着甘油离开脂肪细胞、进入肝细胞的方向，比较三种水甘油通道。"
       ]
     ]
   },
@@ -156,6 +195,19 @@ window.MEDICAL_READING = [
     ]
   },
   {
+    "post": "kidney/aqp-pore",
+    "next": [
+      [
+        "blood/aqp-flow",
+        "沿孔排成一列的水分子，怎样产生可以从细胞外测得的净水流？"
+      ],
+      [
+        "neuro/aqp-assembly",
+        "组成孔壁的螺旋在肽链合成时逐段出现。沿着肽链考察水孔如何形成。"
+      ]
+    ]
+  },
+  {
     "post": "heart/development",
     "next": [
       [
@@ -204,6 +256,19 @@ window.MEDICAL_READING = [
       [
         "msk/comparison",
         "在另一群鱼身上，研究者沿着吻部骨追踪组织更新。"
+      ]
+    ]
+  },
+  {
+    "post": "blood/aqp-flow",
+    "next": [
+      [
+        "neuro/aqp-assembly",
+        "让镜头转向膜的平面，可以追踪水通道蛋白自身的移动。"
+      ],
+      [
+        "kidney/gradient",
+        "在肾脏，推动净水流的浓度差沿着髓质深度逐渐改变。"
       ]
     ]
   },
@@ -260,6 +325,19 @@ window.MEDICAL_READING = [
     ]
   },
   {
+    "post": "neuro/aqp-assembly",
+    "next": [
+      [
+        "kidney/aqp-traffic",
+        "通道能在膜内移动，也能随囊泡转移到另一层膜上。"
+      ],
+      [
+        "neuro/sheath",
+        "胶质细胞贴近血管和包绕轴突时，各自形成怎样的膜结构？"
+      ]
+    ]
+  },
+  {
     "post": "heart/shunt",
     "next": [
       [
@@ -308,6 +386,19 @@ window.MEDICAL_READING = [
       [
         "blood/content",
         "沿着血流继续追踪，氧能运走多少，还要看血红蛋白。"
+      ]
+    ]
+  },
+  {
+    "post": "kidney/aqp-traffic",
+    "next": [
+      [
+        "kidney/aqp-polarity",
+        "如果囊泡和细胞的另一面融合，仍能导水的通道会给尿浓缩带来什么后果？"
+      ],
+      [
+        "endo/current",
+        "胰岛细胞也会发生受调节的胞吐，释放到血液中的是分泌颗粒里的胰岛素。"
       ]
     ]
   },
@@ -364,6 +455,19 @@ window.MEDICAL_READING = [
     ]
   },
   {
+    "post": "kidney/aqp-polarity",
+    "next": [
+      [
+        "skin/aqp-tissues",
+        "集合管基底外侧的 AQP3 在表皮也有表达，角质层水合却与它转运的甘油密切相关。"
+      ],
+      [
+        "kidney/response",
+        "回到肾脏对激素的应答，分辨血管加压素分泌和集合管浓缩功能的改变。"
+      ]
+    ]
+  },
+  {
     "post": "kidney/channel",
     "next": [
       [
@@ -371,8 +475,8 @@ window.MEDICAL_READING = [
         "把水通道放回整条集合管，看看肾脏对激素的反应。"
       ],
       [
-        "endo/current",
-        "同是细胞膜上的通道，有的靠位置调节，有的靠开闭调节。"
+        "blood/aquaporin",
+        "集合管的 AQP2 得名以前，研究者先在红细胞膜上辨认出了 AQP1。"
       ]
     ]
   },
@@ -425,6 +529,19 @@ window.MEDICAL_READING = [
       [
         "neuro/sheath",
         "在七鳃鳗的轴突上，有胶质细胞的包裹，却没有典型的髓鞘。"
+      ]
+    ]
+  },
+  {
+    "post": "skin/aqp-tissues",
+    "next": [
+      [
+        "endo/aqp-glycerol",
+        "甘油到达角质层有助于保水，进入肝细胞后则能成为糖异生的原料。"
+      ],
+      [
+        "skin/flux",
+        "从皮肤测出的两个数值，各自记录了哪一部分水？"
       ]
     ]
   },
@@ -490,6 +607,19 @@ window.MEDICAL_READING = [
       [
         "endo/meal",
         "把离体膜片上的发现放回进食时的胰岛。"
+      ]
+    ]
+  },
+  {
+    "post": "endo/aqp-glycerol",
+    "next": [
+      [
+        "blood/aquaporin",
+        "从甘油返回水，重看纯化、重构和异源表达怎样确定蛋白质的功能。"
+      ],
+      [
+        "endo/meal",
+        "从禁食转到进食，同样的血糖曲线可以伴随不同的胰岛素反应。"
       ]
     ]
   },

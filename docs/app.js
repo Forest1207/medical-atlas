@@ -46,7 +46,7 @@ function save(id){
  if(route==='saved'&&!modal.open)render(false);
 }
 function nav(){
- const looking=({node:'system',topic:'topics',graph:'network',theme:'subject'})[route]||route;
+ const looking=({node:'system',series:'feed',topic:'topics',graph:'network',theme:'subject'})[route]||route;
  const reading=route==='node'&&nodes.has(params[0]);
  const links=pairs=>pairs.map(([id,text])=>`<a href="#${id}" ${looking===id?'aria-current="page"':''}>${text}</a>`).join('');
  const systemLinks=`<nav class="sysnav" aria-label="按系统浏览">${data.systems.map(s=>`<a href="#system/${s.id}" data-system="${s.id}" ${s.id===active&&looking==='system'?'aria-current="page"':''}>${esc(s.name)}</a>`).join('')}</nav>`;
@@ -62,7 +62,7 @@ function nav(){
  const chapter=reading?`<div class="sidehead"><a href="#system/${active}">${I('back',14)}${esc(systems.get(active).name)}</a>${close}</div>
    <nav class="chapters" aria-label="本系统条目">${list.filter(n=>n.system===active).map((n,i)=>`<a href="#node/${n.id}" ${n.id===params[0]?'aria-current="page"':''}><span>${String(i+1).padStart(2,'0')}</span><span class="chapter-name">${esc(n.name)}</span></a>`).join('')}</nav>
    <details class="switcher"><summary>${I('grid',16)}切换系统 ${I('down',14)}</summary>${systemLinks}</details>`
-   :`<div class="sidehead"><a class="all-posts" href="#feed" ${route==='feed'?'aria-current="page"':''}>全部文章</a>${close}</div>${systemLinks}`;
+   :`<div class="sidehead"><a class="all-posts" href="#feed" ${route==='feed'?'aria-current="page"':''}>全部文章</a>${close}</div><nav class="series-side" aria-label="跨系统专题"><a href="${series.path}" ${route==='series'?'aria-current="page"':''}>${series.title}专题</a></nav>${systemLinks}`;
  side.innerHTML=`${chapter}
   <nav class="sidebottom" aria-label="个人资料">
    <a href="#saved" class="topmark" ${route==='saved'?'aria-current="page"':''}>${I('save',16)}我的收藏</a>
@@ -200,6 +200,7 @@ function storyList(s){
   const opening=v.paras[0].text.replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1');
   return `<article class="preview">
    ${s?'':`<a class="section-name" href="#system/${v.system}">${esc(systems.get(v.system).name)}</a>`}
+   ${series.label(v)}
    <a class="read-story" href="${v.href}" aria-labelledby="${name}">
     <h2 id="${name}">${esc(v.title)}</h2><p>${typeset(opening)}</p>
    </a></article>`
@@ -216,18 +217,21 @@ function readNext(v){
 }
 function systemReading(s,v){
  const pages=Object.assign({},...v.paras.slice().reverse().map(p=>p.pages));
- const body=v.paras.map(p=>paragraph(angleText(p.text),citeMark(v.sources.filter(k=>p.refs.includes(k)),v.sources,p.pages))).join('');
+ const body=v.paras.map((p,i)=>paragraph(angleText(p.text),citeMark(v.sources.filter(k=>p.refs.includes(k)),v.sources,p.pages))+series.insert(v,i)).join('');
  main.classList.add('reading-system');
  main.innerHTML=`<article class="paper perspective" data-view="${v.id}" data-system-id="${s.id}">
    <nav class="story-nav" aria-label="阅读导航">
     <a class="return" href="#feed" data-return>${I('back',15)}${visit.inside?'返回':'全部文章'}</a>
     <a href="#system/${s.id}">${esc(s.name)}</a>${indexLink(s)}
    </nav>
+   ${series.label(v)}
    <h1>${esc(v.title)}</h1>
    <div class="prose">${body}</div>
+   ${series.edge(v)}
    ${citations(v.sources,false,pages)}
    ${readNext(v)}
   </article>`;
+ series.refresh();
 }
 function home(s){
  if(perspectives[s.id]&&params[1]!=='index'){
@@ -307,7 +311,7 @@ function personRef(n){
  function typeset(value){
   const units=/(\d+(?:\.\d+)?) (mL\/\(kg·min\)|mL\/min|mL\/dL|mmHg·min\/L|cmH₂O|L\/min|mmHg|cm\/s|m\/s|mL|μm|nm|cm[²³]?|L|ms|s|min|g|次|名|人|周|搏|个百分点)/g;
   const equations=/R = ΔP\/Q|Q = ΔP\/R|σ ≈ Pr\/\(2h\)|SV = EDV − ESV|CO = HR × SV|ΔP ≈ 4v²|πab\/4|[0-9.]+ [÷×] [0-9]+ = [0-9.]+/g;
-  return esc(value).replace(units,'$1\u00a0$2').replace(equations,eq=>'<span class="equation">'+eq+'</span>')
+  return esc(value).replace(/\b(P|p|j)_(f|d|w)\b/g,'<span class="aq-symbol">$1<sub>$2</sub></span>').replace(units,'$1\u00a0$2').replace(equations,eq=>'<span class="equation">'+eq+'</span>')
  }
 function citeMark(ids,all,pages={}){
  return ids.length?`<sup><button class="cite" data-act="cite" data-refs="${ids.join(' ')}" data-pages="${ids.map(k=>pages[k]||0).join(' ')}" aria-label="查看参考资料 ${ids.map(k=>all.indexOf(k)+1).join('、')}">[${ids.map(k=>all.indexOf(k)+1).join(', ')}]</button></sup>`:'';
@@ -474,7 +478,8 @@ function localGraph(ids){
  return `<div class="graph-frame"><div class="graph-zone" style="height:${h}px"><svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dest" orient="auto" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><path fill="#688ac4" d="M0 0 10 5 0 10Z"/></marker></defs>${lines.join('')}</svg>${points.join('')}</div></div>`
 }
 function topics(){
- main.innerHTML=`${heading('专题研读','沿结构、功能和病理机制之间的联系逐篇阅读。每个专题附有思考题和原文依据。')}
+ main.innerHTML=`${heading('专题研读','沿结构、功能和病理机制之间的联系逐篇阅读。')}
+ <a class="topic-series" href="${series.path}">水通道蛋白专题 · ${series.chapters.length} 篇 ${I('next',14)}</a>
  <div class="topic-grid">${data.paths.map((p,i)=>{
  const n=nodes.get(p.ids[0]),ss=unique(p.ids.map(id=>nodes.get(id).system)),done=p.ids.filter(i=>me.done.includes(i)).length;
  return `<a class="card topic" href="#topic/${p.id}"><div class="aplate">${ss.slice(0,3).map(s=>art(s)).join('')}<span>专题 ${String(i+1).padStart(2,'0')}</span></div><h2>${p.name}</h2><p>${p.summary}</p><div class="topicfoot"><span>${done?'已读 '+done+' / ':''}${p.ids.length} 篇</span>${I('right',18)}</div></a>`
@@ -522,7 +527,7 @@ function refMatch(r,q){return norm([r.title,r.author,r.where,r.pmid,r.doi,r.year
 function showRefs(){
  const sys=$('#refsystem').value,kind=$('#refkind').value,q=norm($('#refquery').value);
  const pdfOnly=$('#pdfonly').checked;
- const items=data.sources.filter(r=>(!pdfOnly||hasPDF(r))&&(kind==='all'||r.kind===kind)&&(!q||refMatch(r,q))&&(sys==='all'||refNodes(r.id).some(n=>n.system===sys)));
+ const items=data.sources.filter(r=>(!pdfOnly||hasPDF(r))&&(kind==='all'||r.kind===kind)&&(!q||refMatch(r,q))&&(sys==='all'||refNodes(r.id).some(n=>n.system===sys)||angles.some(v=>v.system===sys&&v.sources.includes(r.id))));
  ctx.visible=groupSources(items);
  $('#refresults').innerHTML=`<div class="resultstat" role="status">${ctx.visible.length} 项来源 <span>${items.length} 处引文定位</span></div>${ctx.visible.map(r=>refCard(r)).join('')||none('没有匹配的文献','可尝试缩短检索词或更新筛选范围。')}`;
  $('[data-act=risall]').disabled=!ctx.visible.length
@@ -576,11 +581,13 @@ function search(t){
  const ts=query?window.MEDICAL_THEMES.filter(t=>norm(t.name+t.intro+t.body.join('')).includes(query)):[];
  const ps=query?data.paths.filter(p=>norm(p.name+p.summary).includes(query)):[];
  const relevant=query?stories.filter(v=>v.keywords.includes(query)):stories.slice(0,3);
+ const seriesHit=query&&['水通道','水通道蛋白','水通道蛋白专题','aquaporin','aquaporins','aqp'].some(q=>q===query);
  const headline=v=>!query||norm(v.title).includes(query);
  const matches=relevant.filter(headline),within=relevant.filter(v=>!headline(v));
  const item=(href,icon,name,info)=>`<a class="hit" href="${href}">${icon}<div><h3>${esc(name)}</h3><p>${esc(info)}</p></div>${I('next',15)}</a>`;
  const result=v=>item(v.href,I('book'),v.title,systems.get(v.system).name);
  root.innerHTML=[
+  seriesHit?item(series.path,I('book'),series.title+'专题',series.chapters.length+' 篇 · 发现、演化、结构与器官功能'):'',
   matches.length?'<h4>文章</h4>':'',matches.map(result).join(''),
   ss.length?'<h4>器官系统</h4>':'',ss.map(s=>item('#system/'+s.id,art(s.id),s.name,s.en)).join(''),
   found.length?`<h4>${query?'条目 · '+found.length:'推荐条目'}</h4>`:'',
@@ -739,6 +746,7 @@ function render(reset=true){
  if(old!==active)currentCat='all';
  nav();main.className='page-'+route.replace(/[^a-z]/g,'');
  if(route==='feed')storyList();
+ else if(route==='series'&&p==='aquaporin'){main.classList.add('reading-system');main.innerHTML=series.menu()}
  else if(route==='system'&&(!p||systems.has(p)))home(systems.get(active));
  else if(route==='node'&&n)nodePage(n);
  else if(route==='graph'&&(!p||n))graph(n||nodes.get(systems.get(active).focus),nodes.get(params[1]));
@@ -772,6 +780,21 @@ document.addEventListener('click',async ev=>{
  switch(act){
   case 'menu':toggleMenu(true);break;
   case 'closemenu':toggleMenu(false);break;
+  case 'aq-image':series.enlarge(id);break;
+  case 'aq-native':{
+   const expanded=b.getAttribute('aria-pressed')!=='true', frame=b.closest('.aq-pan');
+   const r=b.getBoundingClientRect(),pointer=ev.detail>0;
+   const point=pointer?(ev.clientX-r.left)/r.width:.5;
+   const fraction=pointer?(ev.clientY-r.top)/r.height:.5;
+   const dialog=b.closest('dialog');
+   b.setAttribute('aria-pressed',String(expanded));
+   b.setAttribute('aria-label',expanded?'缩回图像':'放大图像');
+   const after=b.getBoundingClientRect();
+   frame.scrollLeft=point*after.width-(pointer?ev.clientX-frame.getBoundingClientRect().left:frame.clientWidth/2);
+   dialog.scrollTop+=(after.top+after.height*fraction)-(r.top+r.height*fraction);
+   break;
+  }
+  case 'aq-start':case 'aq-swap':case 'aq-balance':series.controls(act);break;
   case 'save': save(id);break;
   case 'search':searchBox();break;
   case 'close':closeModal();break;
@@ -817,6 +840,7 @@ document.addEventListener('change',ev=>{
 document.addEventListener('input',ev=>{
  const t=ev.target;
  if(t.id==='omni')search(t.value);
+ if(t.id==='aq-concentration')series.refresh();
  if(t.id==='refquery')showRefs();
  if(t.id==='note'){
   if(t.value.trim())me.notes[params[0]]=t.value;else delete me.notes[params[0]];
@@ -829,6 +853,7 @@ document.addEventListener('keydown',ev=>{
  if(!modal.open&&((ev.key.toLowerCase()==='k'&&(ev.ctrlKey||ev.metaKey))||(ev.key==='/'&&!t.closest('input,textarea,select,[contenteditable]')))){
   ev.preventDefault();toggleMenu(false);searchBox();return
  }
+ if(ev.key==='Escape'&&modal.open&&t.id==='omni'){ev.preventDefault();closeModal();return}
  if(ev.key==='Escape'&&!modal.open)toggleMenu(false);
  if(ev.key==='Tab'&&document.body.classList.contains('menu-open')){
   const controls=[...side.querySelectorAll('button,a,summary')].filter(x=>x.getClientRects().length);
@@ -852,5 +877,6 @@ window.addEventListener('storage',e=>{
  if(e.key!==storageKey||!e.newValue||modal.open)return;
  try{me=validateBackup(JSON.parse(e.newValue));reindex();if(document.activeElement?.id!=='note')render(false)}catch{}
 });
+const series=window.createAtlasSeries({byStory,esc,I,refs,citeMark,linked,dialogHeader,showModal});
 enterPage();render();
 })();

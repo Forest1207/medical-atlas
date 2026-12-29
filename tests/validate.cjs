@@ -54,7 +54,6 @@ for(let e of edges){
  linked.get(e.a).add(e.b);linked.get(e.b).add(e.a);used.add(e.ref)
 }
 for(let [k,arr]of Object.entries(profiles)){assert(N.has(k));arr.forEach(checkRefs)}
-for(let r of R.keys())assert(used.has(r),'unused '+r);
 for(let p of P.values()){
  assert(p.ids.length>=2&&p.ids.every(i=>N.has(i)),p.id);
  for(let i=1;i<p.ids.length;i++)assert(linked.get(p.ids[i-1]).has(p.ids[i]),p.id+' segment '+i);
@@ -161,6 +160,8 @@ for(const [s,book]of Object.entries(essays)){
 assert(nodes.filter(n=>n.system==='heart').every(n=>coverage.has(n.id)),'unlinked heart article');
 console.log('Reading perspectives',JSON.stringify({systems:Object.keys(essays).length,views:viewCount,paragraphs:paraCount,sources:cited.size,citations:refCount,linkedArticles:coverage.size}));
 
+// A study can be cited by a long-form article alone.
+for(let r of R.keys())assert(used.has(r),'unused '+r);
 // Every item in the stream must be a real story. Each article has two further
 // readings, with hand-written context and a route out of its own organ system.
 const lineup=dataset('reading','MEDICAL_READING');
@@ -192,3 +193,48 @@ for(const start of reach.keys()){
  assert.equal(visits.size,lineup.length,'unreachable article from '+start);
 }
 console.log('Article feed',JSON.stringify({articles:lineup.length,continuations:lineup.length*2,crossLinks}));
+
+// Series use the same article identity, references and paragraphs as the organ-system reader.
+assert(html.includes('src="series.js')&&html.indexOf('src="series.js')<html.indexOf('src="app.js'));
+const seriesWindow={};
+require('node:vm').runInNewContext(read('docs/series.js'),{window:seriesWindow});
+const byStory=new Map();
+for(const [system,book] of Object.entries(essays)){
+ for(const v of book.views){
+  const key=system+'/'+v.id;
+  byStory.set(key,{...v,system,href:'#system/'+key,sources:[...new Set(v.paras.flatMap(p=>p.refs))]});
+ }
+}
+const series=seriesWindow.createAtlasSeries({byStory,refs:R,esc:s=>s,I:()=>'',linked:(url,label)=>label,
+ citeMark:(ids,available)=>{for(const id of ids)assert(available.includes(id)&&R.has(id),'missing table citation '+id);return ''}});
+assert.equal(series.chapters.length,10);
+assert.equal(new Set(series.chapters).size,10);
+const attachments=[],figures=[];
+for(const [i,v] of series.chapters.entries()){
+ assert.equal(series.order(v),i);
+ assert(series.label(v).includes(series.path));
+ assert(series.menu().includes(v.href));
+ const nav=series.edge(v);
+ if(i)assert(nav.includes(series.chapters[i-1].href));
+ if(i+1<series.chapters.length)assert(nav.includes(series.chapters[i+1].href));
+ for(const [j,p] of v.paras.entries()){
+  const block=series.insert(v,j);
+  if(!block)continue;
+  attachments.push(block);
+  const file=block.match(/src="(assets\/aquaporin\/[a-zA-Z0-9._-]+\.(?:jpg|png))"/)?.[1];
+  if(file){
+   const data=fs.readFileSync('docs/'+file);
+   if(file.endsWith('.png'))assert.equal(data.readUInt32BE(0),0x89504e47,'PNG '+file);
+   else assert.equal(data.readUInt16BE(0),0xffd8,'JPEG '+file);
+   assert(block.includes('alt="')&&block.includes('原图')&&block.includes('CC'),'credit '+file);
+   figures.push(file);
+  }
+ }
+}
+const packed=attachments.join('');
+assert.equal(new Set(figures).size,fs.readdirSync('docs/assets/aquaporin').filter(f=>/\.(?:jpg|png)$/.test(f)).length);
+assert.equal(figures.length,new Set(figures).size);
+assert.equal((packed.match(/class="aq-table/g)||[]).length,3);
+assert.equal((packed.match(/scope="row">AQP/g)||[]).length,13);
+assert.equal((packed.match(/id="aq-concentration"/g)||[]).length,1);
+console.log('Aquaporin series',JSON.stringify({stories:series.chapters.length,figures:figures.length,tables:3,calculator:1}));
