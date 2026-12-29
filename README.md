@@ -1,14 +1,14 @@
 # 医学图谱 · Medical Atlas
 
-[浏览网站](https://forest1207.github.io/medical-atlas/) · [血红蛋白](https://forest1207.github.io/medical-atlas/#node/blood-hb) · [知识网络](https://forest1207.github.io/medical-atlas/#graph/lung-exchange/blood-delivery) · [文献库](https://forest1207.github.io/medical-atlas/#library)
+[全部文章](https://forest1207.github.io/medical-atlas/) · [心血管系统](https://forest1207.github.io/medical-atlas/#system/heart) · [文献库](https://forest1207.github.io/medical-atlas/#library)
 
-12 个系统的阅读页各有一个共同考察的对象，共 42 个角度。心血管系统先展开九个角度，其他系统各选三个。既可从一次观察追问它的生理意义，也可换用发育、物种比较或药理证据检验同一个解释。查阅部分保留 156 篇长短文章、239 条有向关系、12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。每个系统各有一道自拟思考题。
+[蟒蛇心脏里的两种血压](https://forest1207.github.io/medical-atlas/#system/heart/evolution)从四条压力曲线讲起。读到心室里的肌性嵴，可以转向人胚发育，追踪[室间孔留下的两条通道](https://forest1207.github.io/medical-atlas/#system/heart/development)。想沿着比较生理学读下去，还可以看看[鱼鳔里的肺表面活性蛋白](https://forest1207.github.io/medical-atlas/#system/lung/comparison)。
 
-打开[心血管系统](https://forest1207.github.io/medical-atlas/#system/heart)，可以从九个角度考察心室与室间隔。沿[血流方向](https://forest1207.github.io/medical-atlas/#system/heart/flow)判断两个心室的平均流量，按[发育时期](https://forest1207.github.io/medical-atlas/#system/heart/development)追踪室间孔，再比较[不同物种的压力记录](https://forest1207.github.io/medical-atlas/#system/heart/evolution)。页顶切换角度，文中的链接指向其他讨论及其依据。
+首页列出 42 篇文章的开头。左侧可以按器官系统筛选，手机上点左上角的菜单。文末各有两篇续读，正文中的术语通向相应条目和小节。浏览器返回时会恢复刚才在列表或文章里的位置。
 
-也可以跨系统阅读。例如，先确认[心室容积的变化与前向血流](https://forest1207.github.io/medical-atlas/#system/heart/measurement)的关系，再判断[组织每分钟能得到多少氧](https://forest1207.github.io/medical-atlas/#system/blood/content)。从[视网膜的电反应](https://forest1207.github.io/medical-atlas/#system/sense/recording)还能追到[视神经的传导时间](https://forest1207.github.io/medical-atlas/#system/neuro/recording)。
+## 查阅
 
-在[条目索引](https://forest1207.github.io/medical-atlas/#system/heart/index)中仍可按名称和学科查阅原来的 13 篇文章。进入正文后，左侧列出同一系统的其他条目，有小节的文章在右侧显示本文目录。窄屏下小节列在当前条目下方，手机上点左上角按钮即可展开。可直接分享[某一节](https://forest1207.github.io/medical-atlas/#node/heart-output/s2)的链接。点正文中的术语可转到相关条目，点引文序号可查看原文及定位。书目与个人笔记分别位于「文献库」和「我的条目」，「更多」收纳学科索引、专题和知识网络。
+12 个系统的条目索引共收录 156 个条目、239 条关系，另有 12 个研读专题和 6 组[跨系统共同机制](https://forest1207.github.io/medical-atlas/#subject)。[心血管条目索引](https://forest1207.github.io/medical-atlas/#system/heart/index)保留 13 篇基础资料。有小节的条目在右侧显示目录，窄屏下小节列在左侧菜单内。可以直接分享[一个小节](https://forest1207.github.io/medical-atlas/#node/heart-output/s2)。点正文中的引文序号可查阅出处和页码。
 
 从[系统全图](https://forest1207.github.io/medical-atlas/#network)可以查看跨系统联系。从[氧输送专题](https://forest1207.github.io/medical-atlas/#topic/carry)可依次研读气血屏障、血红蛋白、氧解离曲线、动脉血氧含量与心排血量。条目中的实验、队列研究和临床试验均标明适用对象或研究条件，研究结果用于医学学习。
 
@@ -22,7 +22,7 @@
 
 ## 数据与图示
 
-器官阅读页见 [perspectives.js](docs/data/perspectives.js)。每个系统的 `subject` 是共同考察的对象。`views` 中每个角度都有独立的问题、连续的论述和逐段来源。正文中的 `#system/heart/development` 一类链接用于带着新问题换角度，`#node/heart-septum/s1` 一类链接用于深入原文。每个角度都可由其他角度的正文进入。文章页的「文中讨论」和文献库的「引用位置」根据这些联系生成。
+[perspectives.js](docs/data/perspectives.js) 保存每篇文章的稳定地址、标题、连续段落和逐段来源。[reading.js](docs/data/reading.js) 保存首页顺序、文末链接和推荐语。标题与首页首段均取自原文。形如 `#system/heart/development` 的链接打开文章，`#node/heart-septum/s1` 定位到条目小节。条目下的「相关文章」与文献库的「引用位置」来自正文实际引用。
 
 条目与来源见 [docs/data/atlas.js](docs/data/atlas.js)。`systems` 定义器官系统、起始条目与思考题。`nodes` 保存正文、分类、别名和引用键。`edges` 用起点、关系、终点、解释和来源表示知识联系。`profiles` 按条目标识保存各节标题、段落和引用，段落用换行符分隔。`mentions` 将正文术语对应到已有条目。`paths` 定义阅读顺序。`sources` 为具体的章节、图表、数据库记录或原始研究提供定位。同一版本的不同章节可有多个定位键，在文献库按网址合并。共同机制的比较阅读见 [themes.js](docs/data/themes.js)。
 
@@ -34,4 +34,4 @@
 
 补充公共内容时，请为每个条目、关联和来源分配稳定的标识符。条目至少有一条可追溯的关系，阅读专题的相邻步骤须有资料支持。路径、个人笔记、私人附件和身份信息不应写入公共数据。
 
-用 Node.js 18 以上版本在仓库根目录运行 `node tests/validate.cjs` 检查不同角度之间的衔接、文章及小节链接、标识符、引用、系统分类、网络连通性、研读路径及结构坐标。修改后还应在浏览器中检查桌面与手机布局、检索、跳转及计算示例。
+用 Node.js 18 以上版本在仓库根目录运行 `node tests/validate.cjs` 检查首页收录、续读链接、文章及小节链接、标识符、引用、系统分类、网络连通性、研读路径及结构坐标。修改后还应在浏览器中检查桌面与手机布局、检索、跳转及计算示例。

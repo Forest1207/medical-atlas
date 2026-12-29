@@ -122,7 +122,7 @@ let viewCount=0,paraCount=0,refCount=0;
 for(const [s,book]of Object.entries(essays)){
  assert(S.has(s)&&book.subject&&book.views.length>=2,s);
  const views=index(book.views);
- assert.equal(new Set(book.views.map(v=>v.angle)).size,book.views.length);
+ assert.equal(new Set(book.views.map(v=>v.title)).size,book.views.length,'non-unique story titles');
  for(const v of book.views){
   viewCount++;
   const key=s+'/'+v.id,next=new Set();
@@ -160,3 +160,35 @@ for(const [s,book]of Object.entries(essays)){
 }
 assert(nodes.filter(n=>n.system==='heart').every(n=>coverage.has(n.id)),'unlinked heart article');
 console.log('Reading perspectives',JSON.stringify({systems:Object.keys(essays).length,views:viewCount,paragraphs:paraCount,sources:cited.size,citations:refCount,linkedArticles:coverage.size}));
+
+// Every item in the stream must be a real story. Each article has two further
+// readings, with hand-written context and a route out of its own organ system.
+const lineup=dataset('reading','MEDICAL_READING');
+assert(html.includes('data/reading.js')&&app.includes('window.MEDICAL_READING'));
+assert.equal(lineup.length,viewCount,'unexpected stream length');
+assert.deepEqual(lineup.map(r=>r.post).sort(),[...reach.keys()].sort(),'missing or repeated story');
+const nextById=new Map();
+let crossLinks=0;
+for(const {post,next}of lineup){
+ assert.equal(next.length,2,post);
+ const others=new Set();
+ let cross=false;
+ for(const [target,reason]of next){
+  assert(reach.has(target)&&target!==post&&!others.has(target),post+' -> '+target);
+  assert(reason.trim()&&!/[<>#]|https?:|zotero:/i.test(reason),post);
+  others.add(target);
+  if(target.split('/')[0]!==post.split('/')[0]){cross=true;crossLinks++}
+ }
+ assert(cross,post+' lacks an exit to another organ');
+ nextById.set(post,others);
+}
+for(const start of reach.keys()){
+ const visits=new Set([start]);
+ for(const here of visits)for(const target of nextById.get(here))visits.add(target);
+ if(visits.size!==lineup.length){
+  // A new manuscript may be linked in prose before its editorial placement.
+  for(const here of visits)for(const target of [...reach.get(here),...nextById.get(here)])visits.add(target);
+ }
+ assert.equal(visits.size,lineup.length,'unreachable article from '+start);
+}
+console.log('Article feed',JSON.stringify({articles:lineup.length,continuations:lineup.length*2,crossLinks}));
